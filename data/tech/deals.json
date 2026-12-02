@@ -163,6 +163,20 @@
    }
   },
   {
+   "date": "2026-11-03",
+   "acquirer": "Investors led by Bessemer Venture Partners",
+   "target": "Fal",
+   "target_ticker": null,
+   "type": "Venture round",
+   "segment": "AI infrastructure & chips",
+   "value_kind": "post_money",
+   "value": 16000000000.0,
+   "raised": 1300000000.0,
+   "consideration": "Primary investment",
+   "note": "Series F of $1.3B at a $16B valuation (not stated whether pre- or post-money), double its $8B valuation in April; Nvidia, Sound Ventures and T. Rowe Price also took part. AI inference for generative media; passed $800M in annualized revenue earlier in 2026 (per Bloomberg).",
+   "source": "https://techcrunch.com/2026/11/03/ai-inference-startup-fal-doubles-its-valuation-to-16b-as-demand-surges/"
+  },
+  {
    "date": "2026-11-02",
    "acquirer": "Salesforce",
    "target": "Cresta",
