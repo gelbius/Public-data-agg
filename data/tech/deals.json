@@ -2,6 +2,21 @@
  "_doc": "Curated tech deals (M&A, take-privates, large venture rounds), newest first, kept indefinitely: the page filters by date range, sector and type. Values as announced (USD); approx = reported by press, not confirmed. For targets that filed with the SEC, revenue, EBITDA and multiples are computed from the target's own filings for the 12 months before the announcement. funding = what an acquired private company raised before the deal, and key investors. Every row needs a source link.",
  "deals": [
   {
+   "date": "2026-12-03",
+   "acquirer": "Investors led by Founders Fund, General Catalyst, Lightspeed, Khosla Ventures and Avenir",
+   "target": "Cognition",
+   "target_ticker": null,
+   "type": "Venture round",
+   "segment": "Software",
+   "value_kind": "post_money",
+   "value": 78000000000.0,
+   "raised": 3000000000.0,
+   "approx": true,
+   "consideration": "Primary investment",
+   "note": "Raised more than $3B at a $78B valuation, more than 60% above the $48B it secured in September. Maker of the Devin AI coding agent; says its revenue run-rate grew from nearly $900M to over $1.4B since the last round.",
+   "source": "https://kfgo.com/2026/12/03/ai-startup-cognition-valued-at-78-billion-in-3-billion-funding-round/"
+  },
+  {
    "date": "2026-11-23",
    "acquirer": "Amazon",
    "target": "Decart (technology and team)",

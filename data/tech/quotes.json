@@ -2,6 +2,24 @@
  "_doc": "What notable investors, fund managers and CEOs are saying about tech valuations. Quotes are copied word for word from the linked article (which may itself quote a post on Substack, LinkedIn or X). Newest first; keep about the last two months. Every row needs a source link.",
  "quotes": [
   {
+   "date": "2026-12-02",
+   "who": "Dario Perkins",
+   "role": "Strategist, TS Lombard",
+   "quote": "The crash is coming. The only question is what to do about it",
+   "context": "His advice: a diversified global equity portfolio holding less AI stock than the index, adding \"Don't try to be early.\"",
+   "outlet": "The Irish Times",
+   "source": "https://www.irishtimes.com/special-reports/2026/12/02/are-we-heading-for-a-dotcom-bust-mark-two/"
+  },
+  {
+   "date": "2026-12-02",
+   "who": "Michael Cembalest",
+   "role": "Chairman of market and investment strategy, J.P. Morgan Asset & Wealth Management",
+   "quote": "less susceptible to rapid declines than those driven mostly by multiples",
+   "context": "Arguing tech gains since January 2024 came mainly from earnings growth rather than rising valuations.",
+   "outlet": "The Irish Times",
+   "source": "https://www.irishtimes.com/special-reports/2026/12/02/are-we-heading-for-a-dotcom-bust-mark-two/"
+  },
+  {
    "date": "2026-11-25",
    "who": "Thomas Martin",
    "role": "Senior portfolio manager, Globalt Investments",
@@ -63,24 +81,6 @@
    "context": "They estimate the AI investment boom has lifted S&P 500 earnings 25% above trend.",
    "outlet": "Fortune",
    "source": "https://fortune.com/2026/11/17/ai-bubble-popping-bofa-fund-manager-survey-largest-cut-since-2006/"
-  },
-  {
-   "date": "2026-11-17",
-   "who": "Robin Li",
-   "role": "Chairman and CEO, Baidu",
-   "quote": "If we fail to address this, the concern that AI might be a bubble could well become a reality",
-   "context": "At the APEC CEO Summit, on AI spending that has yet to produce profits.",
-   "outlet": "Reuters via Regional Media News",
-   "source": "https://www.regionalmedianews.com/news/national/business/baidu-ceo-says-ai-investment-must-deliver-profits-to-avoid-bubble/"
-  },
-  {
-   "date": "2026-11-13",
-   "who": "Venture capital CEO",
-   "role": "Korean VC firm (unnamed in the article)",
-   "quote": "Investment in AI is not a trend that emerged this year; it has built up over several years",
-   "context": "On whether a softer Anthropic IPO dampens AI investment.",
-   "outlet": "The Asia Business Daily",
-   "source": "https://www.asiae.co.kr/en/article/2026111115465637781"
   }
  ]
 }
