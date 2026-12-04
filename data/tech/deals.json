@@ -17,6 +17,20 @@
    "source": "https://kfgo.com/2026/12/03/ai-startup-cognition-valued-at-78-billion-in-3-billion-funding-round/"
   },
   {
+   "date": "2026-12-03",
+   "acquirer": "Investors led by Sands Capital and Altimeter Capital",
+   "target": "Baseten",
+   "target_ticker": null,
+   "type": "Venture round",
+   "segment": "AI infrastructure & chips",
+   "value_kind": "post_money",
+   "value": 30000000000.0,
+   "raised": 3000000000.0,
+   "consideration": "Primary investment",
+   "note": "$3B Series G raised in two tranches at $26B and $30B valuations. AI inference platform; says annualized run rate tripled since its last raise. Other participants include CapitalG, IVP, General Atlantic and NVIDIA; more than $5B raised to date.",
+   "source": "https://globenewswire.com/news-release/2026/12/03/3415029/0/en/baseten-raises-3-billion-to-help-companies-build-durable-intelligence.html"
+  },
+  {
    "date": "2026-11-23",
    "acquirer": "Amazon",
    "target": "Decart (technology and team)",
