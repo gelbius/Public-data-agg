@@ -1,12 +1,10 @@
 {
- "fetched": "2026-12-04",
+ "fetched": "2026-12-05",
  "series": {
   "UNRATE": {
    "rid": "50",
    "release": "Employment Situation",
-   "dates": [
-    "2026-12-04"
-   ]
+   "dates": []
   },
   "CPIAUCSL": {
    "rid": "10",
@@ -26,7 +24,6 @@
    "rid": "18",
    "release": "H.15 Selected Interest Rates",
    "dates": [
-    "2026-12-04",
     "2026-12-07",
     "2026-12-08",
     "2026-12-09",
@@ -99,7 +96,6 @@
    "rid": "242",
    "release": "Recession Indicators Series",
    "dates": [
-    "2026-12-04",
     "2026-12-07",
     "2026-12-08",
     "2026-12-09",
@@ -134,9 +130,7 @@
   "CES0500000003": {
    "rid": "50",
    "release": "Employment Situation",
-   "dates": [
-    "2026-12-04"
-   ]
+   "dates": []
   },
   "DSPIC96": {
    "rid": "54",
