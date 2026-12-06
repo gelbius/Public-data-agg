@@ -1,10 +1,15 @@
-# Daily robot: download fresh public data, check the site still builds, and
+# Data robot: download fresh public data, check the site still builds, and
 # commit the new data. Cloudflare Pages sees the commit and redeploys the site.
+# It runs four times a day because GitHub often starts scheduled runs hours late
+# (or skips one); a run that finds nothing new commits nothing.
 name: Refresh data
 
 on:
   schedule:
-    - cron: "17 14 * * *"   # every day at 14:17 UTC, after most US data releases (8:30 ET)
+    - cron: "47 13 * * *"   # 13:47 UTC = 8:47 ET, right after the 8:30 ET releases (jobs, CPI, income)
+    - cron: "47 15 * * *"   # 10:47 ET, after the 10:00 ET releases (sentiment, home sales)
+    - cron: "47 20 * * *"   # 3:47 PM ET, after the Fed's 3:00 PM consumer-credit release
+    - cron: "47 2 * * *"    # late evening ET, a catch-up run if the others were delayed or skipped
   workflow_dispatch: {}      # also runnable by hand from the Actions tab
   pull_request: {}           # on pull requests: just check the build works
 
@@ -50,4 +55,9 @@ jobs:
           git config user.name "data-refresh-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Refresh data ($(date -u +%Y-%m-%d))"
-          git push
+          # another job (e.g. the tech price refresh) may have pushed meanwhile: replay on top and retry
+          for i in 1 2 3 4; do
+            git pull --rebase -q origin main && git push && exit 0
+            sleep $((i * 15))
+          done
+          exit 1

@@ -25,7 +25,7 @@ Think of it as a small kitchen that cooks fresh every morning:
  4. SERVE    Cloudflare Pages    publishes dist/ to the web
 ```
 
-A GitHub Action (`.github/workflows/refresh-data.yml`) runs steps 1–3 every day at 14:17 UTC. If the data changed, it commits it, and Cloudflare redeploys automatically.
+A GitHub Action (`.github/workflows/refresh-data.yml`) runs steps 1–3 four times a day (8:47 AM, 10:47 AM, 3:47 PM and late evening Eastern), timed just after the big release windows. GitHub often starts scheduled runs hours late or skips one, so the extra runs are a safety net. If the data changed, it commits it, and Cloudflare redeploys automatically.
 
 **Ground rules**
 - Only public data. No API keys are required (an optional free `BLS_API_KEY` raises the BLS rate limit).
