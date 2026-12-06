@@ -1,0 +1,77 @@
+# Deletes branches once their pull request has been merged.
+#
+# Two triggers:
+#   1. Right after a PR is merged -> delete that PR's branch.
+#   2. Weekly sweep (and on demand from the Actions tab) -> catch any
+#      merged-PR branches that were missed.
+#
+# Safety rules: never touches the default branch, branches with an open PR,
+# or a branch that has new commits since its PR was merged.
+
+name: Delete merged branches
+
+on:
+  pull_request:
+    types: [closed]
+  schedule:
+    - cron: "17 9 * * 1" # Mondays 09:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    # On PR close, only run if it was merged and the branch lives in this repo (not a fork).
+    if: >
+      github.event_name != 'pull_request' ||
+      (github.event.pull_request.merged == true &&
+       github.event.pull_request.head.repo.full_name == github.repository)
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const { data: repoInfo } = await github.rest.repos.get({ owner, repo });
+            const protectedNames = new Set([repoInfo.default_branch, 'main', 'master']);
+
+            // Branches that still have an open PR must be kept.
+            const openPRs = await github.paginate(github.rest.pulls.list, { owner, repo, state: 'open', per_page: 100 });
+            const openHeads = new Set(openPRs.map(p => p.head.ref));
+
+            // Which merged PRs to look at.
+            let merged;
+            if (context.eventName === 'pull_request') {
+              merged = [context.payload.pull_request];
+            } else {
+              const closed = await github.paginate(github.rest.pulls.list, { owner, repo, state: 'closed', per_page: 100 });
+              merged = closed.filter(p => p.merged_at && p.head.repo && p.head.repo.full_name === `${owner}/${repo}`);
+            }
+
+            const done = new Set();
+            for (const pr of merged) {
+              const branch = pr.head.ref;
+              if (done.has(branch) || protectedNames.has(branch) || openHeads.has(branch)) continue;
+              done.add(branch);
+
+              let tip;
+              try {
+                ({ data: { object: { sha: tip } } } = await github.rest.git.getRef({ owner, repo, ref: `heads/${branch}` }));
+              } catch (e) {
+                if (e.status === 404) continue; // already gone
+                throw e;
+              }
+              if (tip !== pr.head.sha) {
+                core.info(`Skipping ${branch}: has commits added after PR #${pr.number} merged`);
+                continue;
+              }
+
+              try {
+                await github.rest.git.deleteRef({ owner, repo, ref: `heads/${branch}` });
+                core.info(`Deleted ${branch} (merged in PR #${pr.number})`);
+              } catch (e) {
+                core.warning(`Could not delete ${branch}: ${e.message}`);
+              }
+            }
