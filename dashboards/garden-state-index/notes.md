@@ -89,4 +89,25 @@ Backlash campaigns are mostly a social-media-era pattern; little of this 1977–
 - **strong_score (21):** Best Original Score Oscar winners 2001–2024 not already above.
 - **control (48):** the top 2 domestic grossers each year (The Numbers, calendar-year chart) with no Oscar score or song nomination, no Grammy compilation nomination, and no platinum soundtrack. *Spider-Man* (2002) excluded: platinum soundtrack (verified).
 
-Still to collect: IMDb rating (official IMDb dataset; personal, non-commercial use), Metascore and review count, genre/sequel/musical tags, domestic gross, and a "music outshines the film" measure (Last.fm soundtrack listeners vs. IMDb vote count; RIAA units per ticket as backup).
+### Collected
+
+| File | What | Source | Script |
+|--|--|--|--|
+| `streaming_imdb.csv` | IMDb ID, rating, vote count, genres (164/164) | Official IMDb datasets, pulled 2026-12-08 (personal, non-commercial use) | `fetch_imdb.py <dataset folder>` |
+| `streaming_metascore.csv` | Metascore and critic-review count (164/164) | Wikidata review-score claims by Metacritic (CC0), 162 films; *Miles Ahead* and *In the Heights* read from Metacritic by hand | `fetch_metascore.py` |
+| `streaming_lastfm.csv` | Soundtrack album listeners and plays | Last.fm API | `fetch_lastfm.py` (needs `LASTFM_API_KEY`; not yet run) |
+
+Matching notes: every film matched IMDb by title + year. *Once* and *Miles Ahead* sit one year earlier on IMDb (festival premieres); *Sweeney Todd* is matched by hand to its full IMDb title. No Metascore rests on fewer than 10 reviews. Wikidata's scores were read between July 2023 and 2026, so a few may have drifted by a point or two.
+
+### First look (raw, unadjusted)
+
+Halo computed within the 164 films only, no genre/sequel/decade controls yet:
+
+- Grammy compilation films: mean halo −0.14 vs controls +0.29 (gap −0.43, permutation p ≈ 0.01).
+- Oscar score winners: −0.04 vs controls (gap −0.34, p ≈ 0.09).
+
+So far the streaming era points the **opposite** way to the hypothesis: the top-grossing controls are mostly franchise action films, which audiences already favor over critics. This needs the genre and sequel controls before it means anything.
+
+### Still to collect
+
+Genre/sequel/musical tags (IMDb genres are now in `streaming_imdb.csv` as a starting point), domestic gross, and the Last.fm run (then listeners ÷ IMDb votes as the "music outshines the film" measure; RIAA units per ticket as backup).
