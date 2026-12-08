@@ -2,6 +2,15 @@
  "_doc": "What notable investors, fund managers and CEOs are saying about tech valuations. Quotes are copied word for word from the linked article (which may itself quote a post on Substack, LinkedIn or X). Newest first; keep about the last two months. Every row needs a source link.",
  "quotes": [
   {
+   "date": "2026-12-08",
+   "who": "Phil Blancato",
+   "role": "Chief market strategist, Osaic",
+   "quote": "The adoption rate is faster than we thought, and more importantly, it's showing up in productivity right now.",
+   "context": "On CNBC as tech led a rebound after a three-day slide; he called the AI selloff a buying opportunity, saying debt-financing worries are justified but the technology is not in a bubble.",
+   "outlet": "CNBC",
+   "source": "https://www.cnbc.com/2026/12/07/stock-market-today-live-updates.html"
+  },
+  {
    "date": "2026-12-04",
    "who": "Joe Brusuelas",
    "role": "Chief economist, RSM",
@@ -36,15 +45,6 @@
    "context": "Arguing tech gains since January 2024 came mainly from earnings growth rather than rising valuations.",
    "outlet": "The Irish Times",
    "source": "https://www.irishtimes.com/special-reports/2026/12/02/are-we-heading-for-a-dotcom-bust-mark-two/"
-  },
-  {
-   "date": "2026-11-25",
-   "who": "Thomas Martin",
-   "role": "Senior portfolio manager, Globalt Investments",
-   "quote": "It's fear more so than fundamentals.",
-   "context": "On the tech selloff that resumed the day after Nvidia's 30% rebound on Jensen Huang's return as CEO.",
-   "outlet": "CNN",
-   "source": "https://localnews8.com/money/cnn-business-consumer/2026/11/25/tech-stock-selloff-deepens-as-ai-fears-outweigh-huangs-nvidia-return/"
   },
   {
    "date": "2026-11-23",
