@@ -1,0 +1,69 @@
+film,year,role,genre,musical,sequel,imdb,metacritic,mc_reviews,riaa_platinum_us,z_audience,z_critic,halo,grade,quadrant,thin_critic_sample
+Life Is Beautiful,1997,strong_score,drama,0,0,8.6,58.0,32,0.0,1.73,-0.6,2.32,A+,"weaker film, strong music",False
+Interstellar,2014,hand_picked,action,0,0,8.7,74.0,46,0.0,1.86,0.4,1.46,A,"strong film, strong music",False
+Terminator 2: Judgment Day,1991,control,action,0,1,8.6,75.0,22,0.0,1.73,0.47,1.26,A,"strong film, forgettable music",False
+Jurassic Park,1993,control,action,0,0,8.2,68.0,21,0.0,1.19,0.03,1.16,A,"weaker film, forgettable music",False
+A Little Romance,1979,strong_score,comedy,0,0,7.4,52.0,10,0.0,0.12,-0.97,1.09,A,"weaker film, strong music",False
+Forrest Gump,1994,strong_platinum,drama,0,0,8.8,82.0,20,12.0,1.99,0.9,1.09,A,"strong film, strong music",False
+The Red Violin,1998,strong_score,drama,0,0,7.6,57.0,22,0.0,0.39,-0.66,1.05,A,"weaker film, strong music",False
+Home Alone,1990,hand_picked,family,0,0,7.8,63.0,9,0.0,0.66,-0.28,0.94,A-,"weaker film, strong music",True
+The Hunt for Red October,1990,control,action,0,0,7.5,58.0,17,0.0,0.26,-0.6,0.85,A-,"weaker film, forgettable music",False
+Home Alone 2: Lost in New York,1992,control,family,0,1,6.9,46.0,22,0.0,-0.55,-1.35,0.8,A-,"weaker film, forgettable music",False
+Midnight Express,1978,strong_score,drama,0,0,7.5,59.0,11,0.0,0.26,-0.53,0.79,A-,"weaker film, strong music",False
+Top Gun,1986,strong_platinum,action,0,0,7.0,50.0,15,9.0,-0.41,-1.1,0.68,B+,"weaker film, strong music",False
+Smokey and the Bandit,1977,control,comedy,0,0,7.0,50.0,6,0.0,-0.41,-1.1,0.68,B+,"weaker film, forgettable music",True
+Footloose,1984,strong_platinum,drama,1,0,6.6,42.0,12,9.0,-0.95,-1.6,0.65,B+,"weaker film, strong music",False
+Dances with Wolves,1990,strong_score,drama,0,0,8.0,72.0,20,0.0,0.92,0.28,0.65,B+,"strong film, strong music",False
+The Bodyguard,1992,strong_platinum,drama,0,0,6.4,39.0,20,19.0,-1.22,-1.78,0.57,B+,"weaker film, strong music",False
+Schindler's List,1993,strong_score,drama,0,0,9.0,95.0,30,0.0,2.26,1.72,0.55,B+,"strong film, strong music",False
+The Godfather,1972,hand_picked,drama,0,0,9.2,100.0,16,0.0,2.53,2.03,0.5,B+,"strong film, strong music",False
+"O Brother, Where Art Thou?",2000,strong_platinum,comedy,1,0,7.7,69.0,30,8.0,0.52,0.09,0.43,B,"weaker film, strong music",False
+Titanic,1997,strong_platinum,drama,0,0,7.9,75.0,35,11.0,0.79,0.47,0.33,B,"strong film, strong music",False
+Star Wars,1977,strong_score,action,0,0,8.6,90.0,24,0.0,1.73,1.4,0.32,B,"strong film, strong music",False
+Ace Ventura: When Nature Calls,1995,control,comedy,0,1,6.4,43.0,17,0.0,-1.22,-1.53,0.32,B,"weaker film, forgettable music",False
+The Lion King,1994,strong_platinum,family,1,0,8.5,88.0,30,10.0,1.59,1.28,0.32,B,"strong film, strong music",False
+Flashdance,1983,strong_platinum,drama,1,0,6.2,39.0,11,6.0,-1.48,-1.78,0.3,B,"weaker film, strong music",False
+True Lies,1994,control,action,0,0,7.3,63.0,17,0.0,-0.01,-0.28,0.27,B,"weaker film, forgettable music",False
+Porky's,1982,control,comedy,0,0,6.2,40.0,,0.0,-1.48,-1.72,0.24,B-,"weaker film, forgettable music",True
+Rambo: First Blood Part II,1985,control,action,0,1,6.5,47.0,15,0.0,-1.08,-1.28,0.2,B-,"weaker film, forgettable music",False
+The Jazz Singer,1980,strong_platinum,drama,1,0,6.0,37.0,8,5.0,-1.75,-1.91,0.16,B-,"weaker film, strong music",True
+Garden State,2004,hand_picked,comedy,0,0,7.4,67.0,37,1.0,0.12,-0.03,0.16,B-,"weaker film, strong music",False
+How the Grinch Stole Christmas,2000,control,family,0,0,6.4,46.0,29,0.0,-1.22,-1.35,0.13,B-,"weaker film, forgettable music",False
+The Big Chill,1983,strong_platinum,comedy,0,0,7.1,61.0,12,6.0,-0.28,-0.41,0.13,B-,"weaker film, strong music",False
+Independence Day,1996,control,action,0,0,7.0,59.0,19,0.0,-0.41,-0.53,0.12,B-,"weaker film, forgettable music",False
+Kramer vs. Kramer,1979,control,drama,0,0,7.8,77.0,9,0.0,0.66,0.59,0.07,B-,"strong film, forgettable music",True
+Evita,1996,strong_platinum,drama,1,0,6.3,45.0,23,5.0,-1.35,-1.41,0.06,B-,"weaker film, strong music",False
+City of Angels,1998,strong_platinum,drama,0,0,6.7,54.0,22,5.0,-0.81,-0.85,0.03,B-,"weaker film, strong music",False
+The Last Emperor,1987,strong_score,drama,0,0,7.7,76.0,15,0.0,0.52,0.53,-0.0,C+,"strong film, strong music",False
+Stir Crazy,1980,control,comedy,0,0,6.7,56.0,6,0.0,-0.81,-0.72,-0.09,C+,"weaker film, forgettable music",True
+Dirty Dancing,1987,strong_platinum,drama,1,0,7.1,65.0,20,11.0,-0.28,-0.16,-0.12,C+,"weaker film, strong music",False
+Gremlins,1984,control,comedy,0,0,7.3,70.0,13,0.0,-0.01,0.15,-0.16,C+,"strong film, forgettable music",False
+Lethal Weapon 2,1989,control,action,0,1,7.3,70.0,21,0.0,-0.01,0.15,-0.16,C+,"strong film, forgettable music",False
+Il Postino,1994,strong_score,drama,0,0,7.8,81.0,13,0.0,0.66,0.84,-0.18,C+,"strong film, strong music",False
+Aladdin,1992,strong_score,family,1,0,8.0,86.0,25,0.0,0.92,1.15,-0.23,C+,"strong film, strong music",False
+Pocahontas,1995,strong_score,family,1,0,6.7,59.0,23,0.0,-0.81,-0.53,-0.28,C,"weaker film, strong music",False
+Purple Rain,1984,strong_platinum,drama,1,0,6.5,55.0,14,13.0,-1.08,-0.78,-0.3,C,"weaker film, strong music",False
+Grease,1978,strong_platinum,comedy,1,0,7.2,70.0,15,8.0,-0.15,0.15,-0.3,C,"strong film, strong music",False
+Fame,1980,strong_score,drama,1,0,6.6,58.0,12,0.0,-0.95,-0.6,-0.35,C,"weaker film, strong music",False
+Out of Africa,1985,strong_score,drama,0,0,7.1,69.0,18,0.0,-0.28,0.09,-0.37,C,"weaker film, strong music",False
+There's Something About Mary,1998,control,comedy,0,0,7.1,69.0,29,0.0,-0.28,0.09,-0.37,C,"weaker film, forgettable music",False
+Space Jam,1996,strong_platinum,family,0,0,6.5,57.0,31,6.0,-1.08,-0.66,-0.42,C,"weaker film, strong music",False
+The Lost World: Jurassic Park,1997,control,action,0,1,6.5,59.0,18,0.0,-1.08,-0.53,-0.55,C-,"weaker film, forgettable music",False
+National Lampoon's Animal House,1978,control,comedy,0,0,7.4,79.0,13,0.0,0.12,0.72,-0.59,C-,"strong film, forgettable music",False
+Crocodile Dundee,1986,control,comedy,0,0,6.6,62.0,13,0.0,-0.95,-0.35,-0.6,C-,"weaker film, forgettable music",False
+The Full Monty,1997,strong_score,comedy,0,0,7.2,75.0,31,0.0,-0.15,0.47,-0.61,C-,"strong film, strong music",False
+A Passage to India,1984,strong_score,drama,0,0,7.3,78.0,14,0.0,-0.01,0.65,-0.66,C-,"strong film, strong music",False
+E.T. the Extra-Terrestrial,1982,strong_score,family,0,0,7.9,92.0,30,0.0,0.79,1.53,-0.74,C-,"strong film, strong music",False
+Beauty and the Beast,1991,strong_score,family,1,0,8.0,95.0,22,0.0,0.92,1.72,-0.79,D,"strong film, strong music",False
+The Right Stuff,1983,strong_score,drama,0,0,7.8,91.0,16,0.0,0.66,1.47,-0.81,D,"strong film, strong music",False
+Emma,1996,strong_score,comedy,0,0,6.6,66.0,23,0.0,-0.95,-0.1,-0.85,D,"weaker film, strong music",False
+"Crouching Tiger, Hidden Dragon",2000,strong_score,action,0,0,7.9,94.0,32,0.0,0.79,1.65,-0.86,D,"strong film, strong music",False
+WarGames,1983,control,action,0,0,7.1,77.0,15,0.0,-0.28,0.59,-0.87,D,"strong film, forgettable music",False
+The Little Mermaid,1989,strong_platinum,family,1,0,7.6,88.0,24,6.0,0.39,1.28,-0.89,D,"strong film, strong music",False
+Chariots of Fire,1981,strong_score,drama,0,0,7.1,78.0,19,0.0,-0.28,0.65,-0.93,D,"strong film, strong music",False
+'Round Midnight,1986,strong_score,drama,1,0,7.4,85.0,17,0.0,0.12,1.09,-0.97,D,"strong film, strong music",False
+The English Patient,1996,strong_score,drama,0,0,7.4,86.0,31,0.0,0.12,1.15,-1.03,F,"strong film, strong music",False
+Three Men and a Baby,1987,control,comedy,0,0,6.1,61.0,16,0.0,-1.62,-0.41,-1.21,F,"weaker film, forgettable music",False
+Saturday Night Fever,1977,strong_platinum,drama,1,0,6.8,77.0,7,16.0,-0.68,0.59,-1.27,F,"strong film, strong music",True
+Shakespeare in Love,1998,strong_score,comedy,0,0,7.1,87.0,33,0.0,-0.28,1.22,-1.49,F,"strong film, strong music",False
+Superman II,1981,control,action,0,1,6.8,83.0,16,0.0,-0.68,0.97,-1.65,F,"strong film, forgettable music",False

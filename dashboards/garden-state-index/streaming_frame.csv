@@ -1,0 +1,165 @@
+film,year,role,source
+Bridget Jones's Diary,2001,strong_compilation,Grammy comp nom 2002
+Moulin Rouge!,2001,strong_compilation,Grammy comp nom 2002
+Shrek,2001,strong_compilation,Grammy comp nom 2002
+I Am Sam,2001,strong_compilation,Grammy comp nom 2003
+Y Tu Mama Tambien,2001,strong_compilation,Grammy comp nom 2003
+Chicago,2002,strong_compilation,Grammy comp win 2004
+Gangs of New York,2002,strong_compilation,Grammy comp nom 2004
+Kill Bill: Vol. 1,2003,strong_compilation,Grammy comp nom 2004
+A Mighty Wind,2003,strong_compilation,Grammy comp nom 2004
+School of Rock,2003,strong_compilation,Grammy comp nom 2004
+Garden State,2004,strong_compilation,Grammy comp win 2005
+Cold Mountain,2003,strong_compilation,Grammy comp nom 2005
+De-Lovely,2004,strong_compilation,Grammy comp nom 2005
+Kill Bill: Vol. 2,2004,strong_compilation,Grammy comp nom 2005
+Shrek 2,2004,strong_compilation,Grammy comp nom 2005
+Ray,2004,strong_compilation,Grammy comp win 2006
+Beyond the Sea,2004,strong_compilation,Grammy comp nom 2006
+Napoleon Dynamite,2004,strong_compilation,Grammy comp nom 2006
+Walk the Line,2005,strong_compilation,Grammy comp win 2007
+Brokeback Mountain,2005,strong_compilation,Grammy comp nom 2007; Oscar score win
+Cars,2006,strong_compilation,Grammy comp nom 2007
+Little Miss Sunshine,2006,strong_compilation,Grammy comp nom 2007
+Across the Universe,2007,strong_compilation,Grammy comp nom 2008
+Dreamgirls,2006,strong_compilation,Grammy comp nom 2008
+Hairspray,2007,strong_compilation,Grammy comp nom 2008
+Once,2007,strong_compilation,Grammy comp nom 2008
+Juno,2007,strong_compilation,Grammy comp win 2009
+American Gangster,2007,strong_compilation,Grammy comp nom 2009
+August Rush,2007,strong_compilation,Grammy comp nom 2009
+Mamma Mia!,2008,strong_compilation,Grammy comp nom 2009
+Sweeney Todd,2007,strong_compilation,Grammy comp nom 2009
+Slumdog Millionaire,2008,strong_compilation,Grammy comp win 2010; Oscar score win
+Cadillac Records,2008,strong_compilation,Grammy comp nom 2010
+Inglourious Basterds,2009,strong_compilation,Grammy comp nom 2010
+Twilight,2008,strong_compilation,Grammy comp nom 2010
+Crazy Heart,2009,strong_compilation,Grammy comp win 2011
+The Twilight Saga: Eclipse,2010,strong_compilation,Grammy comp nom 2011
+Burlesque,2010,strong_compilation,Grammy comp nom 2012
+Tangled,2010,strong_compilation,Grammy comp nom 2012
+Midnight in Paris,2011,strong_compilation,Grammy comp win 2013
+The Descendants,2011,strong_compilation,Grammy comp nom 2013
+The Muppets,2011,strong_compilation,Grammy comp nom 2013
+Rock of Ages,2012,strong_compilation,Grammy comp nom 2013
+Django Unchained,2012,strong_compilation,Grammy comp nom 2014
+The Great Gatsby,2013,strong_compilation,Grammy comp nom 2014
+Les Miserables,2012,strong_compilation,Grammy comp nom 2014
+Frozen,2013,strong_compilation,Grammy comp win 2015
+American Hustle,2013,strong_compilation,Grammy comp nom 2015
+Get On Up,2014,strong_compilation,Grammy comp nom 2015
+Guardians of the Galaxy,2014,strong_compilation,Grammy comp nom 2015
+The Wolf of Wall Street,2013,strong_compilation,Grammy comp nom 2015
+Fifty Shades of Grey,2015,strong_compilation,Grammy comp nom 2016
+Pitch Perfect 2,2015,strong_compilation,Grammy comp nom 2016
+Selma,2014,strong_compilation,Grammy comp nom 2016
+Miles Ahead,2016,strong_compilation,Grammy comp win 2017
+Straight Outta Compton,2015,strong_compilation,Grammy comp nom 2017
+Suicide Squad,2016,strong_compilation,Grammy comp nom 2017
+La La Land,2016,strong_compilation,Grammy comp win 2018; Oscar score win
+Baby Driver,2017,strong_compilation,Grammy comp nom 2018
+Guardians of the Galaxy Vol. 2,2017,strong_compilation,Grammy comp nom 2018
+Hidden Figures,2016,strong_compilation,Grammy comp nom 2018
+Moana,2016,strong_compilation,Grammy comp nom 2018
+The Greatest Showman,2017,strong_compilation,Grammy comp win 2019
+Call Me by Your Name,2017,strong_compilation,Grammy comp nom 2019
+Deadpool 2,2018,strong_compilation,Grammy comp nom 2019
+Lady Bird,2017,strong_compilation,Grammy comp nom 2019
+A Star Is Born,2018,strong_compilation,Grammy comp win 2020
+The Lion King,2019,strong_compilation,Grammy comp nom 2020
+Once Upon a Time in Hollywood,2019,strong_compilation,Grammy comp nom 2020
+Rocketman,2019,strong_compilation,Grammy comp nom 2020
+Spider-Man: Into the Spider-Verse,2018,strong_compilation,Grammy comp nom 2020
+Jojo Rabbit,2019,strong_compilation,Grammy comp win 2021
+A Beautiful Day in the Neighborhood,2019,strong_compilation,Grammy comp nom 2021
+Bill & Ted Face the Music,2020,strong_compilation,Grammy comp nom 2021
+Eurovision Song Contest: The Story of Fire Saga,2020,strong_compilation,Grammy comp nom 2021
+Frozen II,2019,strong_compilation,Grammy comp nom 2021
+The United States vs. Billie Holiday,2021,strong_compilation,Grammy comp nom 2022
+Cruella,2021,strong_compilation,Grammy comp nom 2022
+Dear Evan Hansen,2021,strong_compilation,Grammy comp nom 2022
+In the Heights,2021,strong_compilation,Grammy comp nom 2022
+One Night in Miami...,2020,strong_compilation,Grammy comp nom 2022
+Respect,2021,strong_compilation,Grammy comp nom 2022
+Encanto,2021,strong_compilation,Grammy comp win 2023
+Elvis,2022,strong_compilation,Grammy comp nom 2023
+Top Gun: Maverick,2022,strong_compilation,Grammy comp nom 2023
+West Side Story,2021,strong_compilation,Grammy comp nom 2023
+Barbie,2023,strong_compilation,Grammy comp win 2024
+Black Panther: Wakanda Forever,2022,strong_compilation,Grammy comp nom 2024
+Guardians of the Galaxy Vol. 3,2023,strong_compilation,Grammy comp nom 2024
+Weird: The Al Yankovic Story,2022,strong_compilation,Grammy comp nom 2024
+Maestro,2023,strong_compilation,Grammy comp win 2025
+The Color Purple,2023,strong_compilation,Grammy comp nom 2025
+Deadpool & Wolverine,2024,strong_compilation,Grammy comp nom 2025
+Saltburn,2023,strong_compilation,Grammy comp nom 2025
+Twisters,2024,strong_compilation,Grammy comp nom 2025
+The Lord of the Rings: The Fellowship of the Ring,2001,strong_score,Oscar score win
+Frida,2002,strong_score,Oscar score win
+The Lord of the Rings: The Return of the King,2003,strong_score,Oscar score win
+Finding Neverland,2004,strong_score,Oscar score win
+Babel,2006,strong_score,Oscar score win
+Atonement,2007,strong_score,Oscar score win
+Up,2009,strong_score,Oscar score win
+The Social Network,2010,strong_score,Oscar score win
+The Artist,2011,strong_score,Oscar score win
+Life of Pi,2012,strong_score,Oscar score win
+Gravity,2013,strong_score,Oscar score win
+The Grand Budapest Hotel,2014,strong_score,Oscar score win
+The Hateful Eight,2015,strong_score,Oscar score win
+The Shape of Water,2017,strong_score,Oscar score win
+Black Panther,2018,strong_score,Oscar score win
+Joker,2019,strong_score,Oscar score win
+Soul,2020,strong_score,Oscar score win
+Dune,2021,strong_score,Oscar score win
+All Quiet on the Western Front,2022,strong_score,Oscar score win
+Oppenheimer,2023,strong_score,Oscar score win
+The Brutalist,2024,strong_score,Oscar score win
+Rush Hour 2,2001,control,RIAA gold only (verified)
+The Mummy Returns,2001,control,
+Star Wars: Episode II - Attack of the Clones,2002,control,Spider-Man excluded: platinum soundtrack (verified)
+Harry Potter and the Chamber of Secrets,2002,control,
+Pirates of the Caribbean: The Curse of the Black Pearl,2003,control,
+The Matrix Reloaded,2003,control,RIAA gold only (verified)
+Spider-Man 2,2004,control,
+The Incredibles,2004,control,
+Star Wars: Episode III - Revenge of the Sith,2005,control,
+Harry Potter and the Goblet of Fire,2005,control,
+Pirates of the Caribbean: Dead Man's Chest,2006,control,
+X-Men: The Last Stand,2006,control,
+Spider-Man 3,2007,control,
+Shrek the Third,2007,control,
+The Dark Knight,2008,control,
+Iron Man,2008,control,
+Harry Potter and the Half-Blood Prince,2009,control,Transformers ROTF skipped: album cert unclear
+The Hangover,2009,control,New Moon skipped: likely platinum soundtrack
+Alice in Wonderland,2010,control,
+Iron Man 2,2010,control,RIAA gold only (verified)
+Harry Potter and the Deathly Hallows Part 2,2011,control,
+Transformers: Dark of the Moon,2011,control,
+The Avengers,2012,control,
+The Dark Knight Rises,2012,control,
+Iron Man 3,2013,control,
+The Hunger Games: Catching Fire,2013,control,
+The Hunger Games: Mockingjay Part 1,2014,control,
+Captain America: The Winter Soldier,2014,control,
+Jurassic World,2015,control,
+Avengers: Age of Ultron,2015,control,
+Finding Dory,2016,control,
+Rogue One: A Star Wars Story,2016,control,
+Wonder Woman,2017,control,Beauty and the Beast (2017) skipped: cert unclear
+Spider-Man: Homecoming,2017,control,
+Avengers: Infinity War,2018,control,
+Incredibles 2,2018,control,
+Avengers: Endgame,2019,control,
+Captain Marvel,2019,control,
+Bad Boys for Life,2020,control,
+Sonic the Hedgehog,2020,control,
+Spider-Man: No Way Home,2021,control,
+Shang-Chi and the Legend of the Ten Rings,2021,control,
+Doctor Strange in the Multiverse of Madness,2022,control,
+Avatar: The Way of Water,2022,control,
+The Super Mario Bros. Movie,2023,control,
+Spider-Man: Across the Spider-Verse,2023,control,
+Inside Out 2,2024,control,
+Moana 2,2024,control,
