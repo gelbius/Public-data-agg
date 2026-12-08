@@ -15,13 +15,14 @@ The **Garden State Index** names a class of movies that people rate more highly 
 | **Strong film** | Transcendent | Great film, forgettable music |
 | **Weaker film** | **Garden State Index** (overrated because of the music) | Just mediocre |
 
-## Sample (36 films)
+## Sample (68 films)
 
 Chosen by rule, not by feel, so the result isn't baked in:
 
-- **Strong music (18):** every film whose soundtrack album is certified **5× platinum or more** by the RIAA, per Mental Floss's list of best-selling soundtracks (20 films). *Waiting to Exhale* and *Pure Country* are dropped because they have no Metascore.
-- **Controls (14):** for each year with a strong-music film, **that year's top-grossing US film with no music Oscar nomination and no platinum soundtrack.** Exclusions applied: 1977 *Star Wars*, *Close Encounters*; 1978 *Superman*; 1980 *Empire Strikes Back*, *9 to 5*; 1983 *Return of the Jedi*, *Terms of Endearment*, *Trading Places*; 1984 *Beverly Hills Cop* (2× platinum soundtrack, verified), *Ghostbusters*, *Temple of Doom*; 1989 *Batman*, *Last Crusade*; 1992 *Aladdin*; 1997 *Men in Black*; 1998 *Saving Private Ryan*, *Armageddon*.
-- **Hand-picked (4):** *Garden State*, *Home Alone*, *The Godfather*, *Interstellar*. Shown on the chart, but kept out of the test so the original picks can't steer it.
+- **Strong music, platinum (18):** every film whose soundtrack album is certified **5× platinum or more** by the RIAA, per Mental Floss's list of best-selling soundtracks (20 films). *Waiting to Exhale* and *Pure Country* are dropped because they have no Metascore.
+- **Strong music, score (24):** every **Best Original Score Oscar winner, 1977–2000**, not already above (*The Little Mermaid*, *The Lion King* and *Titanic* are). Catches orchestral scores the sales rule misses. *The Milagro Beanfield War* (no Metascore) was a nominee, not a winner, and isn't needed.
+- **Controls (22):** for each year with a strong-music film, **that year's top-grossing US film with no music Oscar nomination and no platinum soundtrack.** Exclusions applied: 1977 *Star Wars*, *Close Encounters*; 1978 *Superman*; 1980 *Empire Strikes Back*, *9 to 5*; 1981 *Raiders*, *On Golden Pond*; 1982 *E.T.*, *Tootsie*, *An Officer and a Gentleman*, *Rocky III*; 1983 *Return of the Jedi*, *Terms of Endearment*, *Trading Places*; 1984 *Beverly Hills Cop* (2× platinum, verified), *Ghostbusters*, *Temple of Doom*; 1985 *Back to the Future*; 1989 *Batman*, *Last Crusade*; 1990 *Home Alone*, *Ghost*, *Pretty Woman*, *TMNT* (platinum, verified); 1992 *Aladdin*; 1995 *Toy Story*, *Apollo 13*, *Batman Forever* (2× platinum, verified); 1997 *Men in Black*; 1998 *Saving Private Ryan*, *Armageddon*. *Superman II* and *Porky's* are matched on US release year (IMDb lists the year before).
+- **Hand-picked (4):** *Garden State*, *Home Alone*, *The Godfather*, *Interstellar*. Shown on the chart, but kept out of every test so the original picks can't steer it.
 
 ## Method
 
@@ -31,30 +32,51 @@ Chosen by rule, not by feel, so the result isn't baked in:
 - **Halo** = audience z − critic z. Positive = audiences like the film more than critics do.
 - **Grade:** halo mapped to F…A+ (A+ = biggest audience-over-critic gap).
 - **Quadrant:** film is "strong" if Metascore ≥ 70; music is "strong" unless the film is a control.
-- **Test:** compare the halo of strong-music films with controls (permutation test, plus year-matched pairs). Robustness check: a residual halo that removes regression to the mean (films critics dislike tend to look "rescued" by audiences no matter what the music is).
-- **Music strength (dot size):** US RIAA platinum multiple. Captures pop/rock compilations; misses orchestral scores.
+- **Tests (strong music vs controls):**
+  1. Raw gap in average halo, with a permutation p-value (shuffle the labels 10,000 times; how often does chance produce a gap this big?).
+  2. Year-matched pairs.
+  3. **Regression holding other causes fixed:** genre (comedy, action, family; drama is the baseline), sequel, decade. Run twice: without and with a "musical" flag, because controlling for musicals can absorb the very effect being tested.
+  4. Robustness: residual halo, which removes regression to the mean.
 
 Run: `python3 dashboards/garden-state-index/analyze.py` → `results.csv`, `summary.md`, `garden_state_index.png` (the PNG is not committed).
 
+## Other reasons audiences and critics disagree
+
+The halo isn't only music. To isolate music, each other cause needs an objective tag:
+
+| Cause | How it's measured | Status |
+|--|--|--|
+| Genre (audiences favor spectacle and comedy; critics favor drama) | IMDb primary genre, grouped | **In the model** |
+| Franchise loyalty | Sequel flag | **In the model** |
+| Era / nostalgia (old favorites get rated by fans) | Decade | **In the model** |
+| Musicals (music *is* the film) | Musical flag | **Model B only** |
+| Star following (cult actor fan bases) | Lead actor's average halo across their *other* films | Phase 2 |
+| Organized backlash or boosting (review-bombing, fan campaigns) | Polarization: share of 1- and 10-star votes in IMDb's rating breakdown | Phase 2 (needs the vote histogram per film) |
+| Prestige pull (critics reward "important" films) | Best Picture nomination flag | Phase 2 |
+
+Backlash campaigns are mostly a social-media-era pattern; little of this 1977–2000 sample would be exposed to them, so they matter more once streaming-era films are added.
+
 ## What it says so far
 
-- **Leaning yes, not proven.** Strong-music films carry a bigger halo than year-matched controls in most years, but the gap could still be chance at this sample size (see `summary.md` for the exact gap and p-value).
-- **Bigger sales don't mean a bigger halo.** Among strong-music films, platinum count and halo are uncorrelated, so it's "great soundtrack," not "best-selling soundtrack," that matters, if anything does.
-- **The archetype isn't the best example.** *Garden State* sits near zero; *Forrest Gump*, *Footloose*, *Top Gun* and *The Bodyguard* show the pattern more clearly.
-- **Critics' darlings break the pattern.** *Saturday Night Fever* and *The Little Mermaid* have great music *and* critic scores above audience ones.
+- **No sign of a music halo once the sample is rule-based and larger.** Platinum-soundtrack films lean slightly toward audiences (+0.09 SD vs controls) but that's well within chance (p ≈ 0.34). Oscar-winning scores lean the *other* way (−0.18 SD). Holding genre, sequel and decade fixed, the music effect is about −0.2 SD and not significant, with or without the musical flag.
+- **Why the earlier "leaning yes" faded:** the first sample compared mostly weaker pop-soundtrack films against a few controls. Oscar score winners are prestige films that critics adore, so they sit on the critics' side, and blockbuster controls like *Terminator 2* and *Jurassic Park* turn out to be audience favorites in their own right.
+- **Selection caveat:** an Oscar is itself a prestige signal, so the score set partly measures "critics' darlings." A Best Picture flag (phase 2) would separate the two.
+- **The archetype isn't the best example.** *Garden State* sits near zero; *Forrest Gump*, *Footloose* and *Top Gun* still show the pattern on their own, but they're individual cases, not a trend.
 
 ## Caveats
 
 - Z-scores are relative to this sample; grades shift as films are added.
 - The Mental Floss list may lag the RIAA (it shows *The Bodyguard* at 18×; RIAA certified 19× in June 2025). Check against the RIAA database.
-- Control exclusions other than *Beverly Hills Cop* were applied from box-office and Oscar records without re-verifying each one; confirm against Box Office Mojo year pages and the Academy's database.
+- Control exclusions not marked "verified" were applied from box-office and Oscar records without re-checking each one; confirm against Box Office Mojo year pages and the Academy's database.
+- *Jurassic Park*'s John Williams score is iconic but wasn't Oscar-nominated, so it counts as a control. That's a known weakness of the rule.
+- Genre tags are one primary genre per film, assigned by hand from IMDb's genre list.
 - IMDb ratings were taken from pages of different dates; refresh in one pass before publishing.
-- The rule-based sample is mostly 1977–2000 (the album-buying era), so it says little about the streaming era.
-- *Saturday Night Fever*, *The Jazz Singer*, *Smokey and the Bandit*, *Stir Crazy* and *Home Alone* rest on fewer than 10 critic reviews.
+- The sample is 1977–2000 plus four hand-picks, so it says little about the streaming era.
+- Several Metascores rest on fewer than 10 critic reviews (flagged with * in `summary.md`); *Porky's* review count is unknown.
 
 ## Open items
 
+- Phase 2 confounders: star following, vote polarization, Best Picture flag.
 - Cross-check with a second critic source (Rotten Tomatoes average rating, not the Tomatometer %) and Letterboxd.
-- Add a music measure that catches scores (Oscar/Grammy music nominations, streaming counts) and a streaming-era strong-music set.
-- Grow the sample (e.g. every Best Original Score nominee) to tighten the p-value.
-- Check Metacritic and Rotten Tomatoes terms before automating any data pulls.
+- Add all Best Original Score *nominees* (~120) and a streaming-era strong-music set.
+- Check Metacritic, Rotten Tomatoes and IMDb terms before automating any data pulls.
