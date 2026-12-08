@@ -80,3 +80,13 @@ Backlash campaigns are mostly a social-media-era pattern; little of this 1977–
 - Cross-check with a second critic source (Rotten Tomatoes average rating, not the Tomatometer %) and Letterboxd.
 - Add all Best Original Score *nominees* (~120) and a streaming-era strong-music set.
 - Check Metacritic, Rotten Tomatoes and IMDb terms before automating any data pulls.
+
+## Streaming era (in progress)
+
+`streaming_frame.csv` lists the 2001–2024 sample, chosen by rule (164 films):
+
+- **strong_compilation (95):** every *film* nominated for the Grammy for Best Compilation Soundtrack for Visual Media, 2002–2025 ceremonies (TV, documentaries and stage shows excluded). Captures curated-soundtrack films like *Garden State*, *Juno*, *Guardians of the Galaxy*, *Baby Driver*.
+- **strong_score (21):** Best Original Score Oscar winners 2001–2024 not already above.
+- **control (48):** the top 2 domestic grossers each year (The Numbers, calendar-year chart) with no Oscar score or song nomination, no Grammy compilation nomination, and no platinum soundtrack. *Spider-Man* (2002) excluded: platinum soundtrack (verified).
+
+Still to collect: IMDb rating (official IMDb dataset; personal, non-commercial use), Metascore and review count, genre/sequel/musical tags, domestic gross, and a "music outshines the film" measure (Last.fm soundtrack listeners vs. IMDb vote count; RIAA units per ticket as backup).
