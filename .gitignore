@@ -155,3 +155,6 @@ vite.config.ts.timestamp-*
 # Python
 __pycache__/
 *.pyc
+
+# Garden State Index: generated chart (rebuild with analyze.py)
+dashboards/garden-state-index/*.png

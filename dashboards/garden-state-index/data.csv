@@ -1,10 +1,10 @@
-film,year,imdb,riaa_platinum_us,quadrant,notes
-The Bodyguard,1992,6.4,19,Index,Highest-certified soundtrack ever; Whitney Houston
-Dirty Dancing,1987,7.1,14,Index,14× platinum; Oscar-winning song
-Saturday Night Fever,1977,6.8,16,Index,16× platinum; defined disco era
-Purple Rain,1984,6.5,13,Index,Prince; 13× platinum
-Top Gun,1986,7.0,9,Index,9× platinum; Kenny Loggins et al.
-Garden State,2004,7.4,1,Index,Archetype; Grammy for compilation
-Home Alone,1990,7.8,0,Index,John Williams masterclass; Oscar-nominated score (commercial album sales low)
-The Godfather,1972,9.2,0,Transcendent,Nino Rota classic; low commercial soundtrack sales relative to reputation
-Interstellar,2014,8.7,0,Transcendent,Hans Zimmer; Gold single for one track, album not multi-platinum US
+film,year,imdb,metacritic,mc_reviews,riaa_platinum_us,metacritic_url,notes
+The Bodyguard,1992,6.4,39,20,19,https://www.metacritic.com/movie/the-bodyguard/,Highest-certified soundtrack ever (19x in June 2025); Whitney Houston
+Dirty Dancing,1987,7.1,65,20,11,https://www.metacritic.com/movie/dirty-dancing/,11x platinum; Oscar-winning song
+Saturday Night Fever,1977,6.8,77,7,16,https://www.metacritic.com/movie/saturday-night-fever/,16x platinum; defined the disco era
+Purple Rain,1984,6.5,55,14,13,https://www.metacritic.com/movie/purple-rain/,Prince; 13x platinum; Oscar for Best Original Song Score
+Top Gun,1986,7.0,50,15,9,https://www.metacritic.com/movie/top-gun/,9x platinum; Kenny Loggins et al.
+Garden State,2004,7.4,67,37,1,https://www.metacritic.com/movie/garden-state/,Archetype; Grammy for compilation soundtrack
+Home Alone,1990,7.8,63,9,0,https://www.metacritic.com/movie/home-alone/,John Williams; Oscar-nominated score and song (album sales low)
+The Godfather,1972,9.2,100,16,0,https://www.metacritic.com/movie/the-godfather/,Nino Rota; low album sales relative to reputation
+Interstellar,2014,8.7,74,46,0,https://www.metacritic.com/movie/interstellar/,Hans Zimmer; Oscar-nominated score; album not multi-platinum in the US

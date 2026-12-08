@@ -1,0 +1,10 @@
+film,year,imdb,metacritic,mc_reviews,riaa_platinum_us,z_audience,z_critic,halo,grade,quadrant,thin_critic_sample
+Interstellar,2014,8.7,74.0,46,0.0,1.39,0.51,0.88,A-,Transcendent,False
+Home Alone,1990,7.8,63.0,9,0.0,0.4,-0.15,0.56,B+,Garden State Index,True
+The Bodyguard,1992,6.4,39.0,20,19.0,-1.13,-1.61,0.48,B,Garden State Index,False
+Top Gun,1986,7.0,50.0,15,9.0,-0.47,-0.94,0.47,B,Garden State Index,False
+Garden State,2004,7.4,67.0,37,1.0,-0.04,0.09,-0.12,C+,Garden State Index,False
+The Godfather,1972,9.2,100.0,16,0.0,1.94,2.09,-0.15,C+,Transcendent,False
+Dirty Dancing,1987,7.1,65.0,20,11.0,-0.37,-0.03,-0.33,C,Garden State Index,False
+Purple Rain,1984,6.5,55.0,14,13.0,-1.02,-0.64,-0.38,C,Garden State Index,False
+Saturday Night Fever,1977,6.8,77.0,7,16.0,-0.69,0.69,-1.39,F,Transcendent,True
