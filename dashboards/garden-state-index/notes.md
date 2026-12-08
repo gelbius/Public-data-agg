@@ -95,7 +95,12 @@ Backlash campaigns are mostly a social-media-era pattern; little of this 1977–
 |--|--|--|--|
 | `streaming_imdb.csv` | IMDb ID, rating, vote count, genres (164/164) | Official IMDb datasets, pulled 2026-12-08 (personal, non-commercial use) | `fetch_imdb.py <dataset folder>` |
 | `streaming_metascore.csv` | Metascore and critic-review count (164/164) | Wikidata review-score claims by Metacritic (CC0), 162 films; *Miles Ahead* and *In the Heights* read from Metacritic by hand | `fetch_metascore.py` |
-| `streaming_lastfm.csv` | Soundtrack album listeners and plays | Last.fm API | `fetch_lastfm.py` (needs `LASTFM_API_KEY`; not yet run) |
+| `streaming_wikipedia.csv` | Soundtrack vs. film Wikipedia pageviews, Jan 2016–Dec 2025, human traffic (101/164 with a ratio) | Wikimedia pageview API; article links from Wikidata | `fetch_wikipedia.py` |
+| `streaming_lastfm.csv` | Soundtrack album listeners and plays | Last.fm API | `fetch_lastfm.py` (not run: since Dec 1, 2026 Last.fm API keys need a paid Pro account) |
+
+**"Music outshines the film" measure, current choice:** `wiki_ratio` = soundtrack article views ÷ film article views. 59 films have no soundtrack article (flagged, not zeroed). 4 have Wikidata titles that now redirect and show near-zero views (*Babel*, *Moana*, *Soul*, *Wakanda Forever*); flagged "suspect title" until fixed by hand. Medians so far: compilation 0.020, score 0.009, control 0.015.
+
+**Last.fm caveat (even with a key):** listening to a soundtrack is split across the proper album and mis-tagged pseudo-artists (e.g. "Garden State Soundtrack", "Juno Soundtrack" with ~11–14k listeners each), so one album lookup undercounts. A hand-read sample of ~20 public album pages, compared with `wiki_ratio`, should decide whether Last.fm is worth paying for; Last.fm blocks those pages from the cloud workspace, so the sample needs a regular browser.
 
 Matching notes: every film matched IMDb by title + year. *Once* and *Miles Ahead* sit one year earlier on IMDb (festival premieres); *Sweeney Todd* is matched by hand to its full IMDb title. No Metascore rests on fewer than 10 reviews. Wikidata's scores were read between July 2023 and 2026, so a few may have drifted by a point or two.
 
