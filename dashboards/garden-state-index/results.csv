@@ -1,10 +1,37 @@
-film,year,imdb,metacritic,mc_reviews,riaa_platinum_us,z_audience,z_critic,halo,grade,quadrant,thin_critic_sample
-Interstellar,2014,8.7,74.0,46,0.0,1.39,0.51,0.88,A-,Transcendent,False
-Home Alone,1990,7.8,63.0,9,0.0,0.4,-0.15,0.56,B+,Garden State Index,True
-The Bodyguard,1992,6.4,39.0,20,19.0,-1.13,-1.61,0.48,B,Garden State Index,False
-Top Gun,1986,7.0,50.0,15,9.0,-0.47,-0.94,0.47,B,Garden State Index,False
-Garden State,2004,7.4,67.0,37,1.0,-0.04,0.09,-0.12,C+,Garden State Index,False
-The Godfather,1972,9.2,100.0,16,0.0,1.94,2.09,-0.15,C+,Transcendent,False
-Dirty Dancing,1987,7.1,65.0,20,11.0,-0.37,-0.03,-0.33,C,Garden State Index,False
-Purple Rain,1984,6.5,55.0,14,13.0,-1.02,-0.64,-0.38,C,Garden State Index,False
-Saturday Night Fever,1977,6.8,77.0,7,16.0,-0.69,0.69,-1.39,F,Transcendent,True
+film,year,role,imdb,metacritic,mc_reviews,riaa_platinum_us,z_audience,z_critic,halo,grade,quadrant,thin_critic_sample
+Interstellar,2014,hand_picked,8.7,74.0,46,0.0,2.08,0.75,1.33,A,"strong film, strong music",False
+Forrest Gump,1994,strong_rule,8.8,82.0,20,12.0,2.21,1.29,0.92,A-,"strong film, strong music",False
+Home Alone,1990,hand_picked,7.8,63.0,9,0.0,0.89,0.01,0.88,A-,"weaker film, strong music",True
+Home Alone 2: Lost in New York,1992,control,6.9,46.0,22,0.0,-0.31,-1.14,0.83,A-,"weaker film, forgettable music",False
+Footloose,1984,strong_rule,6.6,42.0,12,9.0,-0.7,-1.41,0.71,B+,"weaker film, strong music",False
+Top Gun,1986,strong_rule,7.0,50.0,15,9.0,-0.17,-0.87,0.7,B+,"weaker film, strong music",False
+Smokey and the Bandit,1977,control,7.0,50.0,6,0.0,-0.17,-0.87,0.7,B+,"weaker film, forgettable music",True
+The Bodyguard,1992,strong_rule,6.4,39.0,20,19.0,-0.97,-1.61,0.64,B+,"weaker film, strong music",False
+Flashdance,1983,strong_rule,6.2,39.0,11,6.0,-1.23,-1.61,0.38,B,"weaker film, strong music",False
+"O Brother, Where Art Thou?",2000,strong_rule,7.7,69.0,30,8.0,0.75,0.41,0.34,B,"weaker film, strong music",False
+The Jazz Singer,1980,strong_rule,6.0,37.0,8,5.0,-1.5,-1.75,0.25,B-,"weaker film, strong music",True
+The Godfather,1972,hand_picked,9.2,100.0,16,0.0,2.74,2.5,0.24,B-,"strong film, strong music",False
+True Lies,1994,control,7.3,63.0,17,0.0,0.22,0.01,0.22,B-,"weaker film, forgettable music",False
+Titanic,1997,strong_rule,7.9,75.0,35,11.0,1.02,0.82,0.2,B-,"strong film, strong music",False
+How the Grinch Stole Christmas,2000,control,6.4,46.0,29,0.0,-0.97,-1.14,0.17,B-,"weaker film, forgettable music",False
+The Lion King,1994,strong_rule,8.5,88.0,30,10.0,1.81,1.69,0.12,B-,"strong film, strong music",False
+Evita,1996,strong_rule,6.3,45.0,23,5.0,-1.1,-1.21,0.11,B-,"weaker film, strong music",False
+Independence Day,1996,control,7.0,59.0,19,0.0,-0.17,-0.26,0.09,B-,"weaker film, forgettable music",False
+The Big Chill,1983,strong_rule,7.1,61.0,12,6.0,-0.04,-0.13,0.09,B-,"weaker film, strong music",False
+Garden State,2004,hand_picked,7.4,67.0,37,1.0,0.36,0.28,0.08,B-,"weaker film, strong music",False
+City of Angels,1998,strong_rule,6.7,54.0,22,5.0,-0.57,-0.6,0.03,B-,"weaker film, strong music",False
+Stir Crazy,1980,control,6.7,56.0,6,0.0,-0.57,-0.46,-0.11,C+,"weaker film, forgettable music",True
+Dirty Dancing,1987,strong_rule,7.1,65.0,20,11.0,-0.04,0.14,-0.18,C+,"weaker film, strong music",False
+Gremlins,1984,control,7.3,70.0,13,0.0,0.22,0.48,-0.26,C,"strong film, forgettable music",False
+Lethal Weapon 2,1989,control,7.3,70.0,21,0.0,0.22,0.48,-0.26,C,"strong film, forgettable music",False
+Purple Rain,1984,strong_rule,6.5,55.0,14,13.0,-0.83,-0.53,-0.3,C,"weaker film, strong music",False
+Grease,1978,strong_rule,7.2,70.0,15,8.0,0.09,0.48,-0.39,C,"strong film, strong music",False
+Space Jam,1996,strong_rule,6.5,57.0,31,6.0,-0.83,-0.4,-0.44,C,"weaker film, strong music",False
+There's Something About Mary,1998,control,7.1,69.0,29,0.0,-0.04,0.41,-0.45,C,"weaker film, forgettable music",False
+The Lost World: Jurassic Park,1997,control,6.5,59.0,18,0.0,-0.83,-0.26,-0.57,C-,"weaker film, forgettable music",False
+Crocodile Dundee,1986,control,6.6,62.0,13,0.0,-0.7,-0.06,-0.64,C-,"weaker film, forgettable music",False
+National Lampoon's Animal House,1978,control,7.4,79.0,13,0.0,0.36,1.09,-0.73,C-,"strong film, forgettable music",False
+WarGames,1983,control,7.1,77.0,15,0.0,-0.04,0.95,-0.99,D,"strong film, forgettable music",False
+The Little Mermaid,1989,strong_rule,7.6,88.0,24,6.0,0.62,1.69,-1.07,F,"strong film, strong music",False
+Three Men and a Baby,1987,control,6.1,61.0,16,0.0,-1.36,-0.13,-1.24,F,"weaker film, forgettable music",False
+Saturday Night Fever,1977,strong_rule,6.8,77.0,7,16.0,-0.44,0.95,-1.39,F,"strong film, strong music",True
