@@ -2,6 +2,15 @@
  "_doc": "What notable investors, fund managers and CEOs are saying about tech valuations. Quotes are copied word for word from the linked article (which may itself quote a post on Substack, LinkedIn or X). Newest first; keep about the last two months. Every row needs a source link.",
  "quotes": [
   {
+   "date": "2026-12-09",
+   "who": "Dan Chung",
+   "role": "CEO and CIO, Fred Alger Management",
+   "quote": "It's huge secular momentum. None of that is going away as far as I'm concerned.",
+   "context": "Told CNBC he remains long AI despite the sell-off, calling Anthropic \"a generational company\" and saying investors should weigh their opportunities now that everything has come down.",
+   "outlet": "CNBC",
+   "source": "https://www.cnbc.com/2026/12/09/dan-chungs-ai-stock-picks-anthropic-tsmc-and-more.html"
+  },
+  {
    "date": "2026-12-08",
    "who": "Phil Blancato",
    "role": "Chief market strategist, Osaic",
@@ -23,7 +32,7 @@
    "date": "2026-12-03",
    "who": "Jim Masturzo",
    "role": "Chief investment officer, Syzygy Asset Management",
-   "quote": "They are expensive, but that doesn’t necessarily mean, from our perspective, that there’s a bubble that’s about to burst.",
+   "quote": "They are expensive, but that doesn\u2019t necessarily mean, from our perspective, that there\u2019s a bubble that\u2019s about to burst.",
    "context": "To the Los Angeles Times, saying tech valuations are high but backed by strong financial results.",
    "outlet": "Los Angeles Times",
    "source": "https://www.aol.com/articles/ai-backlash-arrived-silicon-valley-110000000.html"
@@ -45,15 +54,6 @@
    "context": "Arguing tech gains since January 2024 came mainly from earnings growth rather than rising valuations.",
    "outlet": "The Irish Times",
    "source": "https://www.irishtimes.com/special-reports/2026/12/02/are-we-heading-for-a-dotcom-bust-mark-two/"
-  },
-  {
-   "date": "2026-11-23",
-   "who": "Mike Wilson",
-   "role": "Chief US equity strategist, Morgan Stanley",
-   "quote": "This is the fat pitch we have patiently been waiting for, and we're not going to miss it",
-   "context": "In a Monday research note arguing the November selloff pushed the S&P 500 below fair value.",
-   "outlet": "CNBC",
-   "source": "https://www.cnbc.com/2026/11/23/morgan-stanley-says-this-is-a-big-buying-opportunity-were-not-going-to-miss-it.html"
   },
   {
    "date": "2026-11-23",

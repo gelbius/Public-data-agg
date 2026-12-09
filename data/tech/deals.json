@@ -297,7 +297,7 @@
     "total": 200000000.0,
     "approx": true,
     "investors": [
-     "Entrée Capital",
+     "Entr\u00e9e Capital",
      "Team8",
      "Wing VC",
      "Norwest",
@@ -408,7 +408,7 @@
    "value_kind": "undisclosed",
    "value": null,
    "consideration": "Undisclosed",
-   "note": "AI chip startup; agreements signed August–September per AMD's 10-Q.",
+   "note": "AI chip startup; agreements signed August\u2013September per AMD's 10-Q.",
    "source": "https://www.sec.gov/Archives/edgar/data/0000002488/000000248826000191/amd-20260926.htm",
    "funding": {
     "total": 219000000.0,
@@ -446,7 +446,7 @@
    "value": 190000000000.0,
    "raised": 5000000000.0,
    "consideration": "Primary investment",
-   "note": "$5B raised at about $188–190B valuation.",
+   "note": "$5B raised at about $188\u2013190B valuation.",
    "source": "https://valueaddvc.com/blog/biggest-us-startup-funding-rounds-of-2026-tracked-and-ranked"
   },
   {
@@ -547,6 +547,19 @@
    "consideration": "Cash",
    "note": "$51.00 per share, 31% premium to the unaffected price; enterprise value about $2.7B. Closed September 2019.",
    "source": "https://shutterflyinc.com/shutterfly-inc-agrees-acquired-certain-funds-managed-affiliates-apollo-global-management-cash-transaction-enterprise-value-2-7-billion/"
+  },
+  {
+   "date": "2026-12-08",
+   "acquirer": "Samsung Electronics",
+   "target": "Modexus Solutions (formerly Modine)",
+   "target_ticker": "MOD",
+   "type": "Strategic",
+   "segment": "AI infrastructure & chips",
+   "value_kind": "equity",
+   "value": 14500000000.0,
+   "consideration": "Cash",
+   "note": "$267.35 per share in cash, funded from Samsung's cash on hand. Thermal-management maker focused on data center cooling and commercial HVAC; Samsung's largest acquisition. Expected to close mid-2027.",
+   "source": "https://www.sec.gov/Archives/edgar/data/0000067347/000110465926135799/tm2631533d1_ex99-1.htm"
   }
  ]
 }
