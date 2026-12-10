@@ -16,14 +16,14 @@
    "latest": "2026-11-01"
   },
   "CPIAUCSL": {
-   "count": 165,
+   "count": 166,
    "fetched": "2026-12-10",
-   "latest": "2026-10-01"
+   "latest": "2026-11-01"
   },
   "CPILFESL": {
-   "count": 165,
+   "count": 166,
    "fetched": "2026-12-10",
-   "latest": "2026-10-01"
+   "latest": "2026-11-01"
   },
   "CSUSHPISA": {
    "count": 333,
@@ -56,9 +56,9 @@
    "latest": "2025-01-01"
   },
   "MORTGAGE30US": {
-   "count": 2906,
+   "count": 2907,
    "fetched": "2026-12-10",
-   "latest": "2026-12-03"
+   "latest": "2026-12-10"
   },
   "MSPUS": {
    "count": 111,
