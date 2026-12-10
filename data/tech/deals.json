@@ -560,6 +560,34 @@
    "consideration": "Cash",
    "note": "$267.35 per share in cash, funded from Samsung's cash on hand. Thermal-management maker focused on data center cooling and commercial HVAC; Samsung's largest acquisition. Expected to close mid-2027.",
    "source": "https://www.sec.gov/Archives/edgar/data/0000067347/000110465926135799/tm2631533d1_ex99-1.htm"
+  },
+  {
+   "date": "2026-09-03",
+   "acquirer": "Nvidia",
+   "target": "Hugging Face",
+   "target_ticker": null,
+   "type": "Strategic",
+   "segment": "AI platforms",
+   "value_kind": "equity",
+   "value": 11900000000.0,
+   "consideration": "Undisclosed",
+   "note": "Open-source AI model and dataset hub. About $11.9B payable to Hugging Face stockholders plus an equity retention program of up to about $1.0B for employees (about $12.9B in total). Nvidia committed to keep the platform open. Expected to close in the first half of 2027, subject to regulatory approvals.",
+   "source": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000078/nvda-20260902.htm",
+   "funding": {
+    "total": 395000000.0,
+    "approx": true,
+    "investors": [
+     "Salesforce Ventures",
+     "Google",
+     "Amazon",
+     "Nvidia",
+     "Intel",
+     "Sequoia Capital",
+     "Lux Capital",
+     "Coatue"
+    ],
+    "source": "https://techcrunch.com/2023/08/24/hugging-face-raises-235m-from-investors-including-salesforce-and-nvidia/"
+   }
   }
  ]
 }
