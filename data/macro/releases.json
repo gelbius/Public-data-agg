@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-10",
+ "fetched": "2026-12-11",
  "series": {
   "UNRATE": {
    "rid": "50",
@@ -9,22 +9,17 @@
   "CPIAUCSL": {
    "rid": "10",
    "release": "Consumer Price Index",
-   "dates": [
-    "2026-12-10"
-   ]
+   "dates": []
   },
   "CPILFESL": {
    "rid": "10",
    "release": "Consumer Price Index",
-   "dates": [
-    "2026-12-10"
-   ]
+   "dates": []
   },
   "FEDFUNDS": {
    "rid": "18",
    "release": "H.15 Selected Interest Rates",
    "dates": [
-    "2026-12-10",
     "2026-12-11",
     "2026-12-14",
     "2026-12-15",
@@ -45,7 +40,6 @@
    "rid": "190",
    "release": "Primary Mortgage Market Survey",
    "dates": [
-    "2026-12-10",
     "2026-12-17",
     "2026-12-24",
     "2026-12-31"
@@ -89,7 +83,6 @@
    "rid": "242",
    "release": "Recession Indicators Series",
    "dates": [
-    "2026-12-10",
     "2026-12-11",
     "2026-12-14",
     "2026-12-15",
