@@ -20,6 +20,15 @@
    "source": "https://www.cnbc.com/2026/12/09/dan-chungs-ai-stock-picks-anthropic-tsmc-and-more.html"
   },
   {
+   "date": "2026-12-09",
+   "who": "Alexa von Tobel",
+   "role": "Founder and Managing Partner, Inspired Capital",
+   "quote": "We're going to see some businesses flying to the moon and then, all of a sudden, are zeroed out pretty quickly",
+   "context": "Speaking at Bloomberg's Women, Money and Power event in London, warning that venture investors face catastrophic losses in AI as big tech copies and outspends startups.",
+   "outlet": "TheStreet (via Yahoo Finance)",
+   "source": "https://finance.yahoo.com/technology/ai/articles/vcs-may-suffer-catastrophic-losses-233300765.html"
+  },
+  {
    "date": "2026-12-08",
    "who": "Phil Blancato",
    "role": "Chief market strategist, Osaic",
@@ -41,7 +50,7 @@
    "date": "2026-12-03",
    "who": "Jim Masturzo",
    "role": "Chief investment officer, Syzygy Asset Management",
-   "quote": "They are expensive, but that doesn\u2019t necessarily mean, from our perspective, that there\u2019s a bubble that\u2019s about to burst.",
+   "quote": "They are expensive, but that doesn’t necessarily mean, from our perspective, that there’s a bubble that’s about to burst.",
    "context": "To the Los Angeles Times, saying tech valuations are high but backed by strong financial results.",
    "outlet": "Los Angeles Times",
    "source": "https://www.aol.com/articles/ai-backlash-arrived-silicon-valley-110000000.html"
@@ -72,15 +81,6 @@
    "context": "To Reuters, after Nvidia reinstated Jensen Huang as CEO and AI stocks rebounded.",
    "outlet": "Fortune",
    "source": "https://fortune.com/2026/11/23/wall-street-ai-stock-market-selloff-8-trillion-loss-nvidia-jensen-huang-return-anthropic-ipo-memory-chips-rebound/"
-  },
-  {
-   "date": "2026-11-20",
-   "who": "Yuri Khodjamirian",
-   "role": "Chief investment officer, Tema ETFs",
-   "quote": "Right now it looks cheap, but will companies like Micron and Nvidia actually deliver?",
-   "context": "On CNBC's ETF Edge, discussing AI stock valuations after the November selloff and Anthropic's IPO.",
-   "outlet": "CNBC",
-   "source": "https://www.cnbc.com/2026/11/20/anthropic-ipo-ai-stock-market-selloff.html"
   }
  ]
 }
