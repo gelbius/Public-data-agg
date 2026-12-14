@@ -2,6 +2,15 @@
  "_doc": "What notable investors, fund managers and CEOs are saying about tech valuations. Quotes are copied word for word from the linked article (which may itself quote a post on Substack, LinkedIn or X). Newest first; keep about the last two months. Every row needs a source link.",
  "quotes": [
   {
+   "date": "2026-12-14",
+   "who": "Horacia Naidoo-McCarthy",
+   "role": "Manager, Institutional Clients, Allan Gray",
+   "quote": "Memory-chip manufacturers Micron, SK Hynix and Samsung trade on single-digit price-to-earnings ratios. Those aren't unreasonable valuations and don't satisfy bubble-like characteristics,",
+   "context": "Speaking at an Allan Gray event on whether the AI boom is a bubble; she said capital spending funded partly by debt is the most concerning area.",
+   "outlet": "FA News",
+   "source": "https://www.fanews.co.za/article/investments/8/general/1133/are-investors-in-an-ai-bubble/45418"
+  },
+  {
    "date": "2026-12-10",
    "who": "Sarah Guo",
    "role": "Founder, Conviction",
@@ -72,15 +81,6 @@
    "context": "Arguing tech gains since January 2024 came mainly from earnings growth rather than rising valuations.",
    "outlet": "The Irish Times",
    "source": "https://www.irishtimes.com/special-reports/2026/12/02/are-we-heading-for-a-dotcom-bust-mark-two/"
-  },
-  {
-   "date": "2026-11-23",
-   "who": "James St. Aubin",
-   "role": "Chief investment officer, Ocean Park Asset Management",
-   "quote": "Jensen's return doesn't answer the big questions investors were grappling with regarding the ROI on the AI build-out",
-   "context": "To Reuters, after Nvidia reinstated Jensen Huang as CEO and AI stocks rebounded.",
-   "outlet": "Fortune",
-   "source": "https://fortune.com/2026/11/23/wall-street-ai-stock-market-selloff-8-trillion-loss-nvidia-jensen-huang-return-anthropic-ipo-memory-chips-rebound/"
   }
  ]
 }

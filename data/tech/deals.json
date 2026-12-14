@@ -297,7 +297,7 @@
     "total": 200000000.0,
     "approx": true,
     "investors": [
-     "Entr\u00e9e Capital",
+     "Entrée Capital",
      "Team8",
      "Wing VC",
      "Norwest",
@@ -408,7 +408,7 @@
    "value_kind": "undisclosed",
    "value": null,
    "consideration": "Undisclosed",
-   "note": "AI chip startup; agreements signed August\u2013September per AMD's 10-Q.",
+   "note": "AI chip startup; agreements signed August–September per AMD's 10-Q.",
    "source": "https://www.sec.gov/Archives/edgar/data/0000002488/000000248826000191/amd-20260926.htm",
    "funding": {
     "total": 219000000.0,
@@ -446,7 +446,7 @@
    "value": 190000000000.0,
    "raised": 5000000000.0,
    "consideration": "Primary investment",
-   "note": "$5B raised at about $188\u2013190B valuation.",
+   "note": "$5B raised at about $188–190B valuation.",
    "source": "https://valueaddvc.com/blog/biggest-us-startup-funding-rounds-of-2026-tracked-and-ranked"
   },
   {
@@ -588,6 +588,20 @@
     ],
     "source": "https://techcrunch.com/2023/08/24/hugging-face-raises-235m-from-investors-including-salesforce-and-nvidia/"
    }
+  },
+  {
+   "date": "2026-12-14",
+   "acquirer": "Investors incl. Nvidia",
+   "target": "Perplexity",
+   "target_ticker": null,
+   "type": "Venture round",
+   "segment": "AI platforms",
+   "value_kind": "post_money",
+   "value": 35000000000.0,
+   "raised": null,
+   "consideration": "Primary investment",
+   "note": "CEO Aravind Srinivas disclosed on LinkedIn a round at a $35B valuation (not stated whether pre- or post-money) with substantial backing from Nvidia; size of the round not disclosed. Up from $20B in September 2025. AI answer engine; says enterprise is 48% of revenue.",
+   "source": "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia"
   }
  ]
 }
