@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-14",
+ "fetched": "2026-12-15",
  "series": {
   "UNRATE": {
    "rid": "50",
@@ -20,7 +20,6 @@
    "rid": "18",
    "release": "H.15 Selected Interest Rates",
    "dates": [
-    "2026-12-14",
     "2026-12-15",
     "2026-12-16",
     "2026-12-17",
@@ -82,7 +81,6 @@
    "rid": "242",
    "release": "Recession Indicators Series",
    "dates": [
-    "2026-12-14",
     "2026-12-15",
     "2026-12-16",
     "2026-12-17",
