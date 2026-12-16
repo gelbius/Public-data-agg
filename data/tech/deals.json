@@ -2,6 +2,47 @@
  "_doc": "Curated tech deals (M&A, take-privates, large venture rounds), newest first, kept indefinitely: the page filters by date range, sector and type. Values as announced (USD); approx = reported by press, not confirmed. For targets that filed with the SEC, revenue, EBITDA and multiples are computed from the target's own filings for the 12 months before the announcement. funding = what an acquired private company raised before the deal, and key investors. Every row needs a source link.",
  "deals": [
   {
+   "date": "2026-12-16",
+   "acquirer": "AppLovin",
+   "target": "Criteo",
+   "target_ticker": "CRTO",
+   "type": "Strategic",
+   "segment": "Software",
+   "value_kind": "equity",
+   "value": 1500000000.0,
+   "consideration": "Cash",
+   "note": "Binding offer of $27.50 per share in cash (about $1.2B net of cash and marketable securities), a 55% premium to the unaffected 30-day average price through July 2, 2026; funded from cash on hand. Criteo can accept by exercising a put option after French works-council consultation and its U.S. redomiciliation. Ad-tech company; expected to close mid-2027.",
+   "source": "https://www.sec.gov/Archives/edgar/data/0001751008/000119312526498548/d175026dex991.htm"
+  },
+  {
+   "date": "2026-12-16",
+   "acquirer": "Investors led by Coatue",
+   "target": "Ramp",
+   "target_ticker": null,
+   "type": "Venture round",
+   "segment": "Fintech / insurtech",
+   "value_kind": "post_money",
+   "value": 78000000000.0,
+   "raised": 3000000000.0,
+   "consideration": "Primary investment",
+   "note": "$3B primary round at a $78B valuation (not stated whether pre- or post-money); Thrive Capital, Founders Fund and TPG co-led. Corporate card and spend-management software; says it has more than $2.5B in annualized revenue and about $8B raised in total.",
+   "source": "https://finance.yahoo.com/technology/ai/articles/ramp-raises-3-billion-78-140000175.html"
+  },
+  {
+   "date": "2026-12-16",
+   "acquirer": "Investors led by TPG",
+   "target": "Databricks",
+   "target_ticker": null,
+   "type": "Venture round",
+   "segment": "Software",
+   "value_kind": "post_money",
+   "value": 236000000000.0,
+   "raised": 4000000000.0,
+   "consideration": "Primary investment",
+   "note": "$4B strategic round at a $236B valuation (not stated whether pre- or post-money), up from $190B in August; co-led by Clearlake, J.P. Morgan Asset Management and T. Rowe Price. Says revenue run-rate passed $8B, up more than 70% year over year.",
+   "source": "https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year"
+  },
+  {
    "date": "2026-12-03",
    "acquirer": "Investors led by Founders Fund, General Catalyst, Lightspeed, Khosla Ventures and Avenir",
    "target": "Cognition",

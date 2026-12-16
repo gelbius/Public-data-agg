@@ -155,7 +155,8 @@
       "ME",
       "BILL",
       "ZS",
-      "MOD"
+      "MOD",
+      "CRTO"
     ],
     "cik": {
       "SFLY": 1125920,
@@ -173,7 +174,8 @@
     "ME",
     "BILL",
     "ZS",
-    "MOD"
+    "MOD",
+    "CRTO"
   ],
   "manual_refresh": true
 }
