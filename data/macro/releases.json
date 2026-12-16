@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-15",
+ "fetched": "2026-12-16",
  "series": {
   "UNRATE": {
    "rid": "50",
@@ -20,7 +20,6 @@
    "rid": "18",
    "release": "H.15 Selected Interest Rates",
    "dates": [
-    "2026-12-15",
     "2026-12-16",
     "2026-12-17",
     "2026-12-18",
@@ -81,7 +80,6 @@
    "rid": "242",
    "release": "Recession Indicators Series",
    "dates": [
-    "2026-12-15",
     "2026-12-16",
     "2026-12-17",
     "2026-12-18",
@@ -100,7 +98,6 @@
    "rid": "183",
    "release": "Gasoline and Diesel Fuel Update",
    "dates": [
-    "2026-12-15",
     "2026-12-22",
     "2026-12-29"
    ]
