@@ -6,7 +6,7 @@
  },
  "btos": {
   "fetched": "2026-12-17",
-  "latest_wave": "202624"
+  "latest_wave": "202625"
  },
  "fetched": "2026-12-17",
  "fred": {
@@ -56,9 +56,9 @@
    "latest": "2025-01-01"
   },
   "MORTGAGE30US": {
-   "count": 2907,
+   "count": 2908,
    "fetched": "2026-12-17",
-   "latest": "2026-12-10"
+   "latest": "2026-12-17"
   },
   "MSPUS": {
    "count": 111,
