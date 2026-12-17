@@ -2,6 +2,15 @@
  "_doc": "What notable investors, fund managers and CEOs are saying about tech valuations. Quotes are copied word for word from the linked article (which may itself quote a post on Substack, LinkedIn or X). Newest first; keep about the last two months. Every row needs a source link.",
  "quotes": [
   {
+   "date": "2026-12-17",
+   "who": "Kamakshya Trivedi",
+   "role": "Strategist, Goldman Sachs",
+   "quote": "This kind of transition may be more challenging for markets than for the economy,",
+   "context": "In a client note warning that stocks could still fall sharply as AI spending growth slows, even if the spending itself keeps rising.",
+   "outlet": "Yahoo Finance",
+   "source": "https://finance.yahoo.com/markets/article/ai-spending-could-keep-growing-and-stocks-could-still-get-crushed-goldman-sachs-warns-114316989.html"
+  },
+  {
    "date": "2026-12-14",
    "who": "Horacia Naidoo-McCarthy",
    "role": "Manager, Institutional Clients, Allan Gray",
@@ -70,15 +79,6 @@
    "role": "Strategist, TS Lombard",
    "quote": "The crash is coming. The only question is what to do about it",
    "context": "His advice: a diversified global equity portfolio holding less AI stock than the index, adding \"Don't try to be early.\"",
-   "outlet": "The Irish Times",
-   "source": "https://www.irishtimes.com/special-reports/2026/12/02/are-we-heading-for-a-dotcom-bust-mark-two/"
-  },
-  {
-   "date": "2026-12-02",
-   "who": "Michael Cembalest",
-   "role": "Chairman of market and investment strategy, J.P. Morgan Asset & Wealth Management",
-   "quote": "less susceptible to rapid declines than those driven mostly by multiples",
-   "context": "Arguing tech gains since January 2024 came mainly from earnings growth rather than rising valuations.",
    "outlet": "The Irish Times",
    "source": "https://www.irishtimes.com/special-reports/2026/12/02/are-we-heading-for-a-dotcom-bust-mark-two/"
   }

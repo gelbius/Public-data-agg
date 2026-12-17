@@ -643,6 +643,35 @@
    "consideration": "Primary investment",
    "note": "CEO Aravind Srinivas disclosed on LinkedIn a round at a $35B valuation (not stated whether pre- or post-money) with substantial backing from Nvidia; size of the round not disclosed. Up from $20B in September 2025. AI answer engine; says enterprise is 48% of revenue.",
    "source": "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia"
+  },
+  {
+   "date": "2026-12-16",
+   "acquirer": "Investors led by Cyberstarts",
+   "target": "Cyera",
+   "target_ticker": null,
+   "type": "Venture round",
+   "segment": "Software",
+   "value_kind": "post_money",
+   "value": 20000000000.0,
+   "raised": 1000000000.0,
+   "consideration": "Primary investment",
+   "note": "$1B Series H at a $20B valuation (not stated whether pre- or post-money), up from $12B about three months earlier. AI data-security platform; Accel, Blackstone, Coatue, Goldman Sachs Alternatives, Morgan Stanley Investment Management, Sequoia and Temasek also took part.",
+   "source": "https://www.cyera.com/press-releases/cyera-raises-1-billion-to-deliver-the-intelligent-platform-needed-to-secure-the-agentic-enterprise"
+  },
+  {
+   "date": "2026-12-16",
+   "acquirer": "Investors led by Avenir and Lux Capital",
+   "target": "Physical Intelligence",
+   "target_ticker": null,
+   "type": "Venture round",
+   "segment": "AI platforms",
+   "value_kind": "post_money",
+   "value": 20600000000.0,
+   "raised": 1500000000.0,
+   "approx": true,
+   "consideration": "Primary investment",
+   "note": "Reported to have raised more than $1.5B at a $20.6B valuation, led by existing investors Avenir and Lux Capital; up from about $11.5B earlier in 2026. Builds AI foundation models for robots; terms are press-reported, not company-confirmed.",
+   "source": "https://www.forbes.com/sites/annatong/2026/12/16/robot-startup-physical-intelligence-raises-15-billion-at-206-billion-valuation/"
   }
  ]
 }
