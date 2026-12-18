@@ -672,6 +672,33 @@
    "consideration": "Primary investment",
    "note": "Reported to have raised more than $1.5B at a $20.6B valuation, led by existing investors Avenir and Lux Capital; up from about $11.5B earlier in 2026. Builds AI foundation models for robots; terms are press-reported, not company-confirmed.",
    "source": "https://www.forbes.com/sites/annatong/2026/12/16/robot-startup-physical-intelligence-raises-15-billion-at-206-billion-valuation/"
+  },
+  {
+   "date": "2026-12-18",
+   "acquirer": "Renesas Electronics",
+   "target": "Aras",
+   "target_ticker": null,
+   "type": "Strategic",
+   "segment": "Software",
+   "value_kind": "equity",
+   "value": 2250000000.0,
+   "consideration": "Cash",
+   "note": "Buys the holding company that owns Aras, a product-lifecycle-management (PLM) software maker, from GI Partners (about 88.9%) and founders/management. Base price of $2.25B in cash, adjusted at closing for cash, debt and working capital; about 13x Aras's 2025 revenue of $174.8M (loss-making). Funded from cash on hand; expected to close in the first half of 2027.",
+   "source": "https://www.renesas.com/en/about/newsroom/regarding-acquisition-aras-corporation",
+   "funding": {
+    "range": [
+     114200000.0,
+     139980000.0
+    ],
+    "investors": [
+     "GI Partners",
+     "Silver Lake",
+     "Goldman Sachs",
+     "Matrix Partners",
+     "Oak Investment Partners"
+    ],
+    "source": "https://www.cbinsights.com/company/aras/financials"
+   }
   }
  ]
 }
