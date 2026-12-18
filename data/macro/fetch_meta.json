@@ -1,14 +1,14 @@
 {
  "bls_ce": {
-  "fetched": "2026-12-17",
+  "fetched": "2026-12-18",
   "latest_year": "2025",
   "source": "bls"
  },
  "btos": {
-  "fetched": "2026-12-17",
+  "fetched": "2026-12-18",
   "latest_wave": "202625"
  },
- "fetched": "2026-12-17",
+ "fetched": "2026-12-18",
  "fred": {
   "CES0500000003": {
    "count": 167,
@@ -103,7 +103,7 @@
  },
  "zillow": {
   "count": 225,
-  "fetched": "2026-12-17",
+  "fetched": "2026-12-18",
   "latest": "2026-10-31"
  }
 }
