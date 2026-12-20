@@ -1,0 +1,229 @@
+/* YOLO mode (see yolo.js): the site's alter ego, inspired by Phase Loom from the Astra
+   Interaction Atlas. Night-black void, luminous threads, glass cards, poster type, neon
+   charts. Everything here is scoped to :root[data-yolo]; the forest design is untouched.
+   Series colors borrow the atlas's study colors. */
+
+@property --yolo-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+/* ---------- the button (always visible) */
+.yolo-btn {
+  position: relative; isolation: isolate; flex: none; margin-left: 14px;
+  display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px;
+  border: 0; border-radius: 999px; background: none; color: var(--ink); cursor: pointer;
+  font: 600 .72rem/1 var(--mono); letter-spacing: .16em; text-transform: uppercase;
+  transition: transform .2s var(--ease), box-shadow .3s;
+}
+.yolo-btn::before { content: ""; position: absolute; inset: 1.5px; border-radius: inherit; background: var(--panel); z-index: -1; transition: background .3s; }
+.yolo-ring {
+  position: absolute; inset: 0; border-radius: inherit; z-index: -2;
+  background: conic-gradient(from var(--yolo-a), #7CDFFF, #B79CFF, #FF9BBE, #FF815F, #FFD663, #D9FF68, #7CDFFF);
+  animation: yolo-spin 3.2s linear infinite;
+}
+.yolo-star { font-size: .9rem; letter-spacing: 0; background: linear-gradient(135deg, #7CDFFF, #FF9BBE); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.yolo-btn:hover { transform: translateY(-1px); box-shadow: 0 0 26px -4px rgba(183, 156, 255, .65); }
+.yolo-btn:active { transform: scale(.96); }
+.yolo-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.brand + .yolo-btn { margin-left: auto; }
+.yolo-btn + .theme-btn { margin-left: 10px; }
+@media (max-width: 860px) { .yolo-btn { margin-left: auto; } }
+@keyframes yolo-spin { to { --yolo-a: 360deg; } }
+
+.yolo-ticker, .yolo-hud { display: none; }
+.yolo-loom { display: none; }
+
+/* the switch: a circle of the new world grows out of the button (View Transitions) */
+.yolo-switching::view-transition-old(root), .yolo-switching::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.yolo-switching::view-transition-new(root) { z-index: 2; }
+
+/* ---------- tokens */
+:root[data-yolo] {
+  color-scheme: dark;
+  --bg: #040507; --bg-2: #07080B;
+  --panel: rgba(11, 13, 19, .64); --panel-2: rgba(255, 255, 255, .035);
+  --ink: #FCFCFE; --ink-soft: #C3C6D1; --ink-dim: #959AA8;
+  --line: rgba(255, 255, 255, .12); --line-2: rgba(255, 255, 255, .24); --grid: rgba(255, 255, 255, .04);
+  --accent: #74E3FF; --accent-ink: #8BE9FF; --accent-ink-lg: #8BE9FF; --btn-bg: #74E3FF;
+  --good: #7CF2B2; --bad: #FF6F91; --good-wash: rgba(124, 242, 178, .16); --bad-wash: rgba(255, 111, 145, .16);
+  --band: rgba(124, 223, 255, .045); --band-2: rgba(124, 223, 255, .09);
+  --chart-grid: rgba(255, 255, 255, .07); --chart-axis: rgba(255, 255, 255, .2); --chart-muted: #9196A5;
+  --s-cpi: #FF815F; --s-ff: #7CDFFF; --s-ur: #D9FF68; --s-wage: #B79CFF; --s-accent: #FFD663; --s-in: #B79CFF;
+  --s-c1: #7CDFFF; --s-c2: #FF815F; --s-c3: #D9FF68; --s-c4: #B79CFF; --s-c5: #FFD663; --s-c6: #FF9BBE; --s-c7: #5CF2C8; --s-all: #FCFCFE;
+  --shadow: 0 40px 80px -46px rgba(0, 0, 0, .95);
+  --sans: "Manrope", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r: 18px;
+  /* AI 2027 page */
+  --script: #FF6F91; --script-wash: rgba(255, 111, 145, .1); --ahead-wash: rgba(116, 227, 255, .14);
+  --v-ahead: #7CDFFF; --v-ontrack: #7CF2B2; --v-behind: #FFD663; --v-no: #FF6F91; --v-tbd: #959AA8;
+  --board: #07080C; --board-2: #0C0E14; --tile: #121520; --tile-seam: #000; --flap-ink: #FCFCFE;
+  --f-early: #7CDFFF; --f-ontime: #7CF2B2; --f-delayed: #FFD663; --f-cancel: #FF6F91; --f-sched: #E8E9F0; --f-boarding: #B79CFF;
+}
+
+/* ---------- the void, and the loom behind everything */
+:root[data-yolo] body { background: var(--bg); font-family: var(--sans); }
+:root[data-yolo] .yolo-loom {
+  display: block; position: fixed; inset: 0; width: 100vw; height: 100lvh; z-index: -1; pointer-events: none;
+}
+:root[data-yolo] .yolo-loom.no-gl {
+  background:
+    radial-gradient(60% 40% at 70% 20%, rgba(124, 223, 255, .16), transparent 70%),
+    radial-gradient(50% 40% at 20% 70%, rgba(255, 155, 190, .12), transparent 70%), var(--bg);
+}
+/* no trees, no fog, no canopy light in the void */
+:root[data-yolo] body::before, :root[data-yolo] body::after, :root[data-yolo] main::before,
+:root[data-yolo] .masthead::before, :root[data-yolo] .masthead::after,
+:root[data-yolo] .site-foot::before, :root[data-yolo] .topbar::after { display: none; }
+:root[data-yolo] .theme-btn { display: none; }
+
+/* ---------- top bar + ticker */
+:root[data-yolo] .topbar { background: rgba(4, 5, 7, .5); backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5); border-bottom-color: var(--line); }
+:root[data-yolo] .brand { font-weight: 800; letter-spacing: -.03em; }
+:root[data-yolo] .brand small { font-weight: 500; padding-left: 12px; margin-left: 4px; border-left: 1px solid var(--line-2); }
+:root[data-yolo] .mark path:last-child { fill: #74E3FF; }
+:root[data-yolo] .nav a { font-weight: 600; }
+:root[data-yolo] .nav a:hover { color: var(--accent); border-bottom-color: transparent; }
+:root[data-yolo] .yolo-btn { color: #07080B; }
+:root[data-yolo] .yolo-btn::before { background: #FCFCFE; }
+:root[data-yolo] .yolo-star { background: linear-gradient(135deg, #0094C6, #C2185B); -webkit-background-clip: text; background-clip: text; }
+
+:root[data-yolo] .yolo-ticker:not([hidden]) {
+  display: block; overflow: hidden; white-space: nowrap; position: relative; z-index: 1;
+  border-bottom: 1px solid var(--line); background: rgba(4, 5, 7, .42);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.yolo-track { display: inline-flex; padding: 11px 0; animation: yolo-marquee var(--dur, 50s) linear infinite; }
+.yolo-ticker:hover .yolo-track { animation-play-state: paused; }
+.yolo-track .tk { display: inline-flex; align-items: baseline; gap: 10px; padding-right: 46px; }
+.yolo-track .tk::before { content: "●"; font-size: .6rem; align-self: center; color: var(--k); text-shadow: 0 0 10px var(--k); }
+.yolo-track i { font: 500 .68rem/1 var(--mono); font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-dim); }
+.yolo-track b { font: 400 clamp(1.05rem, 2vw, 1.45rem)/1 "Anton", Impact, sans-serif; letter-spacing: .02em; text-transform: uppercase; color: var(--ink); }
+.yolo-track .k0 { --k: #7CDFFF; } .yolo-track .k1 { --k: #FF815F; } .yolo-track .k2 { --k: #D9FF68; }
+.yolo-track .k3 { --k: #FF9BBE; } .yolo-track .k4 { --k: #FFD663; } .yolo-track .k5 { --k: #B79CFF; }
+@keyframes yolo-marquee { to { transform: translateX(-50%); } }
+
+/* ---------- type: poster headlines, mono eyebrows */
+:root[data-yolo] h1 {
+  font-family: "Anton", Impact, "Arial Narrow", sans-serif; font-weight: 400; text-transform: uppercase;
+  font-size: clamp(3rem, 8.6vw, 7.6rem); line-height: .9; letter-spacing: .004em; max-width: 14ch;
+  background: linear-gradient(100deg, #FCFCFE 0%, #FCFCFE 22%, #7CDFFF 36%, #B79CFF 48%, #FF9BBE 60%, #FCFCFE 74%, #FCFCFE 100%);
+  background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: yolo-sheen 11s linear infinite;
+}
+:root[data-yolo] h1 em { font-family: inherit; font-style: normal; font-weight: inherit; color: transparent; -webkit-text-fill-color: transparent; }
+:root[data-yolo] em { font-family: inherit; color: var(--accent); }
+@keyframes yolo-sheen { from { background-position: 100% 0; } to { background-position: -160% 0; } }
+:root[data-yolo] h2, :root[data-yolo] h3 { font-family: var(--sans); font-weight: 750; letter-spacing: -.035em; }
+:root[data-yolo] h2 { font-size: clamp(1.6rem, 3.2vw, 2.6rem); line-height: 1.04; }
+:root[data-yolo] .eyebrow { font: 500 .7rem/1 var(--mono); letter-spacing: .18em; color: var(--accent); }
+:root[data-yolo] .eyebrow .tick {
+  font-size: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  box-shadow: 0 0 12px 2px rgba(116, 227, 255, .7);
+}
+:root[data-yolo] .masthead { padding-block: clamp(56px, 11vh, 120px) 36px; }
+:root[data-yolo] .masthead h1 { margin-top: 22px; }
+:root[data-yolo] .lead { font-size: clamp(1.05rem, 1.5vw, 1.22rem); line-height: 1.55; color: var(--ink-soft); }
+:root[data-yolo] .meta-row b { color: var(--accent); }
+:root[data-yolo] .chip, :root[data-yolo] .pill, :root[data-yolo] .chip-btn, :root[data-yolo] .lg-btn,
+:root[data-yolo] .filters .sel select { border-radius: 999px; }
+:root[data-yolo] .chip { background: rgba(255, 255, 255, .04); backdrop-filter: blur(8px); }
+:root[data-yolo] a { text-decoration-color: rgba(116, 227, 255, .5); }
+:root[data-yolo] ::selection { background: #B79CFF; color: #07080B; }
+
+/* ---------- glass cards that catch the light */
+:root[data-yolo] .card {
+  border-radius: 22px; border-color: var(--line);
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, -30%), rgba(124, 223, 255, .07), transparent 62%), var(--panel);
+  backdrop-filter: blur(20px) saturate(1.5); -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, .07);
+}
+:root[data-yolo] .card::before { display: none; }
+:root[data-yolo] .card::after {   /* a rim of light that follows the pointer around the edge */
+  inset: -1px; width: auto; height: auto; border: 0; border-radius: inherit; padding: 1px;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, -30%), rgba(124, 223, 255, .9), rgba(183, 156, 255, .35) 40%, transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity .35s;
+}
+:root[data-yolo] .card.yolo-lit::after { opacity: 1; }
+:root[data-yolo] .card-foot { border-top-color: var(--line); }
+:root[data-yolo] .footnote::before { color: var(--accent); }
+
+/* number tiles: chromatic split, glitch on hover */
+:root[data-yolo] .kpis { border-radius: 22px; background: var(--line); }
+:root[data-yolo] .tile {
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, -40%), rgba(183, 156, 255, .12), transparent 65%), rgba(8, 10, 15, .82);
+  transition: transform .25s var(--ease), background .3s;
+}
+:root[data-yolo] .tile .label { font: 500 .68rem/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-dim); }
+:root[data-yolo] .tile .value, :root[data-yolo] .stat .v {
+  font-family: var(--sans); font-weight: 800; letter-spacing: -.04em;
+  text-shadow: -1.5px 0 rgba(255, 80, 150, .55), 1.5px 0 rgba(80, 220, 255, .55);
+}
+:root[data-yolo] .tile .value { font-size: clamp(1.7rem, 3vw, 2.5rem); }
+:root[data-yolo] .tile:hover .value, :root[data-yolo] .stat:hover .v { animation: yolo-glitch .45s steps(2) 2; }
+@keyframes yolo-glitch {
+  0% { text-shadow: -3px 0 rgba(255, 80, 150, .8), 3px 0 rgba(80, 220, 255, .8); transform: translateX(1px); }
+  50% { text-shadow: 3px 1px rgba(255, 80, 150, .8), -3px -1px rgba(80, 220, 255, .8); transform: translateX(-1px) skewX(-6deg); }
+  100% { text-shadow: -1.5px 0 rgba(255, 80, 150, .55), 1.5px 0 rgba(80, 220, 255, .55); transform: none; }
+}
+:root[data-yolo] .hub-card { transition: transform .25s var(--ease), border-color .3s; }
+:root[data-yolo] .hub-list { counter-reset: hub; }
+:root[data-yolo] .hub-card { --k: #7CDFFF; overflow: hidden; }
+:root[data-yolo] .hub-card:nth-child(4n+2) { --k: #FF815F; }
+:root[data-yolo] .hub-card:nth-child(4n+3) { --k: #D9FF68; }
+:root[data-yolo] .hub-card:nth-child(4n+4) { --k: #FF9BBE; }
+:root[data-yolo] .hub-card .num { font: 500 .68rem/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--k); }
+:root[data-yolo] .hub-card:not(.soon)::before {   /* a giant outlined numeral per dashboard */
+  display: block; counter-increment: hub; content: counter(hub, decimal-leading-zero);
+  top: auto; bottom: -18px; right: 12px; left: auto; width: auto; height: auto; border: 0; border-radius: 0;
+  font: 400 6.4rem/1 "Anton", Impact, sans-serif; color: transparent; -webkit-text-stroke: 1px var(--k);
+  opacity: .4; transition: opacity .3s, transform .4s var(--ease);
+}
+:root[data-yolo] .hub-card:hover::before { opacity: .95; transform: translateY(-6px); }
+:root[data-yolo] .quote, :root[data-yolo] .dcard, :root[data-yolo] .stat { transition: transform .25s var(--ease); }
+
+/* tables, legends, tooltips */
+:root[data-yolo] thead th, :root[data-yolo] table.comp thead th { font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; }
+:root[data-yolo] table.comp tbody tr:hover td { background: rgba(124, 223, 255, .06); }
+:root[data-yolo] table.comp .sticky { background: #0A0C12; }
+:root[data-yolo] .chip-btn[aria-pressed="true"] { background: #FCFCFE; color: #07080B; border-color: #FCFCFE; }
+:root[data-yolo] .viz-tip { backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); border-radius: 14px !important; }
+:root[data-yolo] .step-card { background: var(--panel); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: 18px; }
+:root[data-yolo] .site-foot { color: var(--ink-dim); }
+
+/* ---------- charts you can play */
+:root[data-yolo] .chart, :root[data-yolo] .chart * { touch-action: pan-y; }  /* sideways drags play, vertical drags scroll */
+:root[data-yolo] .chart { cursor: crosshair; }
+:root[data-yolo] .yolo-hud {
+  display: flex; align-items: center; gap: 12px; position: fixed; z-index: 30; left: 50%; bottom: 16px;
+  transform: translateX(-50%); max-width: calc(100vw - 32px); padding: 6px 6px 6px 16px; border-radius: 999px;
+  border: 1px solid var(--line-2); background: rgba(6, 7, 10, .74);
+  backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  font: 500 .72rem/1.2 var(--mono); color: var(--accent); box-shadow: 0 20px 40px -20px #000;
+  transition: box-shadow .3s, border-color .3s;
+}
+:root[data-yolo] .yolo-hud.live { border-color: rgba(116, 227, 255, .6); box-shadow: 0 0 30px -6px rgba(116, 227, 255, .55); }
+:root[data-yolo] .yolo-hud output { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:root[data-yolo] .yolo-hud button {
+  flex: none; height: 30px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line-2);
+  background: none; color: var(--ink); font: 600 .7rem/1 var(--sans); cursor: pointer;
+}
+:root[data-yolo] .yolo-hud button[aria-pressed="false"] { color: var(--ink-dim); }
+:root[data-yolo] .site-foot { padding-bottom: 96px; }   /* room for the HUD */
+
+/* ---------- arrivals: sections drift up out of the dark */
+:root[data-yolo] .yolo-pre { opacity: 0; transform: translateY(36px) scale(.98); filter: blur(10px); }
+:root[data-yolo] .yolo-pre.yolo-in {
+  opacity: 1; transform: none; filter: none;
+  transition: opacity 1s var(--ease), transform 1s var(--ease), filter 1s var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yolo-ring, :root[data-yolo] h1, .yolo-track { animation: none; }
+  :root[data-yolo] .yolo-ticker:not([hidden]) { overflow-x: auto; }
+  :root[data-yolo] .tile:hover .value, :root[data-yolo] .stat:hover .v { animation: none; }
+}
+@media print {
+  .yolo-btn, .yolo-ticker, .yolo-hud, .yolo-loom { display: none !important; }
+}

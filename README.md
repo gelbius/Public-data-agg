@@ -13,6 +13,16 @@ Design follows the [Foundry Solutions](https://foundrysolutions.ai) brand. Chart
 
 ---
 
+
+## YOLO mode
+
+Every page has a **YOLO** button in the top bar. It flips the whole site into a night-black alter ego inspired by
+Phase Loom from the [Astra Interaction Atlas](https://gelbius-foundry.github.io/astra-interaction-atlas/#phase-loom):
+glowing threads that bend toward your pointer (WebGL), glass cards, poster type, neon charts, a ticker of the page's
+key numbers, and line charts you can *play*: drag sideways across one and the pitch follows the data. It only restyles
+(`site/assets/yolo.css`, `site/assets/yolo.js`); every number is the same. The choice is remembered per browser, and
+Esc or the button returns to the forest. Reduced-motion settings get a still version.
+
 ## How it works
 
 Think of it as a small kitchen that cooks fresh every morning:

@@ -8,6 +8,7 @@
 
   const charts = []; // {el, render} — re-rendered on theme change / resize
 
+  const yolo = () => document.documentElement.hasAttribute("data-yolo");  // see yolo.js
   const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -148,7 +149,8 @@
         const notes = (cfg.notes || []).filter((n) => n.series === s.key);
         series.push({
           name: s.name, type: "line", data: s.rows, showSymbol: false, connectNulls: true,
-          lineStyle: { width: 2, color, type: s.dashed ? [5, 3] : "solid", cap: "round", join: "round" },
+          lineStyle: { width: yolo() ? 2.4 : 2, color, type: s.dashed ? [5, 3] : "solid", cap: "round", join: "round",
+            ...(yolo() ? { shadowBlur: 12, shadowColor: color } : {}) },  // YOLO mode: neon glow
           itemStyle: { color }, emphasis: { disabled: true },
           areaStyle: s.area ? { color, opacity: 0.1 } : undefined,
           endLabel: cfg.endLabels === false ? { show: false } : {
@@ -563,5 +565,5 @@
     sync();
   }
 
-  window.viz = { lineChart, sankey, deltaBadge, deltaKey, deltaColor, flowStory, sparkline, table, initThemeToggle, FMT, esc, monthLabel, dayLabel, quarterLabel, theme, cssVar };
+  window.viz = { redrawAll, lineChart, sankey, deltaBadge, deltaKey, deltaColor, flowStory, sparkline, table, initThemeToggle, FMT, esc, monthLabel, dayLabel, quarterLabel, theme, cssVar };
 })();
