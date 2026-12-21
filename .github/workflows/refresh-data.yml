@@ -23,7 +23,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
 
@@ -36,9 +36,11 @@ jobs:
         env:
           BLS_API_KEY: ${{ secrets.BLS_API_KEY }}   # optional; works without it
         run: |
+          # -u: print progress as it happens; timeout: one slow source can't stall the whole run
           for d in dashboards/*/; do
             name=$(basename "$d")
-            [ -f "$d/sources.json" ] && python3 pipeline/fetch.py "$name"
+            [ -f "$d/sources.json" ] || continue
+            timeout 480 python3 -u pipeline/fetch.py "$name" || echo "::warning::$name fetch did not finish cleanly; keeping its previous data"
           done
 
       - name: Build the site (fails if any number can't be computed)

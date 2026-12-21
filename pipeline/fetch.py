@@ -33,17 +33,19 @@ BLS_V1 = "https://api.bls.gov/publicAPI/v1/timeseries/data/"
 BLS_V2 = "https://api.bls.gov/publicAPI/v2/timeseries/data/"
 
 
-def http_get(url, data=None, headers=None, tries=4, binary=False):
-    """GET (or POST when data is given) with simple exponential backoff."""
+def http_get(url, data=None, headers=None, tries=4, binary=False, timeout=45):
+    """GET (or POST when data is given) with simple exponential backoff.
+    A refusal (HTTP 4xx other than 429 "slow down") is final: asking again won't change it."""
     hdrs = {"User-Agent": USER_AGENT, **(headers or {})}
     for attempt in range(tries):
         try:
             req = urllib.request.Request(url, data=data, headers=hdrs)
-            with urllib.request.urlopen(req, timeout=120) as resp:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
                 body = resp.read()
                 return body if binary else body.decode("utf-8")
         except (urllib.error.URLError, TimeoutError) as exc:
-            if attempt == tries - 1:
+            refused = isinstance(exc, urllib.error.HTTPError) and 400 <= exc.code < 500 and exc.code != 429
+            if refused or attempt == tries - 1:
                 raise
             wait = 2 ** (attempt + 1)
             print(f"    retry in {wait}s ({exc})")
@@ -62,12 +64,19 @@ def parse_fred_csv(text, series_id):
     return out
 
 
+FRED_BREAKER = 3   # this many failures in a row = FRED is down or refusing us; stop asking this run
+
+
 def fetch_fred(dash_dir, series, meta):
+    """Returns (failed series, whether FRED looked unreachable)."""
     fred_dir = dash_dir / "fred"
     fred_dir.mkdir(parents=True, exist_ok=True)
-    failures = []
+    failures, streak, tripped = [], 0, False
     for sid, spec in series.items():
         if sid.startswith("_"):
+            continue
+        if tripped:
+            failures.append(sid)
             continue
         print(f"  FRED {sid}")
         path = fred_dir / f"{sid}.csv"
@@ -81,15 +90,21 @@ def fetch_fred(dash_dir, series, meta):
                 w.writerow(["date", "value"])
                 w.writerows(obs)
             meta["fred"][sid] = {"fetched": today(), "latest": obs[-1][0], "count": len(obs)}
+            streak = 0
         except Exception as exc:  # keep the old file, report, move on
             print(f"    FAILED: {exc}")
             failures.append(sid)
+            streak += 1
             if not path.exists():
                 meta["fred"].pop(sid, None)
-    return failures
+            if streak >= FRED_BREAKER:
+                tripped = True
+                print(f"::warning::FRED failed {streak} times in a row ({exc}); skipping the rest of FRED "
+                      "this run and keeping the previous FRED data.")
+    return failures, tripped
 
 
-def fetch_bls_ce(dash_dir, series, meta):
+def fetch_bls_ce(dash_dir, series, meta, fred_down=False):
     """Annual spending per household. Try BLS directly, then fill gaps from FRED's mirror."""
     ids = [s for s in series if not s.startswith("_")]
     path = dash_dir / "bls_ce.json"
@@ -117,8 +132,10 @@ def fetch_bls_ce(dash_dir, series, meta):
     except Exception as exc:
         print(f"    BLS unavailable, using FRED mirror instead ({str(exc)[:160]})")
 
-    # 2) FRED mirror: fills any series/years BLS did not return.
-    for sid in ids:
+    # 2) FRED mirror: fills any series/years BLS did not return (not when FRED is refusing us this run).
+    if fred_down:
+        print("    FRED mirror skipped (FRED unreachable this run)")
+    for sid in ([] if fred_down else ids):
         try:
             obs = parse_fred_csv(http_get(FRED_CSV.format(id=sid, start=f"{this_year - 6}-01-01")), sid)
             for d, v in obs:
@@ -208,16 +225,18 @@ def main():
     meta.setdefault("fred", {})
 
     print(f"Fetching data for '{name}'")
-    failed = fetch_fred(dash_dir, sources.get("fred", {}), meta)
+    failed, fred_down = fetch_fred(dash_dir, sources.get("fred", {}), meta)
     if "bls_ce" in sources:
-        failed += fetch_bls_ce(dash_dir, sources["bls_ce"], meta)
+        failed += fetch_bls_ce(dash_dir, sources["bls_ce"], meta, fred_down)
     if "btos" in sources:
         failed += fetch_btos(dash_dir, sources["btos"], meta)
     if "sec" in sources:
         failed += fetch_sec(dash_dir, sources["sec"], meta)
     if "zillow" in sources:
         failed += fetch_zillow(dash_dir, sources["zillow"], meta)
-    if sources.get("fred"):
+    if sources.get("fred") and fred_down:
+        print("  FRED release calendar: skipped (FRED unreachable); keeping last known dates")
+    elif sources.get("fred"):
         import releases
         print(f"  FRED release calendar ({len(sources['fred'])} series)")
         cal_failed = releases.fetch(list(sources["fred"]), dash_dir / "releases.json")
