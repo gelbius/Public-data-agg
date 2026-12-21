@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="assets/foundry.css">
 <script>try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <link rel="stylesheet" href="assets/yolo.css">
-<script>try { if (localStorage.getItem("yolo") === "1") { document.documentElement.setAttribute("data-yolo", ""); var f = document.createElement("link"); f.id = "yolo-fonts"; f.rel = "stylesheet"; f.href = "https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;650;750;800&display=swap"; document.head.appendChild(f); } } catch (e) {}</script>
+<script>var y = null; try { y = localStorage.getItem("yolo"); } catch (e) {} if (y !== "0") { document.documentElement.setAttribute("data-yolo", ""); var f = document.createElement("link"); f.id = "yolo-fonts"; f.rel = "stylesheet"; f.href = "https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;650;750;800&display=swap"; document.head.appendChild(f); }</script>
 </head>
 <body>
 <header class="topbar">

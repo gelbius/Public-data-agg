@@ -5,7 +5,7 @@
    and dragging sideways across a line chart plays its data as sound.
 
    It is a skin over the same page: it swaps design tokens (yolo.css) and redraws the
-   charts, so every number stays exactly as computed. Off by default, remembered per
+   charts, so every number stays exactly as computed. On by default, remembered per
    browser, and Esc (or the button) returns to the forest. Reduced motion is respected. */
 (function () {
   "use strict";
@@ -15,8 +15,9 @@
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
   const isOn = () => root.hasAttribute("data-yolo");
   const store = {
-    get() { try { return localStorage.getItem("yolo") === "1"; } catch (e) { return false; } },
-    set(v) { try { v ? localStorage.setItem("yolo", "1") : localStorage.removeItem("yolo"); } catch (e) { /* storage blocked: fine */ } },
+    // YOLO is the default look: only an explicit "back to the forest" ("0") turns it off
+    get() { try { return localStorage.getItem("yolo") !== "0"; } catch (e) { return true; } },
+    set(v) { try { localStorage.setItem("yolo", v ? "1" : "0"); } catch (e) { /* storage blocked: fine */ } },
   };
 
   function loadFonts() {
@@ -339,7 +340,7 @@
     const on = isOn();
     btn.setAttribute("aria-pressed", String(on));
     btn.querySelector(".yolo-label").textContent = on ? "Exit YOLO" : "YOLO";
-    btn.title = on ? "Back to the forest (Esc)" : "Turn this dashboard into something totally different";
+    btn.title = on ? "Switch to the calmer forest look (Esc)" : "Back to YOLO mode";
   }
   function apply(on) {
     if (on) { root.setAttribute("data-yolo", ""); loadFonts(); }

@@ -22,7 +22,7 @@ design change: `python3 pipeline/build.py && node tools/make_og_images.js` (need
 
 ## YOLO mode
 
-Every page has a **YOLO** button in the top bar. It flips the whole site into a night-black alter ego inspired by
+YOLO mode is the site's default look. Every page has a **YOLO** / **Exit YOLO** button in the top bar; YOLO is a night-black alter ego inspired by
 Phase Loom from the [Astra Interaction Atlas](https://gelbius-foundry.github.io/astra-interaction-atlas/#phase-loom):
 glowing threads that bend toward your pointer (WebGL), glass cards, poster type, neon charts, a ticker of the page's
 key numbers, and line charts you can *play*: drag sideways across one and the pitch follows the data. It only restyles
