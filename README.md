@@ -14,6 +14,12 @@ Design follows the [Foundry Solutions](https://foundrysolutions.ai) brand. Chart
 ---
 
 
+## Share images
+
+Links to any page unfurl in iMessage, Slack, X, etc. as a large card (Open Graph tags in each template, images in
+`site/assets/og/`). The cards hold titles only, no numbers, so they never go stale. To redraw them after a title or
+design change: `python3 pipeline/build.py && node tools/make_og_images.js` (needs Node + Playwright), then rebuild.
+
 ## YOLO mode
 
 Every page has a **YOLO** button in the top bar. It flips the whole site into a night-black alter ego inspired by
