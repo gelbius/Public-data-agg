@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-18",
+ "fetched": "2026-12-21",
  "series": {
   "UNRATE": {
    "rid": "50",
@@ -20,7 +20,6 @@
    "rid": "18",
    "release": "H.15 Selected Interest Rates",
    "dates": [
-    "2026-12-18",
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
@@ -68,15 +67,12 @@
   "UMCSENT": {
    "rid": "91",
    "release": "Surveys of Consumers",
-   "dates": [
-    "2026-12-18"
-   ]
+   "dates": []
   },
   "USREC": {
    "rid": "242",
    "release": "Recession Indicators Series",
    "dates": [
-    "2026-12-18",
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
