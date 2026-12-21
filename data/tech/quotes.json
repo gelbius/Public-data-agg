@@ -2,6 +2,15 @@
  "_doc": "What notable investors, fund managers and CEOs are saying about tech valuations. Quotes are copied word for word from the linked article (which may itself quote a post on Substack, LinkedIn or X). Newest first; keep about the last two months. Every row needs a source link.",
  "quotes": [
   {
+   "date": "2026-12-21",
+   "who": "Paul Isaac",
+   "role": "Founder, Arbiter Partners",
+   "quote": "So I think that the aggregate capitalization of the frontier of AI seems like an awfully high relative to what the likely economic revenues and profit pools are going to be in the next several years,",
+   "context": "In a weekend conversation with George Noble, comparing the current market to 1999; he sees better value in Amazon and Alphabet than in Nvidia.",
+   "outlet": "Stocktwits (via Yahoo Finance)",
+   "source": "https://finance.yahoo.com/markets/stocks/articles/paul-isaac-warns-ai-valuation-064747103.html"
+  },
+  {
    "date": "2026-12-17",
    "who": "Kamakshya Trivedi",
    "role": "Strategist, Goldman Sachs",
@@ -9,6 +18,15 @@
    "context": "In a client note warning that stocks could still fall sharply as AI spending growth slows, even if the spending itself keeps rising.",
    "outlet": "Yahoo Finance",
    "source": "https://finance.yahoo.com/markets/article/ai-spending-could-keep-growing-and-stocks-could-still-get-crushed-goldman-sachs-warns-114316989.html"
+  },
+  {
+   "date": "2026-12-15",
+   "who": "Todd Combs",
+   "role": "Head of the Strategic Investment Group, JPMorgan",
+   "quote": "It could be a lot more than that, obviously, as we've seen with Nvidia and others.",
+   "context": "On the Invest Like the Best podcast, on Anthropic reaching a trillion-dollar valuation; he invested at $350 billion and says great businesses don't stop at a trillion.",
+   "outlet": "TIKR (via Yahoo Finance)",
+   "source": "https://finance.yahoo.com/markets/stocks/articles/great-businesses-don-t-stop-120619817.html"
   },
   {
    "date": "2026-12-14",
@@ -63,24 +81,6 @@
    "context": "On Yahoo Finance as the Nasdaq sold off on a report about OpenAI's revenue targets; he expects investors to rotate into other parts of the economy rather than into cash.",
    "outlet": "Yahoo Finance",
    "source": "https://www.aol.com/articles/bubble-not-bursting-deflating-wall-190139000.html"
-  },
-  {
-   "date": "2026-12-03",
-   "who": "Jim Masturzo",
-   "role": "Chief investment officer, Syzygy Asset Management",
-   "quote": "They are expensive, but that doesn’t necessarily mean, from our perspective, that there’s a bubble that’s about to burst.",
-   "context": "To the Los Angeles Times, saying tech valuations are high but backed by strong financial results.",
-   "outlet": "Los Angeles Times",
-   "source": "https://www.aol.com/articles/ai-backlash-arrived-silicon-valley-110000000.html"
-  },
-  {
-   "date": "2026-12-02",
-   "who": "Dario Perkins",
-   "role": "Strategist, TS Lombard",
-   "quote": "The crash is coming. The only question is what to do about it",
-   "context": "His advice: a diversified global equity portfolio holding less AI stock than the index, adding \"Don't try to be early.\"",
-   "outlet": "The Irish Times",
-   "source": "https://www.irishtimes.com/special-reports/2026/12/02/are-we-heading-for-a-dotcom-bust-mark-two/"
   }
  ]
 }
