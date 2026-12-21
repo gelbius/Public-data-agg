@@ -35,6 +35,7 @@ jobs:
         if: github.event_name != 'pull_request'
         env:
           BLS_API_KEY: ${{ secrets.BLS_API_KEY }}   # optional; works without it
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}  # FRED's official API (its public CSVs refuse GitHub's machines)
         run: |
           # -u: print progress as it happens; timeout: one slow source can't stall the whole run
           for d in dashboards/*/; do

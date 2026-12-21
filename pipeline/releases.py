@@ -7,8 +7,11 @@ Standard library only.
 """
 import html
 import json
+import os
 import re
 import time
+import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import date, timedelta
 from pathlib import Path
@@ -54,20 +57,46 @@ def _upcoming(rid, start, end, max_pages=3):
     return sorted(d for d in dates if start <= d <= end), name
 
 
+API = "https://api.stlouisfed.org/fred/{path}?{query}&file_type=json&api_key={key}"
+
+
+def _api(path, query, key):
+    try:
+        return json.loads(_get(API.format(path=path, query=query, key=urllib.parse.quote(key))))
+    except urllib.error.HTTPError as exc:   # never echo the URL: it carries the key
+        raise RuntimeError(f"FRED API HTTP {exc.code}") from None
+
+
+def _release_of_api(sid, key):
+    rel = _api("series/release", f"series_id={sid}", key)["releases"][0]
+    return str(rel["id"]), rel["name"]
+
+
+def _upcoming_api(rid, start, end, key):
+    """Scheduled release dates, future ones included (FRED's own release calendar)."""
+    res = _api("release/dates", f"release_id={rid}&realtime_start={start}&include_release_dates_with_no_data=true"
+               "&sort_order=asc&limit=1000", key)
+    dates = sorted({d["date"] for d in res.get("release_dates", []) if start <= d["date"] <= end})
+    name = (_api("release", f"release_id={rid}", key).get("releases") or [{}])[0].get("name")
+    return dates, name
+
+
 def fetch(series_ids, out_path):
     out_path = Path(out_path)
     old = json.loads(out_path.read_text()).get("series", {}) if out_path.exists() else {}
     today = date.today()
     start, end = today.isoformat(), (today + timedelta(days=430)).isoformat()
+    key = os.environ.get("FRED_API_KEY", "").strip()   # official API when set; else read FRED's web pages
     series, failed, by_rid = {}, [], {}
     for sid in series_ids:
         try:
-            rid = (old.get(sid) or {}).get("rid") or _release_of(sid)
+            rid = (old.get(sid) or {}).get("rid") or (_release_of_api(sid, key)[0] if key else _release_of(sid))
             if not rid:
                 raise ValueError("no release found")
             if rid not in by_rid:
-                by_rid[rid] = _upcoming(rid, start, end)
+                by_rid[rid] = _upcoming_api(rid, start, end, key) if key else _upcoming(rid, start, end)
             dates, name = by_rid[rid]
+            name = name or (old.get(sid) or {}).get("release")
             series[sid] = {"rid": rid, "release": name, "dates": dates}
         except Exception as exc:  # keep yesterday's entry rather than blank it
             print(f"    release calendar {sid} failed: {exc}")

@@ -44,7 +44,7 @@ Think of it as a small kitchen that cooks fresh every morning:
 A GitHub Action (`.github/workflows/refresh-data.yml`) runs steps 1–3 four times a day (8:47 AM, 10:47 AM, 3:47 PM and late evening Eastern), timed just after the big release windows. GitHub often starts scheduled runs hours late or skips one, so the extra runs are a safety net. If the data changed, it commits it, and Cloudflare redeploys automatically.
 
 **Ground rules**
-- Only public data. No API keys are required (an optional free `BLS_API_KEY` raises the BLS rate limit).
+- Only public data. FRED is read through its official API with a free key (`FRED_API_KEY`, a GitHub Actions secret; get one at fredaccount.stlouisfed.org/apikeys). Without a key the pipeline falls back to FRED's public CSV files, which FRED stopped serving to cloud machines in Dec 2026, so locally they may still work. An optional free `BLS_API_KEY` raises the BLS rate limit.
 - Sources so far: FRED (Federal Reserve Bank of St. Louis), BLS, BEA, EIA, Freddie Mac, University of Michigan, the Census Bureau's Business Trends and Outlook Survey, and Zillow Research (free with attribution). We avoid data whose terms restrict reprinting (e.g. NAR's tables).
 - Every number on a page comes from `compute.py`. Templates never contain hand-typed statistics.
 - Every chart cites its exact source series and latest observation date, and has a "Show the data" table.

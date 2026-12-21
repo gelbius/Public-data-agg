@@ -22,13 +22,16 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import date, datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 USER_AGENT = "public-data-agg/1.0 (+https://github.com/gelbius/public-data-agg)"
-FRED_CSV = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={id}&cosd={start}"
+FRED_CSV = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={id}&cosd={start}"   # no key; FRED now refuses cloud machines
+FRED_API = ("https://api.stlouisfed.org/fred/series/observations?series_id={id}&observation_start={start}"
+            "&file_type=json&api_key={key}")   # official API; key from the FRED_API_KEY secret
 BLS_V1 = "https://api.bls.gov/publicAPI/v1/timeseries/data/"
 BLS_V2 = "https://api.bls.gov/publicAPI/v2/timeseries/data/"
 
@@ -67,6 +70,21 @@ def parse_fred_csv(text, series_id):
 FRED_BREAKER = 3   # this many failures in a row = FRED is down or refusing us; stop asking this run
 
 
+def fred_observations(series_id, start):
+    """[(YYYY-MM-DD, float)] for a FRED series: the official API when FRED_API_KEY is set, else the public CSV."""
+    key = os.environ.get("FRED_API_KEY", "").strip()
+    if not key:
+        return parse_fred_csv(http_get(FRED_CSV.format(id=series_id, start=start)), series_id)
+    time.sleep(0.4)   # the API allows 120 requests a minute; stay well under it
+    try:
+        res = json.loads(http_get(FRED_API.format(id=series_id, start=start, key=urllib.parse.quote(key))))
+    except urllib.error.HTTPError as exc:   # never echo the URL: it carries the key
+        raise RuntimeError(f"FRED API HTTP {exc.code}") from None
+    if "observations" not in res:
+        raise ValueError(f"unexpected FRED API response for {series_id}: {str(res.get('error_message', res))[:120]}")
+    return [(o["date"], float(o["value"])) for o in res["observations"] if o.get("value") not in ("", ".", None)]
+
+
 def fetch_fred(dash_dir, series, meta):
     """Returns (failed series, whether FRED looked unreachable)."""
     fred_dir = dash_dir / "fred"
@@ -81,8 +99,7 @@ def fetch_fred(dash_dir, series, meta):
         print(f"  FRED {sid}")
         path = fred_dir / f"{sid}.csv"
         try:
-            text = http_get(FRED_CSV.format(id=sid, start=spec["start"]))
-            obs = parse_fred_csv(text, sid)
+            obs = fred_observations(sid, spec["start"])
             if not obs:
                 raise ValueError("no observations")
             with path.open("w", newline="") as f:
@@ -137,7 +154,7 @@ def fetch_bls_ce(dash_dir, series, meta, fred_down=False):
         print("    FRED mirror skipped (FRED unreachable this run)")
     for sid in ([] if fred_down else ids):
         try:
-            obs = parse_fred_csv(http_get(FRED_CSV.format(id=sid, start=f"{this_year - 6}-01-01")), sid)
+            obs = fred_observations(sid, f"{this_year - 6}-01-01")
             for d, v in obs:
                 store.setdefault(sid, {}).setdefault(d[:4], v)
             if source == "none":
