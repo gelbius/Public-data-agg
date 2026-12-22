@@ -3,6 +3,15 @@
  "quotes": [
   {
    "date": "2026-12-21",
+   "who": "Michael Burry",
+   "role": "Investor, author of the Cassandra Unchained Substack",
+   "quote": "The AI bubble has popped, and this will become apparent in 2027,",
+   "context": "In a chat with his Substack subscribers, asked for a contrarian call for 2027; he also said a short position in Anthropic \"is getting close.\"",
+   "outlet": "Benzinga (via AOL)",
+   "source": "https://www.aol.com/articles/ai-bubble-popped-michael-burry-052536000.html"
+  },
+  {
+   "date": "2026-12-21",
    "who": "Paul Isaac",
    "role": "Founder, Arbiter Partners",
    "quote": "So I think that the aggregate capitalization of the frontier of AI seems like an awfully high relative to what the likely economic revenues and profit pools are going to be in the next several years,",
@@ -72,15 +81,6 @@
    "context": "On CNBC as tech led a rebound after a three-day slide; he called the AI selloff a buying opportunity, saying debt-financing worries are justified but the technology is not in a bubble.",
    "outlet": "CNBC",
    "source": "https://www.cnbc.com/2026/12/07/stock-market-today-live-updates.html"
-  },
-  {
-   "date": "2026-12-04",
-   "who": "Joe Brusuelas",
-   "role": "Chief economist, RSM",
-   "quote": "The bubble's not bursting, it's deflating",
-   "context": "On Yahoo Finance as the Nasdaq sold off on a report about OpenAI's revenue targets; he expects investors to rotate into other parts of the economy rather than into cash.",
-   "outlet": "Yahoo Finance",
-   "source": "https://www.aol.com/articles/bubble-not-bursting-deflating-wall-190139000.html"
   }
  ]
 }
