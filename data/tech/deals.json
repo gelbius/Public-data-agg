@@ -752,6 +752,19 @@
     ],
     "source": "https://siliconvalleyinvestclub.com/companies/pigment/"
    }
+  },
+  {
+   "date": "2026-12-23",
+   "acquirer": "GTCR",
+   "target": "Applied Systems (majority stake)",
+   "target_ticker": null,
+   "type": "Buyout",
+   "segment": "Software",
+   "value_kind": "undisclosed",
+   "value": null,
+   "consideration": "Undisclosed",
+   "note": "Insurance agency and brokerage software. Price not disclosed; Reuters reported in September that a sale could value the company at up to $10B. Seller Hellman & Friedman keeps a minority stake, as do JMI Equity, CapitalG and Stone Point Capital funds. Expected to close in the first quarter of 2027.",
+   "source": "https://www1.appliedsystems.com/en-us/company/newsroom/press-releases/2026/applied-systems-signs-definitive-agreement-to-be-acquired-by-gtcr/"
   }
  ]
 }
