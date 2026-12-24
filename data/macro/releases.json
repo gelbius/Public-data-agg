@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-23",
+ "fetched": "2026-12-24",
  "series": {
   "UNRATE": {
    "rid": "50",
@@ -20,7 +20,6 @@
    "rid": "18",
    "release": "H.15 Selected Interest Rates",
    "dates": [
-    "2026-12-23",
     "2026-12-28",
     "2026-12-29",
     "2026-12-30",
@@ -48,9 +47,7 @@
   "PSAVERT": {
    "rid": "54",
    "release": "Personal Income and Outlays",
-   "dates": [
-    "2026-12-23"
-   ]
+   "dates": []
   },
   "TDSP": {
    "rid": "89",
@@ -71,7 +68,6 @@
    "rid": "242",
    "release": "Recession Indicators Series",
    "dates": [
-    "2026-12-23",
     "2026-12-24",
     "2026-12-25",
     "2026-12-28",
@@ -95,9 +91,7 @@
   "DSPIC96": {
    "rid": "54",
    "release": "Personal Income and Outlays",
-   "dates": [
-    "2026-12-23"
-   ]
+   "dates": []
   },
   "CSUSHPISA": {
    "rid": "199",
@@ -114,9 +108,7 @@
   "MSPUS": {
    "rid": "97",
    "release": "New Residential Sales",
-   "dates": [
-    "2026-12-23"
-   ]
+   "dates": []
   }
  }
 }
