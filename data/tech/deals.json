@@ -765,6 +765,19 @@
    "consideration": "Undisclosed",
    "note": "Insurance agency and brokerage software. Price not disclosed; Reuters reported in September that a sale could value the company at up to $10B. Seller Hellman & Friedman keeps a minority stake, as do JMI Equity, CapitalG and Stone Point Capital funds. Expected to close in the first quarter of 2027.",
    "source": "https://www1.appliedsystems.com/en-us/company/newsroom/press-releases/2026/applied-systems-signs-definitive-agreement-to-be-acquired-by-gtcr/"
+  },
+  {
+   "date": "2026-12-23",
+   "acquirer": "Haveli Investments",
+   "target": "Commerce.com (formerly BigCommerce)",
+   "target_ticker": "CMRC",
+   "type": "Take-private",
+   "segment": "Software",
+   "value_kind": "ev",
+   "value": 380000000.0,
+   "consideration": "Cash",
+   "note": "$4.15 per share in cash through a tender offer, about a 28% premium to the prior close; enterprise value about $380M. E-commerce platform for merchants and B2B sellers. Expected to close in the first quarter of 2027, subject to antitrust clearance and a majority of the voting power being tendered.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1626450/000119312526508832/d213038dex991.htm"
   }
  ]
 }
