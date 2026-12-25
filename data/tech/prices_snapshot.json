@@ -9,9 +9,9 @@
  },
  "companies": {
   "AAPL": {
-   "market_cap": 5024362828000.0,
+   "market_cap": 5023345574000.0,
    "shares": 14532200000.0,
-   "close_now": 345.74,
+   "close_now": 345.67,
    "close_prev": 342.43,
    "close_6m": 293.08,
    "close_12m": 273.81,
@@ -31,9 +31,9 @@
    }
   },
   "ABNB": {
-   "market_cap": 110188450422.15202,
+   "market_cap": 110170548155.63339,
    "shares": 596742217.287582,
-   "close_now": 184.65,
+   "close_now": 184.62,
    "close_prev": 183.6,
    "close_6m": 144.4,
    "close_12m": 136.78,
@@ -53,9 +53,9 @@
    }
   },
   "ADBE": {
-   "market_cap": 81490696000.0,
+   "market_cap": 81459560000.0,
    "shares": 389200000.0,
-   "close_now": 209.38,
+   "close_now": 209.3,
    "close_prev": 205.06,
    "close_6m": 196.57,
    "close_12m": 352.98,
@@ -75,9 +75,9 @@
    }
   },
   "ADI": {
-   "market_cap": 173628363369.3673,
+   "market_cap": 173435292799.62485,
    "shares": 482676424.356075,
-   "close_now": 359.72,
+   "close_now": 359.32,
    "close_prev": 362.62,
    "close_6m": 413.16,
    "close_12m": 277.56,
@@ -97,9 +97,9 @@
    }
   },
   "ADSK": {
-   "market_cap": 45495842375.825356,
+   "market_cap": 45483362375.17364,
    "shares": 208000010.861909,
-   "close_now": 218.73,
+   "close_now": 218.67,
    "close_prev": 215.8,
    "close_6m": 192.61,
    "close_12m": 298.21,
@@ -119,9 +119,9 @@
    }
   },
   "AMAT": {
-   "market_cap": 234241421519.99997,
+   "market_cap": 234186322560.0,
    "shares": 787128000.0,
-   "close_now": 297.59,
+   "close_now": 297.52,
    "close_prev": 302.12,
    "close_6m": 588.97,
    "close_12m": 260.78,
@@ -141,9 +141,9 @@
    }
   },
   "AMD": {
-   "market_cap": 789080100800.0,
+   "market_cap": 789047299000.0,
    "shares": 1640090000.0,
-   "close_now": 481.12,
+   "close_now": 481.1,
    "close_prev": 487.62,
    "close_6m": 519.74,
    "close_12m": 215.04,
@@ -163,9 +163,9 @@
    }
   },
   "AMZN": {
-   "market_cap": 2966152058336.993,
+   "market_cap": 2965070744473.7227,
    "shares": 10813138632.70385,
-   "close_now": 274.31,
+   "close_now": 274.21,
    "close_prev": 273.24,
    "close_6m": 234.27,
    "close_12m": 232.38,
@@ -185,9 +185,9 @@
    }
   },
   "ANET": {
-   "market_cap": 296343650864.85785,
+   "market_cap": 296318382818.2288,
    "shares": 1263402331.449769,
-   "close_now": 234.56,
+   "close_now": 234.54,
    "close_prev": 231.83,
    "close_6m": 161.74,
    "close_12m": 130.77,
@@ -207,9 +207,9 @@
    }
   },
   "ANGI": {
-   "market_cap": 217915712.0,
+   "market_cap": 218325328.0,
    "shares": 40961600.0,
-   "close_now": 5.32,
+   "close_now": 5.33,
    "close_prev": 5.17,
    "close_6m": 5.29,
    "close_12m": 12.72,
@@ -229,9 +229,9 @@
    }
   },
   "APP": {
-   "market_cap": 167635847092.93182,
+   "market_cap": 167533137170.01538,
    "shares": 331322331.98856,
-   "close_now": 505.96,
+   "close_now": 505.65,
    "close_prev": 496.49,
    "close_6m": 464.96,
    "close_12m": 727.5,
@@ -251,9 +251,9 @@
    }
   },
   "AVGO": {
-   "market_cap": 1905698433000.0,
+   "market_cap": 1905841952400.0,
    "shares": 4783980000.0,
-   "close_now": 398.35,
+   "close_now": 398.38,
    "close_prev": 399.65,
    "close_6m": 382.07,
    "close_12m": 350.22,
@@ -273,9 +273,9 @@
    }
   },
   "BKNG": {
-   "market_cap": 113823473250.8927,
+   "market_cap": 113786288189.3929,
    "shares": 743701229.996032,
-   "close_now": 153.05,
+   "close_now": 153.0,
    "close_prev": 151.22,
    "close_6m": 181.25,
    "close_12m": 217.8604,
@@ -295,9 +295,9 @@
    }
   },
   "BMBL": {
-   "market_cap": 933019565.0955148,
+   "market_cap": 933793855.1910298,
    "shares": 154858019.10299,
-   "close_now": 6.025,
+   "close_now": 6.03,
    "close_prev": 6.02,
    "close_6m": 2.72,
    "close_12m": 3.58,
@@ -317,9 +317,9 @@
    }
   },
   "CHGG": {
-   "market_cap": 64945514.00000001,
+   "market_cap": 64423015.0,
    "shares": 111170000.0,
-   "close_now": 0.5842,
+   "close_now": 0.5795,
    "close_prev": 0.5779,
    "close_6m": 1.06,
    "close_12m": 0.908,
@@ -339,9 +339,9 @@
    }
   },
   "CMPR": {
-   "market_cap": 1245822600.0,
+   "market_cap": 1251731640.0,
    "shares": 24621000.0,
-   "close_now": 50.6,
+   "close_now": 50.84,
    "close_prev": 50.305,
    "close_6m": 90.2,
    "close_12m": 70.52,
@@ -361,9 +361,9 @@
    }
   },
   "COUR": {
-   "market_cap": 1032197513.343828,
+   "market_cap": 1033464013.3602006,
    "shares": 253300003.274559,
-   "close_now": 4.075,
+   "close_now": 4.08,
    "close_prev": 3.97,
    "close_6m": 6.09,
    "close_12m": 7.48,
@@ -383,9 +383,9 @@
    }
   },
   "CRM": {
-   "market_cap": 124693404774.8712,
+   "market_cap": 124709324775.48082,
    "shares": 796000030.481144,
-   "close_now": 156.65,
+   "close_now": 156.67,
    "close_prev": 153.8,
    "close_6m": 152.76,
    "close_12m": 265.26,
@@ -405,9 +405,9 @@
    }
   },
   "CRWD": {
-   "market_cap": 267574678000.0,
+   "market_cap": 267584984000.0,
    "shares": 1030600000.0,
-   "close_now": 259.63,
+   "close_now": 259.64,
    "close_prev": 257.07,
    "close_6m": 168.255,
    "close_12m": 119.2775,
@@ -427,9 +427,9 @@
    }
   },
   "CRWV": {
-   "market_cap": 32160110673.69898,
+   "market_cap": 32126323129.653767,
    "shares": 563125734.086832,
-   "close_now": 57.11,
+   "close_now": 57.05,
    "close_prev": 55.74,
    "close_6m": 100.88,
    "close_12m": 78.87,
@@ -449,9 +449,9 @@
    }
   },
   "CSCO": {
-   "market_cap": 525213189000.0,
+   "market_cap": 525252613499.99994,
    "shares": 3942450000.0,
-   "close_now": 133.22,
+   "close_now": 133.23,
    "close_prev": 131.09,
    "close_6m": 119.73,
    "close_12m": 78.02,
@@ -493,9 +493,9 @@
    }
   },
   "DDOG": {
-   "market_cap": 71036101221.9557,
+   "market_cap": 71079435735.43562,
    "shares": 361120945.665984,
-   "close_now": 196.71,
+   "close_now": 196.83,
    "close_prev": 195.2,
    "close_6m": 222.65,
    "close_12m": 138.04,
@@ -515,9 +515,9 @@
    }
   },
   "DELL": {
-   "market_cap": 230304734253.58002,
+   "market_cap": 230526088183.15997,
    "shares": 623532196.0,
-   "close_now": 369.355,
+   "close_now": 369.71,
    "close_prev": 360.77,
    "close_6m": 434.06,
    "close_12m": 128.38,
@@ -537,9 +537,9 @@
    }
   },
   "DUOL": {
-   "market_cap": 7974969549.635445,
+   "market_cap": 7973082429.53378,
    "shares": 47178002.54162,
-   "close_now": 169.04,
+   "close_now": 169.0,
    "close_prev": 168.79,
    "close_6m": 132.15,
    "close_12m": 180.69,
@@ -559,9 +559,9 @@
    }
   },
   "ETSY": {
-   "market_cap": 6413718960.000001,
+   "market_cap": 6411132783.0,
    "shares": 86205900.0,
-   "close_now": 74.4,
+   "close_now": 74.37,
    "close_prev": 74.41,
    "close_6m": 78.02,
    "close_12m": 55.97,
@@ -581,9 +581,9 @@
    }
   },
   "FTNT": {
-   "market_cap": 148573056200.0,
+   "market_cap": 148514279400.0,
    "shares": 734710000.0,
-   "close_now": 202.22,
+   "close_now": 202.14,
    "close_prev": 199.41,
    "close_6m": 145.28,
    "close_12m": 81.18,
@@ -603,9 +603,9 @@
    }
   },
   "GOOGL": {
-   "market_cap": 3581216770000.0,
+   "market_cap": 3580238930000.0005,
    "shares": 12223000000.0,
-   "close_now": 292.99,
+   "close_now": 292.91,
    "close_prev": 289.42,
    "close_6m": 345.29,
    "close_12m": 314.09,
@@ -625,9 +625,9 @@
    }
   },
   "GRND": {
-   "market_cap": 3235042650.0,
+   "market_cap": 3234159000.0,
    "shares": 176730000.0,
-   "close_now": 18.305,
+   "close_now": 18.3,
    "close_prev": 17.87,
    "close_6m": 13.18,
    "close_12m": 13.64,
@@ -669,9 +669,9 @@
    }
   },
   "HPE": {
-   "market_cap": 66933468900.0,
+   "market_cap": 66887493600.0,
    "shares": 1313580000.0,
-   "close_now": 50.955,
+   "close_now": 50.92,
    "close_prev": 49.95,
    "close_6m": 48.75,
    "close_12m": 24.44,
@@ -691,9 +691,9 @@
    }
   },
   "HPQ": {
-   "market_cap": 29194214905.000004,
+   "market_cap": 29178713159.999996,
    "shares": 885814000.0,
-   "close_now": 32.9575,
+   "close_now": 32.94,
    "close_prev": 32.02,
    "close_6m": 23.29,
    "close_12m": 23.16,
@@ -713,9 +713,9 @@
    }
   },
   "IBM": {
-   "market_cap": 268971985389.99997,
+   "market_cap": 268915278129.99997,
    "shares": 945121000.0,
-   "close_now": 284.59,
+   "close_now": 284.53,
    "close_prev": 280.08,
    "close_6m": 262.96,
    "close_12m": 304.56,
@@ -735,9 +735,9 @@
    }
   },
   "INTC": {
-   "market_cap": 303380200000.0,
+   "market_cap": 303327050000.0,
    "shares": 5315000000.0,
-   "close_now": 57.08,
+   "close_now": 57.07,
    "close_prev": 58.0,
    "close_6m": 131.65,
    "close_12m": 36.16,
@@ -757,9 +757,9 @@
    }
   },
   "INTU": {
-   "market_cap": 74967573412.85857,
+   "market_cap": 74933322395.27344,
    "shares": 263469366.039427,
-   "close_now": 284.54,
+   "close_now": 284.41,
    "close_prev": 279.0,
    "close_6m": 262.235,
    "close_12m": 674.83,
@@ -801,9 +801,9 @@
    }
   },
   "LIF": {
-   "market_cap": 3365866524.4,
+   "market_cap": 3363413864.8,
    "shares": 81755320.0,
-   "close_now": 41.17,
+   "close_now": 41.14,
    "close_prev": 40.51,
    "close_6m": 49.42,
    "close_12m": 66.57,
@@ -823,9 +823,9 @@
    }
   },
   "LRCX": {
-   "market_cap": 223863934781.4844,
+   "market_cap": 223664067421.59912,
    "shares": 1249170999.282877,
-   "close_now": 179.21,
+   "close_now": 179.05,
    "close_prev": 181.28,
    "close_6m": 374.8,
    "close_12m": 177.33,
@@ -845,9 +845,9 @@
    }
   },
   "META": {
-   "market_cap": 1885841402776.7322,
+   "market_cap": 1883668597733.817,
    "shares": 2556241226.958999,
-   "close_now": 737.74,
+   "close_now": 736.89,
    "close_prev": 730.22,
    "close_6m": 557.67,
    "close_12m": 667.55,
@@ -867,9 +867,9 @@
    }
   },
   "MRVL": {
-   "market_cap": 141214560244.25812,
+   "market_cap": 141047702243.9695,
    "shares": 878200001.519018,
-   "close_now": 160.8,
+   "close_now": 160.61,
    "close_prev": 164.58,
    "close_6m": 276.7,
    "close_12m": 86.49,
@@ -889,9 +889,9 @@
    }
   },
   "MSFT": {
-   "market_cap": 3466621630532.8003,
+   "market_cap": 3465284915609.1787,
    "shares": 7426194020.121249,
-   "close_now": 466.81,
+   "close_now": 466.63,
    "close_prev": 460.21,
    "close_6m": 365.46,
    "close_12m": 488.02,
@@ -911,9 +911,9 @@
    }
   },
   "MTCH": {
-   "market_cap": 9854301124.097326,
+   "market_cap": 9847475240.150826,
    "shares": 227529464.883337,
-   "close_now": 43.31,
+   "close_now": 43.28,
    "close_prev": 42.43,
    "close_6m": 35.34,
    "close_12m": 32.89,
@@ -933,9 +933,9 @@
    }
   },
   "MU": {
-   "market_cap": 860292850758.0769,
+   "market_cap": 859512698740.6458,
    "shares": 1130655097.726418,
-   "close_now": 760.88,
+   "close_now": 760.19,
    "close_prev": 771.03,
    "close_6m": 1048.51,
    "close_12m": 286.68,
@@ -955,9 +955,9 @@
    }
   },
   "NET": {
-   "market_cap": 141382689495.0,
+   "market_cap": 141270575640.0,
    "shares": 355917000.0,
-   "close_now": 397.235,
+   "close_now": 396.92,
    "close_prev": 395.37,
    "close_6m": 223.48,
    "close_12m": 202.66,
@@ -977,9 +977,9 @@
    }
   },
   "NFLX": {
-   "market_cap": 269457374600.00003,
+   "market_cap": 269334184700.0,
    "shares": 4106330000.0,
-   "close_now": 65.62,
+   "close_now": 65.59,
    "close_prev": 64.75,
    "close_6m": 71.84,
    "close_12m": 93.64,
@@ -999,9 +999,9 @@
    }
   },
   "NOW": {
-   "market_cap": 83257980000.0,
+   "market_cap": 83309880000.0,
    "shares": 1038000000.0,
-   "close_now": 80.21,
+   "close_now": 80.26,
    "close_prev": 78.08,
    "close_6m": 93.8,
    "close_12m": 152.59,
@@ -1043,9 +1043,9 @@
    }
   },
   "NXDR": {
-   "market_cap": 1042387846.885,
+   "market_cap": 1040453917.67,
    "shares": 386785843.0,
-   "close_now": 2.695,
+   "close_now": 2.69,
    "close_prev": 2.65,
    "close_6m": 2.17,
    "close_12m": 2.18,
@@ -1065,9 +1065,9 @@
    }
   },
   "ORCL": {
-   "market_cap": 376671211000.0,
+   "market_cap": 376859578000.0,
    "shares": 3139450000.0,
-   "close_now": 119.98,
+   "close_now": 120.04,
    "close_prev": 117.82,
    "close_6m": 157.53,
    "close_12m": 197.49,
@@ -1087,9 +1087,9 @@
    }
   },
   "PANW": {
-   "market_cap": 411271740000.0,
+   "market_cap": 411279950000.0,
    "shares": 821000000.0,
-   "close_now": 500.94,
+   "close_now": 500.95,
    "close_prev": 496.6,
    "close_6m": 285.26,
    "close_12m": 187.22,
@@ -1109,9 +1109,9 @@
    }
   },
   "PLTR": {
-   "market_cap": 501513773962.62,
+   "market_cap": 501561964005.27997,
    "shares": 2409502133.0,
-   "close_now": 208.14,
+   "close_now": 208.16,
    "close_prev": 207.83,
    "close_6m": 113.5,
    "close_12m": 194.17,
@@ -1153,9 +1153,9 @@
    }
   },
   "QCOM": {
-   "market_cap": 176507200000.0,
+   "market_cap": 176400200000.0,
    "shares": 1070000000.0,
-   "close_now": 164.96,
+   "close_now": 164.86,
    "close_prev": 164.19,
    "close_6m": 197.41,
    "close_12m": 174.77,
@@ -1197,9 +1197,9 @@
    }
   },
   "SNOW": {
-   "market_cap": 106364889007.82994,
+   "market_cap": 106307897004.07503,
    "shares": 356200023.468169,
-   "close_now": 298.61,
+   "close_now": 298.45,
    "close_prev": 292.95,
    "close_6m": 225.95,
    "close_12m": 221.93,
@@ -1219,9 +1219,9 @@
    }
   },
   "STX": {
-   "market_cap": 138028205502.6108,
+   "market_cap": 137973110837.45102,
    "shares": 229561104.832456,
-   "close_now": 601.27,
+   "close_now": 601.03,
    "close_prev": 606.11,
    "close_6m": 993.25,
    "close_12m": 285.27,
@@ -1241,9 +1241,9 @@
    }
   },
   "TRIP": {
-   "market_cap": 871326634.877581,
+   "market_cap": 870737502.6024778,
    "shares": 117826455.020633,
-   "close_now": 7.395,
+   "close_now": 7.39,
    "close_prev": 7.27,
    "close_6m": 12.98,
    "close_12m": 14.25,
@@ -1263,9 +1263,9 @@
    }
   },
   "TXN": {
-   "market_cap": 268374343750.00012,
+   "market_cap": 268365206046.77405,
    "shares": 913770322.608104,
-   "close_now": 293.7,
+   "close_now": 293.69,
    "close_prev": 293.7,
    "close_6m": 303.11,
    "close_12m": 177.13,
@@ -1285,9 +1285,9 @@
    }
   },
   "UBER": {
-   "market_cap": 125924585570.0,
+   "market_cap": 125923973000.0,
    "shares": 2041900000.0,
-   "close_now": 61.6703,
+   "close_now": 61.67,
    "close_prev": 61.22,
    "close_6m": 73.85,
    "close_12m": 81.15,
@@ -1307,9 +1307,9 @@
    }
   },
   "VRT": {
-   "market_cap": 71480694315.93307,
+   "market_cap": 71447964178.7453,
    "shares": 385060437.503343,
-   "close_now": 185.635,
+   "close_now": 185.55,
    "close_prev": 186.97,
    "close_6m": 316.43,
    "close_12m": 166.87,
@@ -1329,9 +1329,9 @@
    }
   },
   "WDAY": {
-   "market_cap": 39760281262.41812,
+   "market_cap": 39755521262.26699,
    "shares": 238000007.556675,
-   "close_now": 167.06,
+   "close_now": 167.04,
    "close_prev": 162.77,
    "close_6m": 118.09,
    "close_12m": 216.85,
@@ -1351,9 +1351,9 @@
    }
   },
   "WDC": {
-   "market_cap": 134805044396.94096,
+   "market_cap": 134670288014.57098,
    "shares": 374323284.361039,
-   "close_now": 360.13,
+   "close_now": 359.77,
    "close_prev": 362.62,
    "close_6m": 643.83,
    "close_12m": 179.56,

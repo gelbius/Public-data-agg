@@ -2,6 +2,32 @@
  "_doc": "Curated tech deals (M&A, take-privates, large venture rounds), newest first, kept indefinitely: the page filters by date range, sector and type. Values as announced (USD); approx = reported by press, not confirmed. For targets that filed with the SEC, revenue, EBITDA and multiples are computed from the target's own filings for the 12 months before the announcement. funding = what an acquired private company raised before the deal, and key investors. Every row needs a source link.",
  "deals": [
   {
+   "date": "2026-12-23",
+   "acquirer": "Palo Alto Networks",
+   "target": "Terra Security",
+   "target_ticker": null,
+   "type": "Strategic",
+   "segment": "Software",
+   "value_kind": "equity",
+   "value": 550000000.0,
+   "approx": true,
+   "consideration": "Undisclosed",
+   "note": "AI agents that test companies' web apps, cloud and AI systems for security holes. Price not disclosed; Calcalist reported about $550M. Expected to close in Palo Alto's fiscal third quarter of 2027.",
+   "source": "https://www.calcalistech.com/ctechnews/article/cn64e4wv6",
+   "funding": {
+    "total": 38000000.0,
+    "approx": false,
+    "investors": [
+     "Felicis",
+     "Dell Technologies Capital",
+     "SYN Ventures",
+     "LAMA Partners",
+     "Underscore VC"
+    ],
+    "source": "https://www.calcalistech.com/ctechnews/article/cn64e4wv6"
+   }
+  },
+  {
    "date": "2026-12-16",
    "acquirer": "AppLovin",
    "target": "Criteo",
