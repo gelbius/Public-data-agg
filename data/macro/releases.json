@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-29",
+ "fetched": "2026-12-30",
  "series": {
   "UNRATE": {
    "rid": "50",
@@ -20,7 +20,6 @@
    "rid": "18",
    "release": "H.15 Selected Interest Rates",
    "dates": [
-    "2026-12-29",
     "2026-12-30",
     "2026-12-31"
    ]
@@ -157,7 +156,6 @@
    "rid": "242",
    "release": "Recession Indicators Series",
    "dates": [
-    "2026-12-29",
     "2026-12-30",
     "2026-12-31"
    ]
@@ -166,7 +164,6 @@
    "rid": "183",
    "release": "Gasoline and Diesel Fuel Update",
    "dates": [
-    "2026-12-29",
     "2027-01-05",
     "2027-01-12",
     "2027-01-20",
@@ -235,7 +232,6 @@
    "rid": "199",
    "release": "S&P Cotality Case-Shiller Home Price Indices",
    "dates": [
-    "2026-12-29",
     "2027-01-26",
     "2027-02-23",
     "2027-03-30",
