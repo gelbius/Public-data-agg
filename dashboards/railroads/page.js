@@ -393,19 +393,24 @@
   function hideHint() { if (!touched) { touched = true; $("hint").classList.add("off"); } }
   const two = () => { const [a, b] = [...pts.values()]; return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) || 1 }; };
   stage.addEventListener("pointerdown", (e) => {
-    if (e.button) return; stage.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (e.button) return; if (e.isPrimary) pts.clear(); // a first finger means no others are down, even if we missed one lifting
+    stage.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     stop(); hideHint(); drag.on = true;
-    if (pts.size === 1) Object.assign(drag, { mode: null, x: e.clientX, y: e.clientY, px: e.clientX, py: e.clientY, v: 0, at: e.timeStamp, mouse: e.pointerType === "mouse" });
-    else if (pts.size === 2) { drag.mode = "pinch"; drag.p = two(); select(null); }
+    if (pts.size === 1) Object.assign(drag, { mode: null, x: e.clientX, y: e.clientY, px: e.clientX, py: e.clientY, v: 0, at: e.timeStamp, t0: e.timeStamp, year0: year, mouse: e.pointerType === "mouse" });
+    else if (pts.size === 2) {
+      if (drag.mode === "time" && e.timeStamp - drag.t0 < 400) year = drag.year0; // it was a pinch all along: undo the first finger's drift
+      drag.mode = "pinch"; drag.p = two(); select(null);
+    }
     wake();
   });
   stage.addEventListener("pointermove", (e) => {
     if (!pts.has(e.pointerId)) { if (e.pointerType === "mouse" && !playing && !flight && R) select(pick(e.clientX, e.clientY, 9), e.clientX, e.clientY); return; }
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (drag.mode === "pinch") { if (pts.size < 2) return; const p = two(); cam.x -= (p.x - drag.p.x) * cam.s; cam.y += (p.y - drag.p.y) * cam.s; zoomAt(p.x, p.y, drag.p.d / p.d); drag.p = p; return; }
+    if (drag.mode === "done") return; // one finger of a pinch has lifted: hold still until the other does too
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (!drag.mode) {
-      if (Math.hypot(dx, dy) < (drag.mouse ? 4 : 9)) return;
+      if (Math.hypot(dx, dy) < (drag.mouse ? 4 : 9) || (!drag.mouse && e.timeStamp - drag.t0 < 60)) return; // give a second finger time to land
       drag.mode = drag.mouse ? (zoomed() ? "pan" : "time") : Math.abs(dx) > Math.abs(dy) ? "time" : "zoom"; stage.classList.add("busy"); select(null); drag.px = e.clientX; drag.py = e.clientY; return;
     }
     const mx = e.clientX - drag.px, my = e.clientY - drag.py, dt = Math.max(1, e.timeStamp - drag.at) / 1000; drag.px = e.clientX; drag.py = e.clientY; drag.at = e.timeStamp;
