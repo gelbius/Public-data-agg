@@ -9,7 +9,7 @@ Dashboards built from **public data**. Every headline is computed from the sourc
 | 03 | [Tech valuations & deals](dashboards/tech/) | Valuation multiples (TTM) by tech category, how they moved over 6 and 12 months, notable deals of the last six months, and the biggest private AI valuations |
 | 04 | [AI 2027 vs reality](dashboards/ai2027/) | The AI 2027 scenario's 36 dated predictions scored against what happened, a scroll-driven seismograph of whether AI progress runs behind or ahead of the script, and a split-flap board of every prediction |
 | 05 | [Two hundred years of American railroads](dashboards/railroads/) | A full-screen glowing map of every US railroad since 1827. Swipe sideways to move through time, scroll to zoom, tap a line to see when it was built and whether it is still in service |
-| 06 | [The age of sail, logged](dashboards/ships/) | British, Dutch, Spanish and French ships from 1750 to 1855, drawn day by day from their logbooks. Tap a country to see its routes alone, tap a line to meet the ship and its captain |
+| 06 | [The age of exploration, mapped](dashboards/ships/) | British, Dutch, Spanish and French ships from 1750 to 1855, drawn day by day from their logbooks. Tap a country to see its routes alone, tap a line to meet the ship and its captain |
 
 Design follows the [Foundry Solutions](https://foundrysolutions.ai) brand. Charts use [Apache ECharts](https://echarts.apache.org).
 

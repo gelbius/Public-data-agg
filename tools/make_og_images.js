@@ -40,8 +40,8 @@ const CARDS = [
     title: ["200 years of", "railroads"],
     sub: "Every American railroad on one glowing map. Swipe through time, zoom into your town.",
     chips: ["Swipe: time", "Scroll: zoom", "Built vs. lost"] },
-  { name: "ships", page: "/ships/#1855.99", eyebrow: "Dashboard 06 · Age of sail", accent: "#7CDFFF",
-    title: ["The age of", "sail, logged"],
+  { name: "ships", page: "/ships/#1855.99", eyebrow: "Dashboard 06 · Ship logbooks", accent: "#7CDFFF",
+    title: ["The age of", "exploration,", "mapped"], size: 100,
     sub: "British, Dutch, Spanish and French ships, drawn day by day from their own logbooks.",
     chips: ["1750 to 1855", "By country", "Tap a ship"] },
 ];
@@ -68,7 +68,7 @@ function cardHtml(c) {
       <span class="og-brand"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 11 V5 H11"/><path d="M21 5 H27 V11"/><path d="M27 21 V27 H21"/><path d="M11 27 H5 V21"/><path d="M18 7.5 L11.5 16.5 H15 L14 24 L21.5 14.5 H17.5 Z" fill="#74E3FF" stroke="none"/></svg>Public Data</span>
       <span class="og-eyebrow"><i></i>${esc(c.eyebrow)}</span>
     </div>
-    <h1>${c.title.map(esc).join("<br>")}</h1>
+    <h1${c.size ? ` style="font-size:${c.size}px"` : ""}>${c.title.map(esc).join("<br>")}</h1>
     <p>${esc(c.sub)}</p>
     <div class="og-foot">
       <span class="og-chips">${c.chips.map((x) => `<b>${esc(x)}</b>`).join("")}</span>

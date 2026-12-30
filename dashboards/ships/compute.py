@@ -1,4 +1,4 @@
-"""Dashboard 06 - the age of sail, 1750 to 1855: European ship logbooks on a map you can scrub through time.
+"""Dashboard 06 - the age of exploration, 1750 to 1855: European ship logbooks on a map you can scrub through time.
 
 Inputs (data/ships/), all written by tools/ships/prepare.py except moments.json:
   tracks.bin     every plotted track: position and date of each log entry
@@ -12,7 +12,7 @@ The logbooks don't change, so nothing here is refreshed by the daily job.
 import json
 from pathlib import Path
 
-TITLE = "The Age of Sail, Logged"
+TITLE = "The Age of Exploration, Mapped"
 SLUG = "ships"
 ORDER = 6
 DESCRIPTION = "British, Dutch, Spanish and French ships, drawn day by day from the logbooks their crews kept, 1750 to 1855."
