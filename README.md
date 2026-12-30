@@ -1,6 +1,6 @@
 # Public Data Dashboards
 
-Dashboards built from **public data**. Every headline is computed from the source numbers, so nothing on the pages is typed by hand. Dashboards 01–02 use government data and refresh themselves every day; dashboard 03 is refreshed every weekday after the market close. Dashboard 04 is curated by hand from linked sources (see below).
+Dashboards built from **public data**. Every headline is computed from the source numbers, so nothing on the pages is typed by hand. Dashboards 01–02 use government data and refresh themselves every day; dashboard 03 is refreshed every weekday after the market close. Dashboard 04 is curated by hand from linked sources, and dashboard 05 is a historical map that rarely changes (see below).
 
 | # | Dashboard | What it shows |
 |---|---|---|
@@ -8,6 +8,7 @@ Dashboards built from **public data**. Every headline is computed from the sourc
 | 02 | [AI at work](dashboards/ai/) | How many US businesses use AI, which industries lead, and its effect on jobs so far (Census BTOS) |
 | 03 | [Tech valuations & deals](dashboards/tech/) | Valuation multiples (TTM) by tech category, how they moved over 6 and 12 months, notable deals of the last six months, and the biggest private AI valuations |
 | 04 | [AI 2027 vs reality](dashboards/ai2027/) | The AI 2027 scenario's 36 dated predictions scored against what happened, a scroll-driven seismograph of whether AI progress runs behind or ahead of the script, and a split-flap board of every prediction |
+| 05 | [Two hundred years of American railroads](dashboards/railroads/) | A full-screen glowing map of every US railroad since 1827. Swipe sideways to move through time, scroll to zoom, tap a line to see when it was built and whether it is still in service |
 
 Design follows the [Foundry Solutions](https://foundrysolutions.ai) brand. Charts use [Apache ECharts](https://echarts.apache.org).
 
@@ -120,6 +121,22 @@ Dashboard 04 has no automatic download: its inputs are hand-curated JSON files i
 
 Then run `python3 pipeline/build.py`. `compute.py` recomputes the counts, the trend, both curves and every reading quoted on the page.
 
+## Updating dashboard 05 (railroads)
+
+Nothing here refreshes daily. The page loads two prepared files, `data/railroads/rails.bin` (every line, squeezed to 1.4 MB) and `base.json` (states, lakes, cities). `moments.json` holds the captions and the stops behind the "Next moment" button; edit it freely, then rebuild. `mileage.csv` holds the official yearly miles.
+
+To rebuild the map from scratch (for example when the U.S. DOT updates its rail map), put the downloads in a work folder as described at the top of each script, then:
+
+```bash
+pip install numpy scipy shapely pyogrio geopandas pyproj
+python3 tools/railroads/fetch_network.py <work-folder>  # today's rail network, U.S. DOT
+python3 tools/railroads/prepare.py <work-folder>        # dates every line, checks what is still in service
+python3 tools/railroads/basemap.py <work-folder>        # states, lakes, cities
+```
+
+A link remembers the view: `/railroads/#1869.4` opens that year, and zooming adds the place to the address.
+The page is always dark because the map is made of light, so it skips the YOLO and light/dark switches.
+
 ## Publish with Cloudflare Pages
 
 In the Cloudflare dashboard: **Workers & Pages → Create → Pages → Connect to Git**, pick this repo, then:
@@ -144,4 +161,4 @@ Every push to `main` (including the daily data commit) redeploys the site.
 
 ## License
 
-Code: MIT (see `LICENSE`). Data: public-domain US government sources; see each dashboard's Method section for series and caveats. ECharts is Apache-2.0 (`site/assets/vendor/`).
+Code: MIT (see `LICENSE`). Data: public-domain US government sources; see each dashboard's Method section for series and caveats. Exceptions: the 1826–1911 railroad map in dashboard 05 is by Jeremy Atack (Vanderbilt University), free to use with credit, and its base map is Natural Earth (public domain). ECharts is Apache-2.0 (`site/assets/vendor/`).

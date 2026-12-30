@@ -48,6 +48,8 @@ def build_dashboard(dash_dir):
     for extra in ("page.js",):
         if (dash_dir / extra).exists():
             shutil.copy(dash_dir / extra, out_dir / extra)
+    for name in data.get("files", []):  # large data the page downloads itself (e.g. a map)
+        shutil.copy(ROOT / "data" / dash_dir.name / name, out_dir / name)
     print(f"  built /{data['slug']}/  ({len(page) // 1024} KB)")
     return data
 

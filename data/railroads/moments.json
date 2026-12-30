@@ -1,0 +1,14 @@
+{
+ "_doc": "Hand-written stops on the timeline. show: years the caption is on screen. play: years the 'Next moment' button runs through, over 'secs'. view: centre in km (EPSG:5070) and width of map to fit in km; null = whole country. pins: names from base.json. {braces} are filled in by compute.py. source: where the event was checked.",
+ "moments": [
+  {"when": "1827", "title": "Before steam", "text": "The first tramways haul granite and coal. Horses and gravity do the pulling.", "show": [1827, 1829.5], "play": [1827, 1829.4], "secs": 3, "view": [1790, 2220, 620], "pins": ["quincy", "mauch"], "source": "https://en.wikipedia.org/wiki/Mauch_Chunk_Switchback_Railway"},
+  {"when": "1833", "title": "136 miles of South Carolina", "text": "Charleston to Hamburg opens as the longest railway in the world.", "show": [1832.4, 1835], "play": [1830, 1834], "secs": 4, "view": [1430, 1200, 480], "pins": ["charleston", "hamburg"], "source": "https://en.wikipedia.org/wiki/South_Carolina_Canal_and_Railroad_Company"},
+  {"when": "1856", "title": "Across the Mississippi", "text": "The river's first railroad bridge opens at Rock Island.", "show": [1855.5, 1858], "play": [1853, 1857], "secs": 4, "view": [500, 2050, 800], "pins": ["rock"], "source": "https://en.wikipedia.org/wiki/Government_Bridge"},
+  {"when": "1866 to 1869", "title": "Two crews, one line", "text": "Union Pacific builds west from Omaha. Central Pacific builds east from Sacramento. They meet in Utah on May 10, 1869.", "show": [1865.5, 1870.5], "play": [1865, 1869.6], "secs": 7, "view": [-1130, 2020, 2500], "pins": ["promontory"], "source": "https://en.wikipedia.org/wiki/First_transcontinental_railroad"},
+  {"when": "1883", "title": "A northern route", "text": "Northern Pacific drives its last spike in Montana.", "show": [1882.5, 1885], "play": [1881.6, 1884], "secs": 4, "view": [-1000, 2620, 2000], "pins": ["goldcreek"], "source": "https://en.wikipedia.org/wiki/Northern_Pacific_Railway"},
+  {"when": "{best_year}", "title": "The biggest year", "text": "The network grows by {best_gain} miles in twelve months.", "show": [1886.8, 1889.2], "play": [1885.5, 1888.4], "secs": 4, "view": null, "pins": [], "source": "mileage.csv"},
+  {"when": "1916", "title": "The peak", "text": "{peak} miles: enough railroad to circle the Earth {laps} times.", "show": [1914.5, 1918], "play": [1911, 1916.5], "secs": 4, "view": null, "pins": [], "source": "mileage.csv"},
+  {"when": "After 1916", "title": "The long retreat", "text": "Track closes faster than it is built. Closing dates aren't mapped line by line, so lost track fades together here.", "show": [1925, 2012], "play": [1917, 2027], "secs": 9, "view": null, "pins": [], "source": "mileage.csv"}
+ ],
+ "finale": {"show": [2018, 2028], "when": "2026", "title": "{share}% still running", "text": "That share of the railroad on the 1911 map is still in service. Zoom in to see what happened near you."}
+}

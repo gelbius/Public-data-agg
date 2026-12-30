@@ -19,7 +19,7 @@ const CARDS = [
   { name: "home", page: "/", eyebrow: "Public data, made legible", accent: "#7CDFFF",
     title: ["What the numbers", "actually say."],
     sub: "Live dashboards built only from public data: government statistics, SEC filings and public announcements.",
-    chips: ["The consumer", "AI at work", "Tech valuations", "AI 2027"] },
+    chips: ["The consumer", "AI at work", "Tech valuations", "Railroads"] },
   { name: "macro", page: "/macro/", eyebrow: "Dashboard 01 · US macro", accent: "#FF815F",
     title: ["The consumer:", "state of the union"],
     sub: "Prices, wages, rates, jobs, credit and mood for the US household, from Fed, BLS, BEA and EIA data.",
@@ -36,6 +36,10 @@ const CARDS = [
     title: ["AI 2027:", "script vs record"],
     sub: "Every dated prediction in the AI 2027 scenario, checked against what actually happened.",
     chips: ["36 predictions", "Ahead or behind", "With receipts"] },
+  { name: "railroads", page: "/railroads/#1916.5", eyebrow: "Dashboard 05 · Railroads", accent: "#7CDFFF",
+    title: ["200 years of", "railroads"],
+    sub: "Every American railroad on one glowing map. Swipe through time, zoom into your town.",
+    chips: ["Swipe: time", "Scroll: zoom", "Built vs. lost"] },
 ];
 
 function serve() {
@@ -70,6 +74,7 @@ function cardHtml(c) {
 }
 
 const CSS = `
+  .hud, #hint, #tip, #scrim, #labels { display: none !important; }
   main, footer, .topbar, .yolo-ticker, .yolo-hud { display: none !important; }
   #og { position: fixed; inset: 0; z-index: 10; padding: 52px 64px 50px; display: flex; flex-direction: column;
         color: #FCFCFE; font-family: Manrope, sans-serif;
@@ -97,9 +102,11 @@ const CSS = `
   const browser = await chromium.launch({ args: ["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
   const ctx = await browser.newContext({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 2 });
   await ctx.addInitScript(() => { try { localStorage.setItem("yolo", "1"); } catch (e) { /* ignore */ } });
-  for (const c of CARDS) {
+  const only = process.argv.slice(2); // e.g. "node tools/make_og_images.js railroads" redraws one card
+  for (const c of CARDS.filter((x) => !only.length || only.includes(x.name))) {
     const page = await ctx.newPage();
     await page.goto(base + c.page, { waitUntil: "networkidle" });
+    if (c.name === "railroads") await page.addStyleTag({ url: "https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;800&display=swap" }); // this page skips yolo.js
     await page.addStyleTag({ content: CSS });
     await page.evaluate((h) => document.body.insertAdjacentHTML("beforeend", h), cardHtml(c));
     await page.evaluate(() => document.fonts.ready);
