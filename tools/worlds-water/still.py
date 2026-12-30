@@ -7,7 +7,7 @@ import bpy,sys,json,math,numpy as np
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view as w2c
 import os; D=os.environ.get('WATER_WORK',os.getcwd()).rstrip('/')+'/'   # work folder holding tex/ and out/
-a=sys.argv[sys.argv.index('--')+1:]; S=a[0]; PCT=int(a[1]); SPP=int(a[2]); ANIM=len(a)>3 and a[3]=='anim'; NF=int(a[4]) if ANIM else 0; ONLY=[int(x) for x in a[5].split(',')] if len(a)>5 else None
+a=sys.argv[sys.argv.index('--')+1:]; S=a[0]; PCT=float(a[1]); SPP=int(a[2]); ANIM=len(a)>3 and a[3]=='anim'; NF=int(a[4]) if ANIM else 0; ONLY=[int(x) for x in a[5].split(',')] if len(a)>5 else None
 RE=6371.0; dia=lambda km3:(6*km3/math.pi)**(1/3)
 R={'all':dia(1386e6)/2/RE,'fresh':dia(10633450)/2/RE,'lakes':dia(93113)/2/RE}
 POS={'all':(40,-105),'fresh':(37.7,-93.0),'lakes':(36.9,-89.9)}
@@ -82,9 +82,9 @@ def rad(z,la,lo):
     r=1+z*K/1000/RE
     if CLOSE: r=r-.004*((la[:,None]>31.15)&(la[:,None]<43.85)&(lo[None]>-97.85)&(lo[None]<-80.15))
     return r
-g=globe('earth',elev,4 if ANIM else 2,rad); g.data.materials.append(ground('g','wet.png' if W else 'dry.png','surf16.png' if W else 'bed16.png',.55,.045 if not CLOSE else .02))
+g=globe('earth',elev,(4 if PCT<50 else 2) if ANIM else 2,rad); g.data.materials.append(ground('g','wet.png' if W else 'dry.png','surf16.png' if W else 'bed16.png',.55,.045 if not CLOSE else .02))
 if CLOSE:
-    z=np.load(D+'tex/patch.npy'); z=z[::2,::2] if ANIM else z; n,m=z.shape; la=44-(np.arange(n)+.5)*13/n; lo=-98+(np.arange(m)+.5)*18/m
+    z=np.load(D+'tex/patch.npy'); z=z[::2,::2] if ANIM and PCT<50 else z; n,m=z.shape; la=44-(np.arange(n)+.5)*13/n; lo=-98+(np.arange(m)+.5)*18/m
     V,U=np.meshgrid((la-31)/13,(lo+98)/18,indexing='ij'); o=gridmesh('patch',la,lo,1+z*K/1000/RE,(U,V)); o.data.materials.append(ground('p','patch.png','patch16.png',.6,.02))
 dm=drop(); P={}; OB={}
 def put(k): P[k]=ball(*POS[k],R[k],dm,seg=160); OB[k]=LAST[0]; return P[k]
@@ -142,8 +142,13 @@ b=[t.nodes.new('ShaderNodeBackground') for _ in range(2)]; b[0].inputs[0].defaul
 tc=t.nodes.new('ShaderNodeTexCoord'); nz=t.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value=2.6; nz.inputs['Detail'].default_value=5; t.links.new(tc.outputs['Generated'],nz.inputs['Vector'])
 cr=t.nodes.new('ShaderNodeValToRGB'); e=cr.color_ramp.elements; e[0].position=.40; e[0].color=(.02,.07,.17,1); e[1].position=.72; e[1].color=(.85,.95,1,1); x=e.new(.54); x.color=(.12,.33,.60,1); t.links.new(nz.outputs[0],cr.inputs[0]); t.links.new(cr.outputs[0],b[1].inputs[0]); b[1].inputs[1].default_value=1.0
 ad=t.nodes.new('ShaderNodeMath'); ad.operation='MAXIMUM'; t.links.new(lp.outputs['Is Glossy Ray'],ad.inputs[0]); t.links.new(lp.outputs['Is Transmission Ray'],ad.inputs[1]); mx=t.nodes.new('ShaderNodeMixShader'); t.links.new(ad.outputs[0],mx.inputs[0]); t.links.new(b[0].outputs[0],mx.inputs[1]); t.links.new(b[1].outputs[0],mx.inputs[2]); t.links.new(mx.outputs[0],o.inputs[0])
-sc.render.engine='CYCLES'; cy=sc.cycles; cy.device='CPU'; cy.samples=SPP; cy.use_denoising=True; cy.max_bounces=10; cy.transparent_max_bounces=12; cy.caustics_refractive=False; cy.caustics_reflective=False
-sc.render.film_transparent=True; sc.render.resolution_x=1080; sc.render.resolution_y=1920; sc.render.resolution_percentage=PCT; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=.35
+sc.render.engine='CYCLES'; cy=sc.cycles; cy.device='CPU'; cy.samples=SPP; cy.use_denoising=True;
+if ANIM: cy.denoising_quality='BALANCED'; cy.denoising_prefilter='FAST'; cy.adaptive_threshold=.04; cy.adaptive_min_samples=6; cy.diffuse_bounces=2; cy.glossy_bounces=4; cy.transmission_bounces=6
+cy.max_bounces=8 if ANIM else 10; cy.transparent_max_bounces=12; cy.caustics_refractive=False; cy.caustics_reflective=False
+sc.render.film_transparent=True; sc.render.resolution_x=1080; sc.render.resolution_y=1920; sc.render.resolution_percentage=int(PCT);
+if ANIM: sc.render.resolution_x,sc.render.resolution_y,sc.render.resolution_percentage=round(1080*PCT/100/2)*2,round(1920*PCT/100/2)*2,100
+if 'THREADS' in os.environ: sc.render.threads_mode='FIXED'; sc.render.threads=int(os.environ['THREADS'])
+sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=.35
 sc.render.image_settings.file_format='PNG'; sc.render.image_settings.color_mode='RGBA'; sc.render.filepath=D+f'out/r{S}.png'
 def proj():
     bpy.context.view_layer.update(); js={}

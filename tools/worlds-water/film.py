@@ -1,15 +1,15 @@
-# assemble the rough cut: frames + fading titles + cross-dissolves -> mp4
+# assemble the film: frames + fading titles + cross-dissolves + soundtrack -> mp4   (film.py out.mp4 soundtrack.wav)
 import json,subprocess,sys,numpy as np
 from PIL import Image,ImageFilter
 import comp as C
-FPS=12; SH=[('1',48),('2',120),('3',72),('4',84),('5',84),('7',84)]; X=5; W,H=720,1280
-B,Wt,S_=C.BLUE,C.WHITE,C.SOFT
+FPS=24; SH=[('1',96),('2',240),('3',144),('4',168),('5',168),('7',168)]; X=10; W,H=720,1280
+B,Wt,S_,DIM=C.BLUE,C.WHITE,C.SOFT,(165,182,202,255)
 T={'1':[(.10,1.1,250,[('Earth looks like',92,Wt,108),('a water planet.',92,Wt,0)])],
    '2':[(.04,.62,250,[('What if we collected',92,Wt,108),('all of it?',92,Wt,0)])],
-   '3':[(.12,1.1,140,[('All of Earth’s water',46,B,66),('860 miles wide',112,Wt,140),('Oceans, ice, groundwater, lakes, rivers, vapor',34,S_,0)])],
+   '3':[(.12,1.1,140,[('All of Earth’s water',46,B,66),('860 miles wide',112,Wt,140),('Oceans, ice, groundwater, lakes, rivers, vapor',34,S_,0)]),(.40,1.1,1740,[('Drops to scale. Mountains and trenches exaggerated 11x.',27,DIM,0)])],
    '4':[(.45,1.1,1310,[('Liquid fresh water',46,B,66),('170 miles wide',112,Wt,140),('99% of it is underground',38,S_,0)])],
    '5':[(.50,1.1,1310,[('Every lake and river',46,B,66),('35 miles wide',112,Wt,0)])],
-   '7':[(.30,1.1,250,[('About 1 drop',92,Wt,108),('in every 15,000',92,Wt,140),('is in a lake or river',46,B,0)])]}
+   '7':[(.30,1.1,250,[('About 1 drop',92,Wt,108),('in every 15,000',92,Wt,140),('is in a lake or river',46,B,0)]),(.72,1.1,1640,[('Data: USGS, NOAA, NASA',27,DIM,0)])]}
 G={'1':1.,'2':.6,'3':.28,'4':0,'5':0,'7':.8}
 def layer(s):
     out=[]
@@ -36,7 +36,7 @@ def frame(s,f,n,L,star):
     return np.asarray(b.convert('RGB'),'f4')
 if __name__=='__main__':
     rng=np.random.default_rng(11); bg=np.zeros((H,W,3),'f4'); x=rng.integers(0,W,380); y=rng.integers(0,H,380); bg[y,x]=(rng.pareto(2.2,380).clip(0,3)*40+20)[:,None]; star=Image.fromarray(bg.clip(0,255).astype('u1')).convert('RGBA')
-    p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-crf','19','-pix_fmt','yuv420p','-movflags','+faststart',sys.argv[1]],stdin=subprocess.PIPE)
+    p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i',sys.argv[2],'-c:a','aac','-b:a','192k','-shortest','-c:v','libx264','-crf','18','-preset','slow','-pix_fmt','yuv420p','-movflags','+faststart',sys.argv[1]],stdin=subprocess.PIPE)
     tail=[]; N=0
     for s,n in SH:
         L=layer(s); last=s==SH[-1][0]
@@ -47,5 +47,5 @@ if __name__=='__main__':
             if f>=n-X and not last: new.append(a); continue
             p.stdin.write(a.clip(0,255).astype('u1').tobytes()); N+=1
         tail=new
-    for _ in range(18): p.stdin.write(a.clip(0,255).astype('u1').tobytes()); N+=1
+    for _ in range(36): p.stdin.write(a.clip(0,255).astype('u1').tobytes()); N+=1
     p.stdin.close(); p.wait(); print(N/FPS,'seconds')
