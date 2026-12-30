@@ -44,8 +44,8 @@
   {
    "date": "2026-04-07",
    "kicker": "Apr 2026",
-   "title": "The crossing",
-   "body": "Anthropic keeps its strongest model, Mythos Preview, away from the public, about nine months before the scenario's version of that moment. The same model clears SWE-bench's 85% bar. The record crosses the script in {cross}.",
+   "title": "Climbing back to the line",
+   "body": "Anthropic keeps its strongest model, Mythos Preview, away from the public, about nine months before the scenario's version of that moment. The same model clears SWE-bench's 85% bar. Reading: {gap}. The record crosses the script in {cross}.",
    "refs": [
     "model-withheld",
     "swe-bench-85"
@@ -64,17 +64,27 @@
   {
    "date": "2026-11-20",
    "kicker": "Nov 2026",
-   "title": "Today's reading",
-   "body": "METR finds Anthropic improving about twice as fast as its historical rate, mostly because of AI. The authors read that as AI-driven research about five months ahead of the scenario. Reading today: {gap}.",
+   "title": "Twice the pace",
+   "body": "METR finds Anthropic improving about twice as fast as its historical rate, mostly because of AI. The authors read that as AI-driven research about five months ahead of the scenario. Reading: {gap}.",
    "refs": [
     "rd-2x"
    ]
   },
   {
-   "date": "2026-11-20",
+   "date": "2026-12-29",
+   "kicker": "Dec 2026",
+   "title": "Today's reading: a break-in at Google",
+   "body": "The scenario has China steal a top lab's model weights in February 2027. Over Christmas, someone copied code from two Gemini 4 models. Google has not said whether that includes the weights, the trained numbers that make a model run, and no thief has been named. So the board still says too early to tell, and the theft does not move the pen. Reading today: {gap}.",
+   "refs": [
+    "weights-stolen",
+    "lab-security-sl3"
+   ]
+  },
+  {
+   "date": "2026-12-29",
    "kicker": "Next",
    "title": "Blank paper ahead",
-   "body": "The pen stops at today. The next three scenario beats fall within four months: Agent-2 in January, stolen weights in February and a superhuman coder in March 2027. The full board below lists every prediction.",
+   "body": "The pen stops at today. The next three scenario beats fall within about two months: Agent-2 in January, stolen weights in February and a superhuman coder in March 2027. The full board below lists every prediction.",
    "refs": [
     "agent-2-triples",
     "weights-stolen",

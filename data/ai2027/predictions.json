@@ -1,9 +1,10 @@
 {
- "_doc": "AI 2027 predictions scored against reality. Wording, verdicts and source links come from the compiled page 'AI 2027: Predictions vs. Reality' (Grok Bot, data as of 2026-11-20), which grades each prediction with the primary source linked here. 'scheduled' turns the scenario's date into one day (Mid = Jul 1, Late = Nov 1, Early = Feb 1, a bare year = Dec 31). 'actual' is when reality met it (precision 'month' = only the month is known). 'verdict_on' is the date the evidence for the verdict is dated. 'checkpoints' feed the schedule-gap trend (AI Capabilities and Alignment & safety only, as on the source page).",
- "as_of": "2026-11-20",
+ "_doc": "AI 2027 predictions scored against reality. Wording, verdicts and source links come from the compiled page 'AI 2027: Predictions vs. Reality' (Grok Bot, data as of 2026-11-20), which grades each prediction with the primary source linked here; rows updated by hand since then. 'scheduled' turns the scenario's date into one day (Mid = Jul 1, Late = Nov 1, Early = Feb 1, a bare year = Dec 31). 'actual' is when reality met it (precision 'month' = only the month is known). 'verdict_on' is the date the evidence for the verdict is dated. 'checkpoints' feed the schedule-gap trend (AI Capabilities and Alignment & safety only, as on the source page).",
+ "as_of": "2026-12-29",
  "compiled_from": {
   "title": "AI 2027: Predictions vs. Reality (Grok Bot)",
-  "url": "https://ai-2027-predictions-vs-reality-djsv.pages.grok.bot/"
+  "url": "https://ai-2027-predictions-vs-reality-djsv.pages.grok.bot/",
+  "as_of": "2026-11-20"
  },
  "predictions": [
   {
@@ -111,14 +112,14 @@
    "scenario_date": "Mid 2025 → Early 2026",
    "scheduled": "2025-07-01",
    "prediction": "OSWorld computer-use benchmark: 65% by mid-2025, 80% (skilled non-expert human) by early 2026.",
-   "reality": "65% was crossed in Nov 2025 (Claude Opus 4.5, 66.3%, vendor-reported). Claude Opus 4.6 reported 72.7% in Feb 2026, still short of 80%. Each threshold arrived months later than written.",
+   "reality": "65% was crossed in Nov 2025 (Claude Opus 4.5, 66.3%). 80% was crossed on May 28, 2026 (Claude Opus 4.8, 83.4%, on a revised test setup). Both scores are vendor-reported. Each threshold arrived four to five months later than written.",
    "verdict": "Behind",
    "actual": "2025-11-24",
    "actual_precision": "day",
    "verdict_on": "2025-11-24",
    "source": {
-    "title": "AI 2027 Tracker: OSWorld dossier",
-    "url": "https://ai2027-tracker.com/predictions/osworld-benchmark/"
+    "title": "Anthropic: Claude Opus 4.8",
+    "url": "https://www.anthropic.com/news/claude-opus-4-8"
    },
    "checkpoints": [
     {
@@ -130,7 +131,7 @@
     {
      "label": "OSWorld passes 80%",
      "scheduled": "2026-02-01",
-     "met": null,
+     "met": "2026-05-28",
      "gap_override": null
     }
    ]
@@ -143,14 +144,14 @@
    "scenario_date": "2024 onward",
    "scheduled": "2024-01-01",
    "prediction": "Timelines supplement: AI task time horizons double about every 4.5 months.",
-   "reality": "METR’s Time Horizon 1.1 puts the doubling time since 2024 at 89 days. The authors grade METR’s 80% coding horizon at 1.04x the pace of their central AI-2027-speed trajectory. The core trend the scenario rests on is holding.",
+   "reality": "METR’s Q4 2026 update has time horizons doubling about every 3.6 months (95% range 2.1–4.9), and warns that its measurements are getting less certain. Its January update had the doubling time since 2024 at 89 days. The core trend the scenario rests on is holding.",
    "verdict": "On track",
    "actual": "2026-01-29",
    "actual_precision": "day",
    "verdict_on": "2026-01-29",
    "source": {
-    "title": "METR: Time Horizon 1.1",
-    "url": "https://metr.org/blog/2026-1-29-time-horizon-1-1/"
+    "title": "METR: Q4 2026 capability update",
+    "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
    },
    "checkpoints": []
   },
@@ -200,7 +201,7 @@
    "scenario_date": "Mar 2027",
    "scheduled": "2027-03-01",
    "prediction": "“Agent-3 is a fast and cheap superhuman coder.”",
-   "reality": "Not here yet. In their Nov 10, 2026 update, all AI Futures forecasters expect a Superhuman AI Researcher in 2027; Kokotajlo’s median is May 2027. Four months out; the authors now think it is close.",
+   "reality": "Not here yet. In their Nov 10, 2026 update, all AI Futures forecasters expect a Superhuman AI Researcher in 2027; Kokotajlo’s median is May 2027, unchanged in a Dec 9 post. Two months out; the authors think it is close.",
    "verdict": "Too early to tell",
    "actual": null,
    "actual_precision": null,
@@ -347,7 +348,7 @@
    "scenario_date": "Dec 2026",
    "scheduled": "2026-12-01",
    "prediction": "About a 2x AI R&D speedup by Dec 2026 (“the latest Agent-1 could double the pace of OpenBrain’s algorithmic progress”).",
-   "reality": "METR (Nov 5) found Anthropic improving at about twice its historical rate (could be 1.3x–3x), mostly because of AI. The authors read this as 1.7x AI-driven speedup, about 5 months ahead of the scenario. Authors’ own read; METR measured a related but different quantity.",
+   "reality": "METR (Nov 5) found Anthropic improving at about twice its historical rate (could be 1.3x–3x), mostly because of AI. The authors read this as 1.7x AI-driven speedup, about 5 months ahead of the scenario. On Dec 10 Anthropic itself called an AI speedup of 2x or more “very plausible,” with significant uncertainty. METR measured a related but different quantity.",
    "verdict": "Ahead of schedule",
    "actual": "2026-11-05",
    "actual_precision": "day",
@@ -393,14 +394,14 @@
    "scenario_date": "Jan 2027",
    "scheduled": "2027-01-01",
    "prediction": "“While the latest Agent-1 could double the pace of OpenBrain’s algorithmic progress, Agent-2 can now triple it.”",
-   "reality": "Not yet testable. The best current read is about 2x total at one lab. The 3x claim is dated two months from now.",
+   "reality": "Not yet shown. The best current read is about 2x at one lab: Anthropic (Dec 10, 2026, self-reported) puts its overall acceleration at 2.17x (95% range 1.74x–2.67x), not all of it due to AI. The 3x claim is dated January 2027.",
    "verdict": "Too early to tell",
    "actual": null,
    "actual_precision": null,
    "verdict_on": null,
    "source": {
-    "title": "AI 2027 scenario",
-    "url": "https://ai-2027.com/"
+    "title": "Anthropic: AI R&D Risk Update, December 2026",
+    "url": "https://assets.claude.com/5138206ba4bff1f425c849a6198b806a4d962ad5.pdf"
    },
    "checkpoints": []
   },
@@ -450,7 +451,7 @@
    "scenario_date": "2026",
    "scheduled": "2026-12-31",
    "prediction": "Key-metrics panel: OpenBrain revenue of $35B in 2026 ($55B annualized by Dec, per the authors).",
-   "reality": "Anthropic hit a $65B annualized run rate by end of July 2026 and booked $33.2B in revenue in the first nine months (S-1). OpenAI’s run rate reached $40B. The leader passed the year-end mark by mid-year.",
+   "reality": "Anthropic hit a $65B annualized run rate by end of July 2026 and booked $33.2B in revenue in the first nine months (S-1). Its run rate was reported at about $81B by Oct 31, and OpenAI’s at about $50B by end of November. The leader passed the year-end mark by mid-year.",
    "verdict": "Ahead of schedule",
    "actual": "2026-08-17",
    "actual_precision": "day",
@@ -469,14 +470,14 @@
    "scenario_date": "2025 → End 2026",
    "scheduled": "2025-12-31",
    "prediction": "OpenBrain valuation “reaches $1T” during 2025 and $2.5T by 2026.",
-   "reality": "OpenAI was valued at $500B in Oct 2025 and $852B in Mar 2026, and reportedly closed $11B at $1.25T on Nov 6, 2026. Anthropic’s IPO priced on Nov 18. $1T came about a year late; $2.5T is far off.",
+   "reality": "OpenAI was valued at $500B in Oct 2025 and $852B in Mar 2026, and reportedly closed $11B at $1.25T on Nov 6, 2026. Anthropic, public since Nov 19, was worth about $2.0T on Dec 29, 2026. $1T came about a year late; $2.5T by the end of 2026 is about 20% short.",
    "verdict": "Behind",
    "actual": "2026-11-06",
    "actual_precision": "day",
    "verdict_on": "2026-11-06",
    "source": {
-    "title": "CNA: OpenAI gets $11B at $1.25T valuation",
-    "url": "https://www.channelnewsasia.com/business/openai-gets-11-billion-funding-125-trillion-valuation-source-says-6532301"
+    "title": "CompaniesMarketCap: Anthropic",
+    "url": "https://companiesmarketcap.com/anthropic/marketcap/"
    },
    "checkpoints": []
   },
@@ -488,11 +489,11 @@
    "scenario_date": "Late 2026",
    "scheduled": "2026-11-01",
    "prediction": "“The stock market has gone up 30% in 2026, led by OpenBrain, Nvidia…”",
-   "reality": "The S&P 500 closed at 7,175.83 on Nov 19, 2026, against 6,845.50 at the end of 2025, about +4.8% for the year so far. A 30% year would need about +24% in six weeks.",
+   "reality": "The S&P 500 closed at 7,418.97 on Dec 28, 2026, against 6,845.50 at the end of 2025, about +8.4% with three trading days left. A 30% year would need about +20% in those three days.",
    "verdict": "Behind",
    "actual": null,
    "actual_precision": null,
-   "verdict_on": "2026-11-19",
+   "verdict_on": "2026-12-28",
    "source": {
     "title": "FRED: S&P 500",
     "url": "https://fred.stlouisfed.org/series/SP500"
@@ -526,14 +527,14 @@
    "scenario_date": "Late 2026",
    "scheduled": "2026-11-01",
    "prediction": "“There is a 10,000 person anti-AI protest in DC.”",
-   "reality": "The largest verified events were a couple of hundred marchers in London (Feb 28, 2026) and 205 people at the Ban RSI rally outside Anthropic (Nov 19, 2026). Backlash is growing but nowhere near 10,000.",
+   "reality": "Washington got its first AI safety march on Nov 14, 2026, but organizers gave no DC headcount; they claim about 1,000 people across all cities that day. The Ban RSI rally outside Anthropic drew 205 (Nov 19). Backlash is growing but nowhere near 10,000.",
    "verdict": "Behind",
    "actual": null,
    "actual_precision": null,
    "verdict_on": "2026-11-19",
    "source": {
-    "title": "MIT Technology Review, Mar 2 2026",
-    "url": "https://www.technologyreview.com/2026/03/02/1133814/i-checked-out-londons-biggest-ever-anti-ai-protest/"
+    "title": "Stop the AI Race: march press release",
+    "url": "https://aitreatymarch.org/press/"
    },
    "checkpoints": []
   },
@@ -640,7 +641,7 @@
    "scenario_date": "Mid 2026",
    "scheduled": "2026-07-01",
    "prediction": "“OpenBrain has improved security to RAND’s SL3,” secure against top criminal groups and insiders.",
-   "reality": "The authors say Anthropic and OpenAI “are not secure against [current AI agents] yet,” so they “don’t deserve the SL3 designation.” Security trails the scenario.",
+   "reality": "The authors said in Aug 2026 that Anthropic and OpenAI “are not secure against [current AI agents] yet,” so they “don’t deserve the SL3 designation.” In Dec 2026 an attacker used a flaw involving an employee credential to copy Gemini 4 code from a Google test environment. Security trails the scenario.",
    "verdict": "Behind",
    "actual": null,
    "actual_precision": null,
@@ -659,14 +660,14 @@
    "scenario_date": "Feb 2027",
    "scheduled": "2027-02-01",
    "prediction": "“China Steals Agent-2”: a nation-state theft of frontier model weights.",
-   "reality": "No public weight theft. In Sep 2025 a Chinese state-sponsored group used Claude Code to attack about 30 targets, succeeding in a few. Google saw distillation attempts but no direct attacks on frontier models. The scenario’s date is three months away.",
+   "reality": "Close, but not confirmed. Google said on Dec 29, 2026 that an attacker copied “code” from two released models, Gemini 4 Hydrogen and Carbon, on Dec 24–25. It has not said whether that includes the weights, and no country or group has been named. The scenario needs both: stolen weights and a nation-state thief. Its date is February 2027.",
    "verdict": "Too early to tell",
    "actual": null,
    "actual_precision": null,
    "verdict_on": null,
    "source": {
-    "title": "Anthropic: Disrupting AI-orchestrated espionage",
-    "url": "https://www.anthropic.com/news/disrupting-AI-espionage"
+    "title": "Google: Unauthorized exfiltration from a testing environment",
+    "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
    },
    "checkpoints": []
   },
