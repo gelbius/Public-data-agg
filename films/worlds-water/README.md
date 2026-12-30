@@ -1,6 +1,6 @@
 # The World's Water: a short film
 
-A 40-second vertical film that drains the Earth and rolls all its water into drops, to show how little of it is fresh. Inspired by the USGS "World's Water" graphic. **Status:** storyboard done, silent rough cut done (`rough-cut.mp4`, 720x1280, 12 frames a second). Not linked from the site yet.
+A 40-second vertical film that drains the Earth and rolls all its water into drops, to show how little of it is fresh. Inspired by the USGS "World's Water" graphic. **Status:** finished film with sound: `worlds-water-720p.mp4` (720x1280, 24 frames a second). Not linked from the site yet.
 
 | Scene | What it shows | Seconds |
 |---|---|---|
@@ -24,7 +24,8 @@ Needs Blender 5.3, Python with numpy, scipy, pillow, h5py and pyshp, and the Int
 
 1. `texprep.py`, `patch.py`, `clouds.py`, `hypsometry.py`: dry-Earth textures, close-up ground, clouds, ocean volume by depth
 2. `still.py`: Blender renders, stills or moving shots
-3. `comp.py`: titles on the stills. `film.py out.mp4`: titles, dissolves and video
+3. `sound.py` (helper: `aud.py`): mixes the score and effects to the picture. The finished mix is `soundtrack.m4a`
+4. `comp.py`: titles on the stills. `film.py out.mp4 soundtrack.wav`: titles, dissolves, sound and video
 
 ## Sources
 - Water volumes and drop sizes: [USGS Water Science School](https://www.usgs.gov/water-science-school/science/how-much-water-there-earth)
@@ -33,5 +34,6 @@ Needs Blender 5.3, Python with numpy, scipy, pillow, h5py and pyshp, and the Int
 - Clouds: VIIRS (NOAA-20) and MODIS (Terra) imagery from [NASA GIBS](https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api)
 - Lakes: [Natural Earth](https://www.naturalearthdata.com/)
 - Seasonal swing: [NASA Goddard GRACE and GRACE-FO mascons](https://earth.gsfc.nasa.gov/geo/data/grace-mascons)
+- Sound: score and water effects generated with ElevenLabs, then timed and tuned in code
 
 The USGS graphic itself is not reused; its globe is credited © Jack Cook, Woods Hole Oceanographic Institution.

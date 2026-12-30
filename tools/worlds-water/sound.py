@@ -28,7 +28,8 @@ put(env(norm(load('drain'),1.),.8,2.0),at('2',.08,240),.36)
 wv=norm(load('wave'),1.); put(env(wv,.6,2),at('7',.04,168)-1.2,.34)
 ev=[(at('2',.965,240),200,.60,.5),(at('4',.47,168),400,.56,.6),(at('5',.52,168),560,.50,.7),(at('7',.625,168),1000,.46,1.1)]
 for t,lo,g,w in ev:
-    f,k=note(t,lo,0); put(verb(norm(pitch(pl,f/P0),1.),w),t,g); print(f'plink {t:.2f}s at {f:.0f} Hz','C C# D D# E F F# G G# A A# B'.split()[k])
+    f,k=note(t,lo,0); put(verb(norm(pitch(pl,f/P0),1.),w),t-.07*P0/f,g)  # lowering the pitch stretches the lead-in, so start earlier
+    print(f'plink {t:.2f}s at {f:.0f} Hz','C C# D D# E F F# G G# A A# B'.split()[k])
 b=norm(load('bloop1'),1.)[int(.45*SR):]; put(env(pitch(b,.7),.02,.5),at('4',.20,168),.27); put(env(pitch(norm(load('bloop2'),1.)[int(.45*SR):],1.25),.02,.4),at('5',.26,168),.25)
 for t,z in STEM[1:]:
     e=np.convolve((z**2).mean(1),np.ones(SR//5)/(SR//5),'same'); i=int(e.argmax()); q=slice(max(0,i-SR//10),i+SR//10); print(f'effect at {t:.1f}s: {10*np.log10((z[q]**2).mean()/(STEM[0][1][q]**2).mean()):+.0f} dB against score')
