@@ -11,7 +11,7 @@ a=sys.argv[sys.argv.index('--')+1:]; S=a[0]; PCT=float(a[1]); SPP=int(a[2]); ANI
 RE=6371.0; dia=lambda km3:(6*km3/math.pi)**(1/3)
 R={'all':dia(1386e6)/2/RE,'fresh':dia(10633450)/2/RE,'lakes':dia(93113)/2/RE}
 POS={'all':(40,-105),'fresh':(37.7,-93.0),'lakes':(36.9,-89.9)}
-CLOSE=S in('4','5'); K=8 if CLOSE else 11; W=S in('1','7')
+CLOSE=S in('4','5'); PULL=ANIM and S=='7'; K=8 if CLOSE or S=='7' else 11; W=S in('1','7')   # PULL: last shot starts on scene 5's close view and pulls back
 bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; HOOK={}
 def ll(la,lo,r=1): la,lo=math.radians(la),math.radians(lo); return Vector((math.cos(la)*math.cos(lo),math.cos(la)*math.sin(lo),math.sin(la)))*r
 elev=np.load(D+('tex/surf.npy' if W else 'tex/bed.npy'))
@@ -53,7 +53,7 @@ class N:
 def ground(name,col,hgt,bump,dist):
     q=N(name); p=q.n('ShaderNodeBsdfPrincipled'); p.inputs['Roughness'].default_value=.95; p.inputs['Specular IOR Level'].default_value=.12
     c=q.img(col).outputs[0]; b=q.n('ShaderNodeBump'); b.inputs['Strength'].default_value=bump; b.inputs['Distance'].default_value=dist
-    if ANIM and S in('2','7'):
+    if ANIM and S in('2','7') and name=='g':
         m=q.n('ShaderNodeMix',data_type='RGBA'); q.l(q.img('dry.png').outputs[0],m.inputs[6]); q.l(q.img('wet.png').outputs[0],m.inputs[7]); m.inputs[0].default_value=0; c=m.outputs[2]; HOOK['wet']=m.inputs[0]
     hh=q.img(hgt,1).outputs[0]
     q.l(c,p.inputs['Base Color']); q.l(hh,b.inputs['Height']); q.l(b.outputs[0],p.inputs['Normal']); q.l(p.outputs[0],q.out.inputs[0]); return q.m
@@ -80,12 +80,19 @@ def shell(r,mat):
 # ---------- world pieces
 def rad(z,la,lo):
     r=1+z*K/1000/RE
-    if CLOSE: r=r-.004*((la[:,None]>31.15)&(la[:,None]<43.85)&(lo[None]>-97.85)&(lo[None]<-80.15))
+    if CLOSE or PULL: r=r-.004*((la[:,None]>31.15)&(la[:,None]<43.85)&(lo[None]>-97.85)&(lo[None]<-80.15))
     return r
 g=globe('earth',elev,(4 if PCT<50 else 2) if ANIM else 2,rad); g.data.materials.append(ground('g','wet.png' if W else 'dry.png','surf16.png' if W else 'bed16.png',.55,.045 if not CLOSE else .02))
-if CLOSE:
+if CLOSE or PULL:
     z=np.load(D+'tex/patch.npy'); z=z[::2,::2] if ANIM and PCT<50 else z; n,m=z.shape; la=44-(np.arange(n)+.5)*13/n; lo=-98+(np.arange(m)+.5)*18/m
     V,U=np.meshgrid((la-31)/13,(lo+98)/18,indexing='ij'); o=gridmesh('patch',la,lo,1+z*K/1000/RE,(U,V)); o.data.materials.append(ground('p','patch.png','patch16.png',.6,.02))
+    if PULL: # as the camera leaves, the detailed ground melts into the globe's own colour, so no edge ever shows
+        uv=np.stack([(lo[None]+180)/360+0*la[:,None],(la[:,None]+90)/180+0*lo[None]],-1).reshape(-1,2).astype('f4'); me=o.data; vi=np.empty(len(me.loops),'i4'); me.loops.foreach_get('vertex_index',vi); me.uv_layers.new(name='G').data.foreach_set('uv',uv[vi].ravel())
+        t=o.data.materials[0].node_tree; p=next(x for x in t.nodes if x.type=='BSDF_PRINCIPLED'); um=t.nodes.new('ShaderNodeUVMap'); um.uv_map='G'; u0=t.nodes.new('ShaderNodeUVMap'); u0.uv_map='UV'
+        for x in [x for x in t.nodes if x.type=='TEX_IMAGE']: t.links.new(u0.outputs[0],x.inputs[0])
+        def im(f): x=t.nodes.new('ShaderNodeTexImage'); x.image=bpy.data.images.load(D+'tex/'+f,check_existing=True); t.links.new(um.outputs[0],x.inputs[0]); return x.outputs[0]
+        def mx(a,b): x=t.nodes.new('ShaderNodeMix'); x.data_type='RGBA'; t.links.new(a,x.inputs[6]); t.links.new(b,x.inputs[7]); x.inputs[0].default_value=0; return x
+        gw=mx(im('dry.png'),im('wet.png')); HOOK['wet2']=gw.inputs[0]; pg=mx(next(x for x in t.nodes if x.type=='TEX_IMAGE' and x.image.name.startswith('patch.png')).outputs[0],gw.outputs[2]); HOOK['far']=pg.inputs[0]; t.links.new(pg.outputs[2],p.inputs['Base Color'])
 dm=drop(); P={}; OB={}
 def put(k): P[k]=ball(*POS[k],R[k],dm,seg=160); OB[k]=LAST[0]; return P[k]
 level={'1':0,'7':0,'2':-3000}.get(S)
@@ -94,7 +101,10 @@ if level is not None:
     o=gridmesh('sea',lat,lon,1,(U,V)); o.scale=[1+level*K/1000/RE]*3; HOOK['sea']=o; o.data.materials.append(m)
 if W or (ANIM and S=='2'): # clouds
     q=N('cloud'); t=q.n('ShaderNodeBsdfTransparent'); d=q.n('ShaderNodeBsdfDiffuse'); d.inputs[0].default_value=(.95,.97,1,1); mx=q.n('ShaderNodeMixShader')
-    q.l(q.math('MULTIPLY',q.img('cloudL.png',1).outputs[0],.95 if S=='1' else .6,True),mx.inputs[0]); HOOK['cloud']=mx.inputs[0].links[0].from_node.inputs[1]; q.l(t.outputs[0],mx.inputs[1]); q.l(d.outputs[0],mx.inputs[2]); q.l(mx.outputs[0],q.out.inputs[0])
+    q.l(q.math('MULTIPLY',q.img('cloudL.png',1).outputs[0],.95 if S=='1' else .6,True),mx.inputs[0]); HOOK['cloud']=mx.inputs[0].links[0].from_node.inputs[1]
+    if PULL: # keep a small clear patch of sky over the drop so it can be followed all the way out
+        ge=q.n('ShaderNodeNewGeometry'); ds=q.n('ShaderNodeVectorMath',operation='DISTANCE'); q.l(ge.outputs['Position'],ds.inputs[0]); ds.inputs[1].default_value=ll(*POS['lakes'],1.0065); q.l(q.math('MULTIPLY',mx.inputs[0].links[0].from_socket,q.math('MULTIPLY',q.math('SUBTRACT',ds.outputs['Value'],.05),16,True)),mx.inputs[0])
+    q.l(t.outputs[0],mx.inputs[1]); q.l(d.outputs[0],mx.inputs[2]); q.l(mx.outputs[0],q.out.inputs[0])
     lat=np.linspace(90,-90,361); lon=np.linspace(-180,180,721); V,U=np.meshgrid((lat+90)/180,(lon+180)/360,indexing='ij'); o=gridmesh('cl',lat,lon,1.0065,(U,V)); o.data.materials.append(q.m)
 # atmosphere: glow on the limb, thinner when the planet is dry
 if not CLOSE:
@@ -102,7 +112,7 @@ if not CLOSE:
     f=q.math('MULTIPLY',q.math('POWER',q.math('MULTIPLY',f,3.2,True),2.2),q.math('SUBTRACT',1.0,q.math('MULTIPLY',q.math('SUBTRACT',1,lw.outputs['Facing']),1.35,True),True))
     geo=q.n('ShaderNodeNewGeometry'); dot=q.n('ShaderNodeVectorMath',operation='DOT_PRODUCT'); q.l(geo.outputs['Normal'],dot.inputs[0]); q.sun=dot
     lit=q.math('ADD',q.math('MULTIPLY',dot.outputs['Value'],.75),.35,True)
-    e=q.n('ShaderNodeEmission'); e.inputs[0].default_value=(.22,.50,1,1); q.l(q.math('MULTIPLY',q.math('MULTIPLY',f,lit),1.0 if W else .22),e.inputs[1])
+    e=q.n('ShaderNodeEmission'); e.inputs[0].default_value=(.22,.50,1,1); am=q.math('MULTIPLY',q.math('MULTIPLY',f,lit),1.0 if W else .22); HOOK['air']=am.node.inputs[1]; q.l(am,e.inputs[1])
     t=q.n('ShaderNodeBsdfTransparent'); ad=q.n('ShaderNodeAddShader'); q.l(t.outputs[0],ad.inputs[0]); q.l(e.outputs[0],ad.inputs[1])
     lp=q.n('ShaderNodeLightPath'); mx=q.n('ShaderNodeMixShader'); t2=q.n('ShaderNodeBsdfTransparent'); q.l(lp.outputs['Is Camera Ray'],mx.inputs[0]); q.l(t2.outputs[0],mx.inputs[1]); q.l(ad.outputs[0],mx.inputs[2])
     bf=q.n('ShaderNodeMixShader'); t3=q.n('ShaderNodeBsdfTransparent'); q.l(geo.outputs['Backfacing'],bf.inputs[0]); q.l(mx.outputs[0],bf.inputs[1]); q.l(t3.outputs[0],bf.inputs[2]); q.l(bf.outputs[0],q.out.inputs[0]); atm=q; shell(1.05,q.m)
@@ -182,7 +192,13 @@ def upd(t):
         k=seg(t,.18,.62); rest('lakes',mix(37.6,36.9,k),mix(-92.4,-89.9,k)); OB['lakes'].hide_render=k<=0; c_=seg(t,0,.66)
         F=ll(37.7,-93,1+h(37.7,-93)*K/1000/RE+R['fresh']); G_=ll(36.9,-89.9,1+h(36.9,-89.9)*K/1000/RE+R['lakes']); close(F.lerp(G_,c_),mix(122,116,c_),mix(17,15,c_),math.exp(mix(math.log(.27),math.log(.07),c_)),60,mix(.05,.08,c_),.10)
     if S=='7':
-        k=seg(t,0,.72); lev=-6200*(1-seg(t,.02,.55)); setlev(lev); HOOK['wet'].default_value=seg(t,.36,.60); HOOK['cloud'].default_value=.6*seg(t,.40,.70); orbit(mix(24,26,k),mix(-86,-80,k),mix(1500,600,k),mix(.10,.06,k)); suncam(-74)
+        t=min(1,t*1.09); HOOK['air'].default_value=seg(t,.28,.62); lev=-6200*(1-seg(t,.20,.60)); setlev(lev); HOOK['wet'].default_value=HOOK['wet2'].default_value=seg(t,.38,.62); HOOK['cloud'].default_value=.6*seg(t,.42,.70); HOOK['far'].default_value=seg(t,.30,.44)
+        k=seg(t,.03,.74); orbit(26,-80,800,.06); pe=co.location.copy(); G_=P['lakes']; close(G_,116,15,.070,60); d0=(co.location-G_).normalized(); d1=(pe-G_).normalized()
+        n=G_.normalized(); head=(d0-n*d0.dot(n)).normalized()*-1; w=d0.angle(d1); dr=(d0*math.sin((1-k)*w)+d1*math.sin(k*w))/math.sin(w); dist=math.exp(mix(math.log(.07),math.log((pe-G_).length),k)); co.location=G_+dr*dist
+        def look(f,up): from mathutils import Matrix; r_=f.cross(up).normalized(); return Matrix((r_,r_.cross(f),-f)).transposed().to_quaternion()
+        qa=look(-dr,n+head); qb=look(-dr,Vector((0,0,1))); qd=qa.slerp(qb,seg(t,.12,.66)); co.rotation_euler=qd.slerp(look(-co.location.normalized(),Vector((0,0,1))),seg(t,.40,.74)).to_euler()
+        cam.lens=mix(60,85,k); cam.shift_x=mix(.08,0,k); cam.shift_y=mix(.10,.06,k)
+        v_=ll(mix(5,28,k),mix(-60,-28,k)); so.rotation_euler=v_.to_track_quat('Z','Y').to_euler(); atm.sun.inputs[1].default_value=v_; L.energy=mix(4.2,4.6,k); b[0].inputs[1].default_value=mix(.16,.10,k)
     return x
 if ANIM:
     HY=np.load(D+'tex/hyps.npy')

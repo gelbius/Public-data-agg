@@ -25,7 +25,7 @@ pl=load('plink2')[int(.50*SR):]; P0=891.
 put(env(norm(mus,1.)[:N],.6,2.2),0,.62)
 put(env(norm(load('surf'),1.),.8,3),0,.22)
 put(env(norm(load('drain'),1.),.8,2.0),at('2',.08,240),.36)
-wv=norm(load('wave'),1.); put(env(wv,.6,2),at('7',.04,168)-1.2,.34)
+wv=norm(load('wave'),1.); put(env(wv,.6,2),at('7',.04,168)-.6,.34)
 ev=[(at('2',.965,240),200,.60,.5),(at('4',.47,168),400,.56,.6),(at('5',.52,168),560,.50,.7),(at('7',.625,168),1000,.46,1.1)]
 for t,lo,g,w in ev:
     f,k=note(t,lo,0); put(verb(norm(pitch(pl,f/P0),1.),w),t-.07*P0/f,g)  # lowering the pitch stretches the lead-in, so start earlier
