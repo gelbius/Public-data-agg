@@ -1,6 +1,6 @@
 # Public Data Dashboards
 
-Dashboards built from **public data**. Every headline is computed from the source numbers, so nothing on the pages is typed by hand. Dashboards 01–02 use government data and refresh themselves every day; dashboard 03 is refreshed every weekday after the market close. Dashboard 04 is curated by hand from linked sources, and dashboard 05 is a historical map that rarely changes (see below).
+Dashboards built from **public data**. Every headline is computed from the source numbers, so nothing on the pages is typed by hand. Dashboards 01–02 use government data and refresh themselves every day; dashboard 03 is refreshed every weekday after the market close. Dashboard 04 is curated by hand from linked sources, and dashboards 05 and 06 are historical maps that rarely change (see below).
 
 | # | Dashboard | What it shows |
 |---|---|---|
@@ -9,6 +9,7 @@ Dashboards built from **public data**. Every headline is computed from the sourc
 | 03 | [Tech valuations & deals](dashboards/tech/) | Valuation multiples (TTM) by tech category, how they moved over 6 and 12 months, notable deals of the last six months, and the biggest private AI valuations |
 | 04 | [AI 2027 vs reality](dashboards/ai2027/) | The AI 2027 scenario's 36 dated predictions scored against what happened, a scroll-driven seismograph of whether AI progress runs behind or ahead of the script, and a split-flap board of every prediction |
 | 05 | [Two hundred years of American railroads](dashboards/railroads/) | A full-screen glowing map of every US railroad since 1827. Swipe sideways to move through time, scroll to zoom, tap a line to see when it was built and whether it is still in service |
+| 06 | [The age of exploration, mapped](dashboards/ships/) | British, Dutch, Spanish and French ships from 1750 to 1855, drawn day by day from their logbooks. Tap a country to see its routes alone, tap a line to meet the ship and its captain |
 
 Design follows the [Foundry Solutions](https://foundrysolutions.ai) brand. Charts use [Apache ECharts](https://echarts.apache.org).
 
@@ -137,6 +138,21 @@ python3 tools/railroads/basemap.py <work-folder>        # states, lakes, cities
 A link remembers the view: `/railroads/#1869.4` opens that year, and zooming adds the place to the address.
 The page is always dark because the map is made of light, so it skips the YOLO and light/dark switches.
 
+## Updating dashboard 06 (ships)
+
+Nothing here refreshes daily: the logbooks are a finished collection (CLIWOC 2.1). `data/ships/moments.json` holds the captions and the stops behind "Next moment"; edit it freely, then rebuild. The other files in `data/ships/` are written by one script. To remake them, unzip `cliwoc21.gpkg` from [HistoricalClimatology.com](https://www.historicalclimatology.com/cliwoc.html) into a work folder, add Natural Earth's `ne_50m_land.zip`, then run:
+
+```bash
+pip install numpy shapely pyproj pyogrio geopandas
+python3 tools/ships/prepare.py <work-folder>
+```
+
+The map shows logbooks that survived and were digitized, not all ship traffic. British logs end in 1829, so later years are almost all Dutch. Keep that caveat on the page.
+
+A link remembers the view: `/ships/#1769.5` opens mid-1769.
+
+---
+
 ## Publish with Cloudflare Pages
 
 In the Cloudflare dashboard: **Workers & Pages → Create → Pages → Connect to Git**, pick this repo, then:
@@ -161,4 +177,4 @@ Every push to `main` (including the daily data commit) redeploys the site.
 
 ## License
 
-Code: MIT (see `LICENSE`). Data: public-domain US government sources; see each dashboard's Method section for series and caveats. Exceptions: the 1826–1911 railroad map in dashboard 05 is by Jeremy Atack (Vanderbilt University), free to use with credit, and its base map is Natural Earth (public domain). ECharts is Apache-2.0 (`site/assets/vendor/`).
+Code: MIT (see `LICENSE`). Data: public-domain US government sources; see each dashboard's Method section for series and caveats. Exceptions: the 1826–1911 railroad map in dashboard 05 is by Jeremy Atack (Vanderbilt University), free to use with credit, and its base map is Natural Earth (public domain). The ship logbooks in dashboard 06 are CLIWOC 2.1 (García-Herrera et al. 2007, [doi.org/10.1594/PANGAEA.743343](https://doi.org/10.1594/PANGAEA.743343)), CC BY 3.0: credit is required. ECharts is Apache-2.0 (`site/assets/vendor/`).
