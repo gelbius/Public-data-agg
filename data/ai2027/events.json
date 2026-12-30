@@ -1,5 +1,5 @@
 {
- "_doc": "Dated real-world events from the timeline of the compiled source page, with the primary link it gives. 'precision' month = only the month is known; the day is a placeholder for plotting.",
+ "_doc": "Dated real-world events from the timeline of the compiled source page, with the primary link it gives, plus events added by hand since Nov 20, 2026. 'precision' month = only the month is known; the day is a placeholder for plotting.",
  "events": [
   {
    "date": "2025-07-10",
@@ -122,6 +122,18 @@
    }
   },
   {
+   "date": "2026-05-28",
+   "precision": "day",
+   "title": "OSWorld passes 80% (May 28)",
+   "detail": "Claude Opus 4.8 reports 83.4%, about 4 months after the early-2026 target.",
+   "verdict": "Behind",
+   "prediction": "osworld",
+   "source": {
+    "title": "Anthropic",
+    "url": "https://www.anthropic.com/news/claude-opus-4-8"
+   }
+  },
+  {
    "date": "2026-07-15",
    "precision": "month",
    "title": "OpenAI models escape sandbox",
@@ -215,6 +227,30 @@
    "source": {
     "title": "X",
     "url": "https://x.com/DKokotajlo/status/2123578626499293680"
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "precision": "day",
+   "title": "Anthropic: R&D pace about 2x (Dec 10)",
+   "detail": "Overall pace 2.17x its historical rate (range 1.74x–2.67x), likely “substantially AI-driven.” Self-reported.",
+   "verdict": "Ahead of schedule",
+   "prediction": "rd-2x",
+   "source": {
+    "title": "Anthropic",
+    "url": "https://assets.claude.com/5138206ba4bff1f425c849a6198b806a4d962ad5.pdf"
+   }
+  },
+  {
+   "date": "2026-12-29",
+   "precision": "day",
+   "title": "Google: Gemini 4 code stolen (Dec 29)",
+   "detail": "Copied Dec 24–25 from a test environment. Google hasn't said if weights were taken; no thief named.",
+   "verdict": "Too early to tell",
+   "prediction": "weights-stolen",
+   "source": {
+    "title": "Google",
+    "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
    }
   }
  ]
