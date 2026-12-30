@@ -19,7 +19,7 @@ const CARDS = [
   { name: "home", page: "/", eyebrow: "Public data, made legible", accent: "#7CDFFF",
     title: ["What the numbers", "actually say."],
     sub: "Live dashboards built only from public data: government statistics, SEC filings and public announcements.",
-    chips: ["The consumer", "AI at work", "Tech valuations", "Railroads"] },
+    chips: ["The consumer", "AI at work", "Tech valuations", "Railroads", "Ships"] },
   { name: "macro", page: "/macro/", eyebrow: "Dashboard 01 · US macro", accent: "#FF815F",
     title: ["The consumer:", "state of the union"],
     sub: "Prices, wages, rates, jobs, credit and mood for the US household, from Fed, BLS, BEA and EIA data.",
@@ -40,6 +40,10 @@ const CARDS = [
     title: ["200 years of", "railroads"],
     sub: "Every American railroad on one glowing map. Swipe through time, zoom into your town.",
     chips: ["Swipe: time", "Scroll: zoom", "Built vs. lost"] },
+  { name: "ships", page: "/ships/#1855.99", eyebrow: "Dashboard 06 · Age of sail", accent: "#7CDFFF",
+    title: ["The age of", "sail, logged"],
+    sub: "British, Dutch, Spanish and French ships, drawn day by day from their own logbooks.",
+    chips: ["1750 to 1855", "By country", "Tap a ship"] },
 ];
 
 function serve() {
@@ -106,7 +110,7 @@ const CSS = `
   for (const c of CARDS.filter((x) => !only.length || only.includes(x.name))) {
     const page = await ctx.newPage();
     await page.goto(base + c.page, { waitUntil: "networkidle" });
-    if (c.name === "railroads") await page.addStyleTag({ url: "https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;800&display=swap" }); // this page skips yolo.js
+    if (["railroads", "ships"].includes(c.name)) await page.addStyleTag({ url: "https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;800&display=swap" }); // this page skips yolo.js
     await page.addStyleTag({ content: CSS });
     await page.evaluate((h) => document.body.insertAdjacentHTML("beforeend", h), cardHtml(c));
     await page.evaluate(() => document.fonts.ready);
