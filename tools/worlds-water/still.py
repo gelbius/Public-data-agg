@@ -99,7 +99,10 @@ def blocks(): # New York's real buildings, averaged into 90 m blocks: columns la
     o=bpy.data.objects.new('nyc',me); sc.collection.objects.link(o); q=N('nyc'); p=q.n('ShaderNodeBsdfPrincipled'); p.inputs['Base Color'].default_value=(.60,.56,.50,1); p.inputs['Roughness'].default_value=.8; HOOK['town']=p.inputs['Base Color']; q.l(p.outputs[0],q.out.inputs[0]); me.materials.append(q.m); return o
 if NY or PULL:
     TI=[tile('mid',-84,-68,36,45,(.6,.02),(-75.6,-72.8,39.6,41.7)),tile('ny',-75.6,-72.8,39.6,41.7,(.5,.004),lift=.00004),blocks()]; nyz=np.load(D+'tex/ny.npy')
-    def h(la,lo,z=nyz): n,m=z.shape; return float(z[int((41.7-la)/2.1*n),int((lo+75.6)/2.8*m)])
+    h0=h
+    def h(la,lo,z=nyz):
+        if not (39.6<la<41.7 and -75.6<lo<-72.8): return h0(la,lo)
+        n,m=z.shape; return float(z[int((41.7-la)/2.1*n),int((lo+75.6)/2.8*m)])
 elif CLOSE:
     z=np.load(D+'tex/patch.npy'); z=z[::2,::2] if ANIM and PCT<50 else z; n,m=z.shape; la=44-(np.arange(n)+.5)*13/n; lo=-98+(np.arange(m)+.5)*18/m
     V,U=np.meshgrid((la-31)/13,(lo+98)/18,indexing='ij'); o=gridmesh('patch',la,lo,1+z*K/1000/RE,(U,V)); o.data.materials.append(ground('p','patch.png','patch16.png',.6,.02))
@@ -140,7 +143,7 @@ if CLOSE:
     if not NY: put('all'); put('fresh')
     if S in('5','6'): put('lakes')
     if S=='6': put('vapor')
-if S=='7': put('lakes')
+if S=='7': [put(k) for k in ('lakes','vapor','fresh','all')]
 if S=='2':
     rng=np.random.default_rng(4); tgt=ll(36,-92,1.27); ball(0,0,R['all']*.74,dm,loc=tgt,seg=160); HOOK['gather']=LAST[0]; DR=[]; bpy.ops.mesh.primitive_uv_sphere_add(segments=20,ring_count=10,radius=1,location=(0,0,0)); base=bpy.context.object; base.data.shade_smooth(); base.data.materials.append(mist()); sc.collection.objects.unlink(base); T=np.array(tgt.normalized()); c=0
     seas=[(28,-60),(12,-125),(0,-30),(45,-40),(-25,-20),(-20,-100),(25,-140),(58,-45),(5,-95),(20,-88)]
@@ -167,6 +170,25 @@ if S=='4': close(P['fresh'],122,17,.27,60,.05,.10); sunp=(5,-60)
 def nycam(k):   # k=0: city and the lakes-and-rivers drop; k=1: wider, with the vapor drop too
     a,b=(40.80,-74.16),(40.93,-74.00); m=lambda x,y:x+(y-x)*k; T_=ll(m(a[0],b[0]),m(a[1],b[1]),1); close(T_,134,m(27,25),math.exp(m(math.log(.0320),math.log(.0440))),85,0,.055); return T_
 if S in('5','6'): nycam(int(S)-5); sunp=(2,-42)
+# the line-up: all four drops in one row beside New York, each at the same distance from the camera, so their sizes on screen compare truthfully
+HOME=ll(40.96,-74.37); AZ=134; MI=1/RE*1.609344 if RE>5000 else 1/RE
+def ground(a,b):   # unit direction of the spot a miles right of and b miles behind the lakes drop, as the camera sees it
+    n=HOME; e=Vector((0,0,1)).cross(n).normalized(); no=n.cross(e); z_=math.radians(AZ); back=-(e*math.sin(z_)+no*math.cos(z_)); right=back.cross(n); v=right*a+back*b; w_=v.length*MI
+    return (n*math.cos(w_)+v.normalized()*math.sin(w_)).normalized() if w_>1e-9 else n.copy()
+def deg(v): v=v.normalized(); return math.degrees(math.asin(v.z)),math.degrees(math.atan2(v.y,v.x))
+def view(v):   # v=0 New York and the two small drops, 1 the liquid fresh drop too, 2 all four
+    nycam(1); T0=nycam(1); A=[(T0,25,math.log(.0440),.055),(ground(-88,-12)*1.0,21,math.log(STG[0]),.10),(ground(-490,-40)*1.0,17,math.log(STG[1]),STG[2])]; i=min(1,int(v)); k=v-i; a,b=A[i],A[i+1]
+    w_=a[0].angle(b[0]); T_=(a[0]*math.sin((1-k)*w_)+b[0]*math.sin(k*w_))/math.sin(w_); close(T_,AZ,a[1]+(b[1]-a[1])*k,math.exp(a[2]+(b[2]-a[2])*k),85,0,a[3]+(b[3]-a[3])*k); return T_
+STG=(.186,.665,.20)
+if S=='7':
+    def place(k_,a,v):   # slide the drop back until it is exactly as far from the camera as the lakes drop
+        view(v); q_=co.rotation_euler.to_quaternion()@Vector((0,0,-1)); z0=(P['lakes']-co.location).dot(q_); lo_,hi_=-60.,400.
+        for _ in range(30):
+            m_=(lo_+hi_)/2; g_=ground(a,m_); la_,lo2=deg(g_); p_=g_*(1+h(la_,lo2)*K/1000/RE+R[k_]); 
+            if (p_-co.location).dot(q_)<z0: lo_=m_
+            else: hi_=m_
+        P[k_]=p_; OB[k_].location=p_; HOMES[k_]=(la_,lo2); print('PLACE',k_,round(la_,2),round(lo2,2),'back',round(m_))
+    HOMES={}; place('fresh',-140,1); place('all',-580,2); orbit(26,-80,600,.06)
 sv=ll(*sunp); L=bpy.data.lights.new('s','SUN'); L.energy=4.6 if not CLOSE else 4.2; L.angle=.02; L.color=(1,.965,.90); so=bpy.data.objects.new('s',L); so.rotation_euler=sv.to_track_quat('Z','Y').to_euler(); sc.collection.objects.link(so)
 if not CLOSE: atm.sun.inputs[1].default_value=sv
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; t=w.node_tree; t.nodes.clear(); o=t.nodes.new('ShaderNodeOutputWorld'); lp=t.nodes.new('ShaderNodeLightPath')
@@ -190,6 +212,7 @@ def proj():
     return js
 MARK={'nyc':ll(40.38,-74.10,1)} if NY else {}
 LINES=os.environ.get('LINES')   # e.g. LINES=Texas : draw only US state borders, that state brighter; everything else just hides them
+LN=[]
 if LINES:
     import glob
     def tube(name,pts,rad_,col,op):
@@ -198,12 +221,12 @@ if LINES:
             sp=cu.splines.new('POLY'); sp.points.add(len(q)-1); co_=[]
             for la,lo in q: n,m=elev.shape; i,j=int((90-la)/180*n),int((lo+180)/360*m); w_=2 if CLOSE else 6; e=float(elev[i-w_:i+w_+1,j-w_:j+w_+1].max()); v=ll(la,lo,1+max(e,0)*K/1000/RE+rad_*1.2); co_+=[*v,1]
             sp.points.foreach_set('co',co_)
-        o=bpy.data.objects.new(name,cu); sc.collection.objects.link(o); q=N(name); e=q.n('ShaderNodeEmission'); e.inputs[0].default_value=(*col,1); t_=q.n('ShaderNodeBsdfTransparent'); mx_=q.n('ShaderNodeMixShader'); mx_.inputs[0].default_value=op; q.l(t_.outputs[0],mx_.inputs[1]); q.l(e.outputs[0],mx_.inputs[2]); q.l(mx_.outputs[0],q.out.inputs[0]); cu.materials.append(q.m)
+        o=bpy.data.objects.new(name,cu); LN.append((o,rad_)); sc.collection.objects.link(o); q=N(name); e=q.n('ShaderNodeEmission'); e.inputs[0].default_value=(*col,1); t_=q.n('ShaderNodeBsdfTransparent'); mx_=q.n('ShaderNodeMixShader'); mx_.inputs[0].default_value=op; q.l(t_.outputs[0],mx_.inputs[1]); q.l(e.outputs[0],mx_.inputs[2]); q.l(mx_.outputs[0],q.out.inputs[0]); cu.materials.append(q.m)
     for o in list(sc.objects):
         if o.type=='MESH': o.is_holdout=True
         if o.type=='MESH' and any(m.name.startswith(('atm','cloud')) for m in o.data.materials if m): o.hide_render=True
-    b=json.load(open(D+'tex/states.json')); wd=.00020 if CLOSE else .0009
-    tube('st',[q for k_,v in b.items() if k_!=LINES for q in v],wd,(1,1,1),.55); tube('hi',b[LINES],wd*2.1,(.62,.86,1),1); cen=np.mean([p for q in b[LINES] for p in q],0); HI=ll(*cen,1+h(*cen)*K/1000/RE); MARK[LINES]=HI
+    sb=json.load(open(D+'tex/states.json')); wd=.00020 if CLOSE else .0009
+    tube('st',[q for k_,v in sb.items() if k_!=LINES for q in v],wd,(1,1,1),.55); tube('hi',sb[LINES],wd*2.1,(.62,.86,1),1) if S!='7' else tube('hi',sb[LINES],wd,(1,1,1),.55); cen=np.mean([p for q in sb[LINES] for p in q],0); HI=ll(*cen,1+h(*cen)*K/1000/RE); MARK[LINES]=HI
     sc.view_settings.view_transform='Standard'; sc.view_settings.look='None'; sc.view_settings.exposure=0; cy.samples=12; cy.use_denoising=False; cy.max_bounces=0; cy.transparent_max_bounces=8
 E=lambda x: (lambda x:x*x*(3-2*x))(min(1,max(0,x)))
 def seg(t,a_,b_): return E((t-a_)/(b_-a_))
@@ -231,14 +254,22 @@ def upd(t):
     fall=lambda a_,b_: (1-min(1,max(0,(t-a_)/(b_-a_))))**2.2; lift=lambda k_,up: setattr(OB[k_],'location',P[k_]+P[k_].normalized()*up)
     if S=='5': nycam(-.42*(1-E(min(1,t*1.25)))); lift('lakes',.050*fall(0,.42))
     if S=='6': nycam(seg(t,0,.40)); lift('vapor',.055*(fall(.04,.33)+max(0,(t-.80)/.16)**2.2))   # the vapor drop comes down from the sky, rests, and goes back up
-    if S=='7':
-        t=min(1,t*1.09); HOOK['air'].default_value=seg(t,.28,.62); lev=-6200*(1-seg(t,.24,.60)); setlev(lev); wt=seg(t,.38,.62); fa=seg(t,.26,.42); HOOK['wet'].default_value=wt; HOOK['cloud'].default_value=.6*seg(t,.42,.70)
+    if S=='7':   # one continuous pull-back with two stops: + liquid fresh, + all water, then the whole Earth
+        f_=t*(NF-1); g=lambda a_,b_: seg(f_,a_,b_); c=min(1,max(0,(f_-236)/98))
+        HOOK['air'].default_value=seg(c,.20,.60); lev=-6200*(1-seg(c,.10,.58)); setlev(lev); wt=seg(c,.32,.60); fa=g(12,54); HOOK['wet'].default_value=wt; HOOK['cloud'].default_value=.6*seg(c,.36,.68)
         for a_,b_ in FAR: a_.default_value=fa; b_.default_value=wt
-        TI[1].scale=TI[2].scale=[1-.00004*seg(t,.12,.24)]*3; TI[2].hide_render=fa>=1; HOOK['town'].default_value=[mix(x_,y_,fa) for x_,y_ in zip((.60,.56,.50),(.16,.19,.10))]+[1]
-        k=seg(t,.03,.74); orbit(26,-80,800,.06); pe=co.location.copy(); G_=nycam(1); d0=(co.location-G_).normalized(); s0=(co.location-G_).length; d1=(pe-G_).normalized(); sy0=cam.shift_y
-        n=G_.normalized(); head=(d0-n*d0.dot(n)).normalized()*-1; w=d0.angle(d1); dr=(d0*math.sin((1-k)*w)+d1*math.sin(k*w))/math.sin(w); co.location=G_+dr*math.exp(mix(math.log(s0),math.log((pe-G_).length),k))
-        def look(f,up): from mathutils import Matrix; r_=f.cross(up).normalized(); return Matrix((r_,r_.cross(f),-f)).transposed().to_quaternion()
-        qa=look(-dr,n+head); qb=look(-dr,Vector((0,0,1))); qd=qa.slerp(qb,seg(t,.12,.66)); co.rotation_euler=qd.slerp(look(-co.location.normalized(),Vector((0,0,1))),seg(t,.40,.74)).to_euler()
+        tw=seg(c,.02,.22); TI[1].scale=TI[2].scale=[1-.00004*g(100,140)]*3; TI[2].hide_render=tw>=1; HOOK['town'].default_value=[mix(x_,y_,tw) for x_,y_ in zip((.60,.56,.50),(.16,.19,.10))]+[1]
+        # the water goes home: the big drop shrinks by exactly the share of ocean refilled, the others soak away; the lakes drop stays
+        frac=float(np.interp(-lev,-HY[0],1-HY[1])); sc_=max(0,frac)**(1/3) if c<.58 else 0
+        for k_,s_ in (('all',sc_),('fresh',(1-seg(c,.16,.50))**.5),('vapor',(1-seg(c,.10,.40))**.5)):
+            OB[k_].hide_render=s_<.02; rest(k_,*(HOMES[k_] if k_ in HOMES else POS[k_]),max(s_,.001))
+        k=seg(c,0,.88); v0=g(8,56)+g(100,152); orbit(26,-80,800,.06); pe=co.location.copy(); G_=view(v0); sy0=cam.shift_y
+        if LINES: 
+            for o_ in LN: o_[0].data.bevel_depth=.00042*(co.location-G_).length
+        if c>0:
+            G_=view(2); d0=(co.location-G_).normalized(); s0=(co.location-G_).length; d1=(pe-G_).normalized(); n=G_.normalized(); head=(d0-n*d0.dot(n)).normalized()*-1; w=d0.angle(d1); dr=(d0*math.sin((1-k)*w)+d1*math.sin(k*w))/math.sin(w); co.location=G_+dr*math.exp(mix(math.log(s0),math.log((pe-G_).length),k))
+            def look(f,up): from mathutils import Matrix; r_=f.cross(up).normalized(); return Matrix((r_,r_.cross(f),-f)).transposed().to_quaternion()
+            qa=look(-dr,n+head); qb=look(-dr,Vector((0,0,1))); qd=qa.slerp(qb,seg(c,.05,.72)); co.rotation_euler=qd.slerp(look(-co.location.normalized(),Vector((0,0,1))),seg(c,.25,.85)).to_euler()
         cam.lens=85; cam.shift_x=0; cam.shift_y=mix(sy0,.06,k)
         v_=ll(mix(2,28,k),mix(-42,-28,k)); so.rotation_euler=v_.to_track_quat('Z','Y').to_euler(); atm.sun.inputs[1].default_value=v_; L.energy=mix(4.2,4.6,k); b[0].inputs[1].default_value=mix(.16,.10,k)
     return x
