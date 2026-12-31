@@ -158,11 +158,13 @@
       "MOD",
       "CRTO",
       "CARS",
-      "CMRC"
+      "CMRC",
+      "VRNS"
     ],
     "cik": {
       "SFLY": 1125920,
-      "ME": 1804591
+      "ME": 1804591,
+      "VRNS": 1361113
     }
   },
   "deal_targets": [
@@ -179,7 +181,8 @@
     "MOD",
     "CRTO",
     "CARS",
-    "CMRC"
+    "CMRC",
+    "VRNS"
   ],
   "manual_refresh": true
 }

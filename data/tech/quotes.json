@@ -3,6 +3,15 @@
  "quotes": [
   {
    "date": "2026-12-30",
+   "who": "Dan Ives",
+   "role": "Senior managing director, Yorkville Ives & Co.",
+   "quote": "I think, in my opinion, this is probably the most underestimated large-cap name out there,",
+   "context": "To CNBC on Microsoft, which he says could be a $600 to $700 stock (it closed at $462.17 that day) because few Azure customers have finished their AI buildouts.",
+   "outlet": "Stocktwits (via Yahoo Finance)",
+   "source": "https://finance.yahoo.com/markets/stocks/articles/dan-ives-says-msft-could-040937880.html"
+  },
+  {
+   "date": "2026-12-30",
    "who": "Doug Kass",
    "role": "Founder, Seabreeze Partners",
    "quote": "The AI bubble will finally burst in spectacular fashion while Nvidia's (NVDA) shares drop by an additional 50%,",
@@ -72,15 +81,6 @@
    "context": "Told CNBC he remains long AI despite the sell-off, calling Anthropic \"a generational company\" and saying investors should weigh their opportunities now that everything has come down.",
    "outlet": "CNBC",
    "source": "https://www.cnbc.com/2026/12/09/dan-chungs-ai-stock-picks-anthropic-tsmc-and-more.html"
-  },
-  {
-   "date": "2026-12-08",
-   "who": "Phil Blancato",
-   "role": "Chief market strategist, Osaic",
-   "quote": "The adoption rate is faster than we thought, and more importantly, it's showing up in productivity right now.",
-   "context": "On CNBC as tech led a rebound after a three-day slide; he called the AI selloff a buying opportunity, saying debt-financing worries are justified but the technology is not in a bubble.",
-   "outlet": "CNBC",
-   "source": "https://www.cnbc.com/2026/12/07/stock-market-today-live-updates.html"
   }
  ]
 }

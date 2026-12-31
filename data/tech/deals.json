@@ -804,6 +804,20 @@
    "consideration": "Cash",
    "note": "$4.15 per share in cash through a tender offer, about a 28% premium to the prior close; enterprise value about $380M. E-commerce platform for merchants and B2B sellers. Expected to close in the first quarter of 2027, subject to antitrust clearance and a majority of the voting power being tendered.",
    "source": "https://www.sec.gov/Archives/edgar/data/1626450/000119312526508832/d213038dex991.htm"
+  },
+  {
+   "date": "2026-10-15",
+   "acquirer": "Proofpoint (Thoma Bravo)",
+   "target": "Varonis",
+   "target_ticker": "VRNS",
+   "type": "Take-private",
+   "segment": "Software",
+   "value_kind": "equity",
+   "value": 5710000000.0,
+   "consideration": "Cash",
+   "note": "$49.75 per share in cash, a 52% premium to the June 22, 2026 close, before sale rumors began. Announced as a transaction valued at about $6.3B; Calcalist put the equity value at about $5.71B, and the companies cited 8.4x trailing revenue. Data and AI security software, bought by Thoma Bravo's portfolio company Proofpoint. Completed December 28, 2026.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1361113/000121390026109901/ea030861001ex99-1.htm",
+   "approx": true
   }
  ]
 }
