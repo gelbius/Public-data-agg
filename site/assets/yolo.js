@@ -196,7 +196,7 @@
     return best == null ? null : { norm: (best - lo) / ((hi - lo) || 1), name: s.name };
   }
 
-  function wireCharts(hudText) {
+  function wireCharts(onPlay) {
     document.querySelectorAll(".chart").forEach((el) => {
       let playing = false;
       const getChart = () => window.echarts && window.echarts.getInstanceByDom(el);
@@ -204,17 +204,17 @@
         const chart = getChart(); if (!chart) return;
         const r = el.getBoundingClientRect();
         const hit = sample(chart, e.clientX - r.left, e.clientY - r.top);
-        if (!hit) { sound.release(); return; }
+        if (!hit) { sound.release(); onPlay(false); return; }
         const f = sound.play(hit.norm, 1 - (e.clientY - r.top) / r.height);
         loom.pluck(e.clientX / window.innerWidth, e.clientY / window.innerHeight, hit.norm * 0.8);
-        hudText(f ? `♪ ${hit.name} · ${Math.round(f)} Hz` : `${hit.name}`);
+        onPlay(!!f);
       };
       el.addEventListener("pointerdown", (e) => {
         if (!isOn() || e.button > 0) return;
         playing = true; go(e);
       });
       el.addEventListener("pointermove", (e) => { if (isOn() && playing) go(e); });
-      const end = () => { if (!playing) return; playing = false; sound.release(); hudText(null); };
+      const end = () => { if (!playing) return; playing = false; sound.release(); onPlay(false); };
       ["pointerup", "pointercancel", "pointerleave"].forEach((n) => el.addEventListener(n, end));
     });
   }
@@ -251,22 +251,15 @@
   }
   document.querySelector(".topbar").after(ticker);
 
-  // HUD: how to play the charts, and what is playing
-  let hud = null, hudMsg = null, hudIdle = "";
+  // sound on/off for the playable charts; the button glows while a chart is playing
   if (document.querySelector(".chart")) {
-    hud = document.createElement("div");
-    hud.className = "yolo-hud";
-    hudIdle = finePointer.matches ? "✥ Press & drag across a chart to hear it" : "✥ Swipe sideways on a chart to hear it";
-    hud.innerHTML = `<output>${hudIdle}</output><button type="button" aria-pressed="true">Sound on</button>`;
+    const hud = document.createElement("button");
+    hud.type = "button"; hud.className = "yolo-hud"; hud.title = "Drag sideways across a line chart to hear it";
+    const sync = () => { hud.textContent = sound.muted ? "♪ Sound off" : "♪ Sound on"; hud.setAttribute("aria-pressed", String(!sound.muted)); };
+    hud.addEventListener("click", () => { sound.setMuted(!sound.muted); sync(); });
+    sync();
     document.body.appendChild(hud);
-    hudMsg = hud.querySelector("output");
-    const mute = hud.querySelector("button");
-    mute.addEventListener("click", () => {
-      sound.setMuted(!sound.muted);
-      mute.setAttribute("aria-pressed", String(!sound.muted));
-      mute.textContent = sound.muted ? "Sound off" : "Sound on";
-    });
-    wireCharts((msg) => { hudMsg.textContent = msg || hudIdle; hud.classList.toggle("live", !!msg); });
+    wireCharts((live) => hud.classList.toggle("live", live));
   }
 
   // sections drift up out of the dark as they arrive

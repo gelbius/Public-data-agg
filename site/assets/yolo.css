@@ -196,21 +196,15 @@
 :root[data-yolo] .chart, :root[data-yolo] .chart * { touch-action: pan-y; }  /* sideways drags play, vertical drags scroll */
 :root[data-yolo] .chart { cursor: crosshair; }
 :root[data-yolo] .yolo-hud {
-  display: flex; align-items: center; gap: 12px; position: fixed; z-index: 30; left: 50%; bottom: 16px;
-  transform: translateX(-50%); max-width: calc(100vw - 32px); padding: 6px 6px 6px 16px; border-radius: 999px;
-  border: 1px solid var(--line-2); background: rgba(6, 7, 10, .74);
+  display: block; position: fixed; z-index: 30; right: 16px; bottom: 16px; height: 40px; padding: 0 16px; border-radius: 999px;
+  border: 1px solid var(--line-2); background: rgba(6, 7, 10, .74); color: var(--ink); cursor: pointer;
   backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
-  font: 500 .72rem/1.2 var(--mono); color: var(--accent); box-shadow: 0 20px 40px -20px #000;
-  transition: box-shadow .3s, border-color .3s;
+  font: 600 .74rem/1 var(--sans); box-shadow: 0 20px 40px -20px #000; transition: box-shadow .3s, border-color .3s;
 }
+:root[data-yolo] .yolo-hud:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 :root[data-yolo] .yolo-hud.live { border-color: rgba(116, 227, 255, .6); box-shadow: 0 0 30px -6px rgba(116, 227, 255, .55); }
-:root[data-yolo] .yolo-hud output { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-:root[data-yolo] .yolo-hud button {
-  flex: none; height: 30px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line-2);
-  background: none; color: var(--ink); font: 600 .7rem/1 var(--sans); cursor: pointer;
-}
-:root[data-yolo] .yolo-hud button[aria-pressed="false"] { color: var(--ink-dim); }
-:root[data-yolo] .site-foot { padding-bottom: 96px; }   /* room for the HUD */
+:root[data-yolo] .yolo-hud[aria-pressed="false"] { color: var(--ink-dim); }
+:root[data-yolo] .site-foot { padding-bottom: 96px; }   /* room for the sound button */
 
 /* ---------- arrivals: sections drift up out of the dark */
 :root[data-yolo] .yolo-pre { opacity: 0; transform: translateY(36px) scale(.98); filter: blur(10px); }
