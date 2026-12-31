@@ -1,7 +1,7 @@
 """Draw the World's Water film in Blender (Cycles). Run from the work folder:
   blender -b -P still.py -- <scene> <percent> <samples>                  one still
   blender -b -P still.py -- <scene> <percent> <samples> anim <frames>    moving shot
-Scenes: 1 blue Earth, 2 collecting, 3 all water, 4 liquid fresh, 5 lakes and rivers, 7 one drop.
+Scenes: 1 blue Earth, 2 collecting, 3 all water, 4 liquid fresh, 5 lakes and rivers, 6 water vapor, 7 one drop.
 Drop sizes come from USGS volumes (dia() below) and are true to scale. Relief is exaggerated 11x (8x close up)."""
 import bpy,sys,json,math,numpy as np
 from mathutils import Vector
@@ -9,9 +9,9 @@ from bpy_extras.object_utils import world_to_camera_view as w2c
 import os; D=os.environ.get('WATER_WORK',os.getcwd()).rstrip('/')+'/'   # work folder holding tex/ and out/
 a=sys.argv[sys.argv.index('--')+1:]; S=a[0]; PCT=float(a[1]); SPP=int(a[2]); ANIM=len(a)>3 and a[3]=='anim'; NF=int(a[4]) if ANIM else 0; ONLY=[int(x) for x in a[5].split(',')] if len(a)>5 else None
 RE=6371.0; dia=lambda km3:(6*km3/math.pi)**(1/3)
-R={'all':dia(1386e6)/2/RE,'fresh':dia(10633450)/2/RE,'lakes':dia(93113)/2/RE}
-POS={'all':(40,-105),'fresh':(37.7,-93.0),'lakes':(36.9,-89.9)}
-CLOSE=S in('4','5'); PULL=ANIM and S=='7'; K=8 if CLOSE or S=='7' else 11; W=S in('1','7')   # PULL: last shot starts on scene 5's close view and pulls back
+R={'all':dia(1386e6)/2/RE,'fresh':dia(10633450)/2/RE,'lakes':dia(93113)/2/RE,'vapor':dia(12900)/2/RE}
+POS={'all':(40,-105),'fresh':(37.7,-93.0),'lakes':(40.96,-74.37),'vapor':(41.29,-73.93)}   # the two small drops sit just behind New York City, side by side
+CLOSE=S in('4','5','6'); NY=S in('5','6'); PULL=ANIM and S=='7'; K=8 if CLOSE or S=='7' else 11; W=S in('1','7')   # PULL: last shot starts on scene 6's New York view and pulls back
 bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; HOOK={}
 def ll(la,lo,r=1): la,lo=math.radians(la),math.radians(lo); return Vector((math.cos(la)*math.cos(lo),math.cos(la)*math.sin(lo),math.sin(la)))*r
 elev=np.load(D+('tex/surf.npy' if W else 'tex/bed.npy'))
@@ -80,19 +80,38 @@ def shell(r,mat):
 # ---------- world pieces
 def rad(z,la,lo):
     r=1+z*K/1000/RE
-    if CLOSE or PULL: r=r-.004*((la[:,None]>31.15)&(la[:,None]<43.85)&(lo[None]>-97.85)&(lo[None]<-80.15))
+    if NY or PULL: r=r-.004*((la[:,None]>36.15)&(la[:,None]<44.85)&(lo[None]>-83.85)&(lo[None]<-68.15))
+    elif CLOSE: r=r-.004*((la[:,None]>31.15)&(la[:,None]<43.85)&(lo[None]>-97.85)&(lo[None]<-80.15))
     return r
 g=globe('earth',elev,(4 if PCT<50 else 2) if ANIM else 2,rad); g.data.materials.append(ground('g','wet.png' if W else 'dry.png','surf16.png' if W else 'bed16.png',.55,.045 if not CLOSE else .02))
-if CLOSE or PULL:
+def tile(name,W0,E0,S0,N0,bump,sink=None,lift=0):   # one rectangle of detailed ground
+    z=np.load(D+f'tex/{name}.npy'); n,m=z.shape; la=N0-(np.arange(n)+.5)*(N0-S0)/n; lo=W0+(np.arange(m)+.5)*(E0-W0)/m; r=1+z*K/1000/RE+lift
+    if sink: r=r-.0006*((la[:,None]>sink[2]+.03)&(la[:,None]<sink[3]-.03)&(lo[None]>sink[0]+.03)&(lo[None]<sink[1]-.03))
+    V,U=np.meshgrid((la-S0)/(N0-S0),(lo-W0)/(E0-W0),indexing='ij'); o=gridmesh(name,la,lo,r,(U,V)); o.data.materials.append(ground(name,name+'.png',name+'16.png',*bump)); return o
+def blocks(): # New York's real buildings, averaged into 90 m blocks: columns lat, lon, height m, side share
+    b=np.load(D+'tex/nyc.npy'); z=np.load(D+'tex/ny.npy'); n,m=z.shape; g=z[((41.7-b[:,0])/2.1*n).astype(int),((b[:,1]+75.6)/2.8*m).astype(int)].clip(0)
+    dy=45/111132*b[:,3]; dx=45/(111320*math.cos(math.radians(40.7)))*b[:,3]; co=[]
+    for up in (0,1):
+        for sx,sy in((-1,-1),(1,-1),(1,1),(-1,1)):
+            la,lo=np.radians(b[:,0]+sy*dy),np.radians(b[:,1]+sx*dx); q=1.00004+(g+up*b[:,2]-(1-up)*8)*K/1000/RE; co.append(np.stack([q*np.cos(la)*np.cos(lo),q*np.cos(la)*np.sin(lo),q*np.sin(la)],-1))
+    co=np.stack(co,1).reshape(-1,3).astype('f4'); k=np.arange(len(b))[:,None,None]*8; f=(k+np.array([[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]])).reshape(-1,4).astype('i4')
+    me=bpy.data.meshes.new('nyc'); me.vertices.add(len(co)); me.vertices.foreach_set('co',co.ravel()); me.loops.add(f.size); me.loops.foreach_set('vertex_index',f.ravel()); me.polygons.add(len(f)); me.polygons.foreach_set('loop_start',np.arange(0,f.size,4,dtype='i4')); me.update(calc_edges=True); me.shade_flat()
+    o=bpy.data.objects.new('nyc',me); sc.collection.objects.link(o); q=N('nyc'); p=q.n('ShaderNodeBsdfPrincipled'); p.inputs['Base Color'].default_value=(.60,.56,.50,1); p.inputs['Roughness'].default_value=.8; HOOK['town']=p.inputs['Base Color']; q.l(p.outputs[0],q.out.inputs[0]); me.materials.append(q.m); return o
+if NY or PULL:
+    TI=[tile('mid',-84,-68,36,45,(.6,.02),(-75.6,-72.8,39.6,41.7)),tile('ny',-75.6,-72.8,39.6,41.7,(.5,.004),lift=.00004),blocks()]; nyz=np.load(D+'tex/ny.npy')
+    def h(la,lo,z=nyz): n,m=z.shape; return float(z[int((41.7-la)/2.1*n),int((lo+75.6)/2.8*m)])
+elif CLOSE:
     z=np.load(D+'tex/patch.npy'); z=z[::2,::2] if ANIM and PCT<50 else z; n,m=z.shape; la=44-(np.arange(n)+.5)*13/n; lo=-98+(np.arange(m)+.5)*18/m
     V,U=np.meshgrid((la-31)/13,(lo+98)/18,indexing='ij'); o=gridmesh('patch',la,lo,1+z*K/1000/RE,(U,V)); o.data.materials.append(ground('p','patch.png','patch16.png',.6,.02))
-    if PULL: # as the camera leaves, the detailed ground melts into the globe's own colour, so no edge ever shows
-        uv=np.stack([(lo[None]+180)/360+0*la[:,None],(la[:,None]+90)/180+0*lo[None]],-1).reshape(-1,2).astype('f4'); me=o.data; vi=np.empty(len(me.loops),'i4'); me.loops.foreach_get('vertex_index',vi); me.uv_layers.new(name='G').data.foreach_set('uv',uv[vi].ravel())
-        t=o.data.materials[0].node_tree; p=next(x for x in t.nodes if x.type=='BSDF_PRINCIPLED'); um=t.nodes.new('ShaderNodeUVMap'); um.uv_map='G'; u0=t.nodes.new('ShaderNodeUVMap'); u0.uv_map='UV'
+if PULL: # as the camera leaves, the detailed ground melts into the globe's own colour, so no edge ever shows
+    FAR=[]
+    for o,(W0,E0,S0,N0) in zip(TI[:2],((-84,-68,36,45),(-75.6,-72.8,39.6,41.7))):
+        me=o.data; a_=np.empty(len(me.loops)*2,'f4'); me.uv_layers['UV'].data.foreach_get('uv',a_); a_=a_.reshape(-1,2); g_=np.stack([(W0+a_[:,0]*(E0-W0)+180)/360,(S0+a_[:,1]*(N0-S0)+90)/180],1).astype('f4'); me.uv_layers.new(name='G').data.foreach_set('uv',g_.ravel())
+        t=me.materials[0].node_tree; p=next(x for x in t.nodes if x.type=='BSDF_PRINCIPLED'); um=t.nodes.new('ShaderNodeUVMap'); um.uv_map='G'; u0=t.nodes.new('ShaderNodeUVMap'); u0.uv_map='UV'; old=p.inputs['Base Color'].links[0].from_socket
         for x in [x for x in t.nodes if x.type=='TEX_IMAGE']: t.links.new(u0.outputs[0],x.inputs[0])
         def im(f): x=t.nodes.new('ShaderNodeTexImage'); x.image=bpy.data.images.load(D+'tex/'+f,check_existing=True); t.links.new(um.outputs[0],x.inputs[0]); return x.outputs[0]
         def mx(a,b): x=t.nodes.new('ShaderNodeMix'); x.data_type='RGBA'; t.links.new(a,x.inputs[6]); t.links.new(b,x.inputs[7]); x.inputs[0].default_value=0; return x
-        gw=mx(im('dry.png'),im('wet.png')); HOOK['wet2']=gw.inputs[0]; pg=mx(next(x for x in t.nodes if x.type=='TEX_IMAGE' and x.image.name.startswith('patch.png')).outputs[0],gw.outputs[2]); HOOK['far']=pg.inputs[0]; t.links.new(pg.outputs[2],p.inputs['Base Color'])
+        gw=mx(im('dry.png'),im('wet.png')); pg=mx(old,gw.outputs[2]); t.links.new(pg.outputs[2],p.inputs['Base Color']); FAR.append((pg.inputs[0],gw.inputs[0]))
 dm=drop(); P={}; OB={}
 def put(k): P[k]=ball(*POS[k],R[k],dm,seg=160); OB[k]=LAST[0]; return P[k]
 level={'1':0,'7':0,'2':-3000}.get(S)
@@ -118,8 +137,9 @@ if not CLOSE:
     bf=q.n('ShaderNodeMixShader'); t3=q.n('ShaderNodeBsdfTransparent'); q.l(geo.outputs['Backfacing'],bf.inputs[0]); q.l(mx.outputs[0],bf.inputs[1]); q.l(t3.outputs[0],bf.inputs[2]); q.l(bf.outputs[0],q.out.inputs[0]); atm=q; shell(1.05,q.m)
 if S=='3': put('all')
 if CLOSE:
-    put('all'); put('fresh')
-    if S=='5': put('lakes')
+    if not NY: put('all'); put('fresh')
+    if S in('5','6'): put('lakes')
+    if S=='6': put('vapor')
 if S=='7': put('lakes')
 if S=='2':
     rng=np.random.default_rng(4); tgt=ll(36,-92,1.27); ball(0,0,R['all']*.74,dm,loc=tgt,seg=160); HOOK['gather']=LAST[0]; DR=[]; bpy.ops.mesh.primitive_uv_sphere_add(segments=20,ring_count=10,radius=1,location=(0,0,0)); base=bpy.context.object; base.data.shade_smooth(); base.data.materials.append(mist()); sc.collection.objects.unlink(base); T=np.array(tgt.normalized()); c=0
@@ -144,7 +164,9 @@ if S=='2': orbit(20,-76,1010,.10)
 if S=='3': orbit(24,-86,1240,.12)
 if S=='7': orbit(26,-80,600,.06)
 if S=='4': close(P['fresh'],122,17,.27,60,.05,.10); sunp=(5,-60)
-if S=='5': close(P['lakes'],116,15,.070,60,.08,.10); sunp=(5,-60)
+def nycam(k):   # k=0: city and the lakes-and-rivers drop; k=1: wider, with the vapor drop too
+    a,b=(40.80,-74.16),(40.93,-74.00); m=lambda x,y:x+(y-x)*k; T_=ll(m(a[0],b[0]),m(a[1],b[1]),1); close(T_,134,m(27,25),math.exp(m(math.log(.0320),math.log(.0440))),85,0,.055); return T_
+if S in('5','6'): nycam(int(S)-5); sunp=(2,-42)
 sv=ll(*sunp); L=bpy.data.lights.new('s','SUN'); L.energy=4.6 if not CLOSE else 4.2; L.angle=.02; L.color=(1,.965,.90); so=bpy.data.objects.new('s',L); so.rotation_euler=sv.to_track_quat('Z','Y').to_euler(); sc.collection.objects.link(so)
 if not CLOSE: atm.sun.inputs[1].default_value=sv
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; t=w.node_tree; t.nodes.clear(); o=t.nodes.new('ShaderNodeOutputWorld'); lp=t.nodes.new('ShaderNodeLightPath')
@@ -159,12 +181,30 @@ sc.render.film_transparent=True; sc.render.resolution_x=1080; sc.render.resoluti
 if ANIM: sc.render.resolution_x,sc.render.resolution_y,sc.render.resolution_percentage=round(1080*PCT/100/2)*2,round(1920*PCT/100/2)*2,100
 if 'THREADS' in os.environ: sc.render.threads_mode='FIXED'; sc.render.threads=int(os.environ['THREADS'])
 sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=.35
-sc.render.image_settings.file_format='PNG'; sc.render.image_settings.color_mode='RGBA'; sc.render.filepath=D+f'out/r{S}.png'
+sc.render.image_settings.file_format='PNG'; sc.render.image_settings.color_mode='RGBA'; sc.render.filepath=D+f'out/r{S}'+('L' if 'LINES' in os.environ else '')+'.png'
 def proj():
     bpy.context.view_layer.update(); js={}
     for k in P:
         p=OB[k].matrix_world.translation.copy(); rr=R[k]*OB[k].scale[0]; c=w2c(sc,co,p); u=co.matrix_world.to_quaternion()@Vector((0,1,0)); c2=w2c(sc,co,p+u*rr); js[k]=[c.x*1080,(1-c.y)*1920,(c2.y-c.y)*1920]
+    for k,p in MARK.items(): c=w2c(sc,co,p); js[k]=[c.x*1080,(1-c.y)*1920,0]
     return js
+MARK={'nyc':ll(40.38,-74.10,1)} if NY else {}
+LINES=os.environ.get('LINES')   # e.g. LINES=Texas : draw only US state borders, that state brighter; everything else just hides them
+if LINES:
+    import glob
+    def tube(name,pts,rad_,col,op):
+        cu=bpy.data.curves.new(name,'CURVE'); cu.dimensions='3D'; cu.bevel_depth=rad_; cu.bevel_resolution=1
+        for q in pts:
+            sp=cu.splines.new('POLY'); sp.points.add(len(q)-1); co_=[]
+            for la,lo in q: n,m=elev.shape; i,j=int((90-la)/180*n),int((lo+180)/360*m); w_=2 if CLOSE else 6; e=float(elev[i-w_:i+w_+1,j-w_:j+w_+1].max()); v=ll(la,lo,1+max(e,0)*K/1000/RE+rad_*1.2); co_+=[*v,1]
+            sp.points.foreach_set('co',co_)
+        o=bpy.data.objects.new(name,cu); sc.collection.objects.link(o); q=N(name); e=q.n('ShaderNodeEmission'); e.inputs[0].default_value=(*col,1); t_=q.n('ShaderNodeBsdfTransparent'); mx_=q.n('ShaderNodeMixShader'); mx_.inputs[0].default_value=op; q.l(t_.outputs[0],mx_.inputs[1]); q.l(e.outputs[0],mx_.inputs[2]); q.l(mx_.outputs[0],q.out.inputs[0]); cu.materials.append(q.m)
+    for o in list(sc.objects):
+        if o.type=='MESH': o.is_holdout=True
+        if o.type=='MESH' and any(m.name.startswith(('atm','cloud')) for m in o.data.materials if m): o.hide_render=True
+    b=json.load(open(D+'tex/states.json')); wd=.00020 if CLOSE else .0009
+    tube('st',[q for k_,v in b.items() if k_!=LINES for q in v],wd,(1,1,1),.55); tube('hi',b[LINES],wd*2.1,(.62,.86,1),1); cen=np.mean([p for q in b[LINES] for p in q],0); HI=ll(*cen,1+h(*cen)*K/1000/RE); MARK[LINES]=HI
+    sc.view_settings.view_transform='Standard'; sc.view_settings.look='None'; sc.view_settings.exposure=0; cy.samples=12; cy.use_denoising=False; cy.max_bounces=0; cy.transparent_max_bounces=8
 E=lambda x: (lambda x:x*x*(3-2*x))(min(1,max(0,x)))
 def seg(t,a_,b_): return E((t-a_)/(b_-a_))
 mix=lambda a_,b_,k:a_+(b_-a_)*k
@@ -188,27 +228,31 @@ def upd(t):
     if S=='3': k=E(t); orbit(mix(20,24,k),mix(-76,-86,k),mix(1010,1240,k),mix(.10,.12,k)); suncam(-74)
     if S=='4':
         k=seg(t,.12,.62); rest('fresh',mix(39.6,37.7,k),mix(-102.6,-93.0,k)); OB['fresh'].hide_render=k<=0; F=ll(37.7,-93,1+h(37.7,-93)*K/1000/RE+R['fresh']); close(F,mix(132,122,E(t)),mix(22,17,E(t)),mix(.42,.27,E(t)),60,.05,.10)
-    if S=='5':
-        k=seg(t,.18,.62); rest('lakes',mix(37.6,36.9,k),mix(-92.4,-89.9,k)); OB['lakes'].hide_render=k<=0; c_=seg(t,0,.66)
-        F=ll(37.7,-93,1+h(37.7,-93)*K/1000/RE+R['fresh']); G_=ll(36.9,-89.9,1+h(36.9,-89.9)*K/1000/RE+R['lakes']); close(F.lerp(G_,c_),mix(122,116,c_),mix(17,15,c_),math.exp(mix(math.log(.27),math.log(.07),c_)),60,mix(.05,.08,c_),.10)
+    fall=lambda a_,b_: (1-min(1,max(0,(t-a_)/(b_-a_))))**2.2; lift=lambda k_,up: setattr(OB[k_],'location',P[k_]+P[k_].normalized()*up)
+    if S=='5': nycam(-.42*(1-E(min(1,t*1.25)))); lift('lakes',.050*fall(0,.42))
+    if S=='6': nycam(seg(t,0,.40)); lift('vapor',.055*(fall(.04,.33)+max(0,(t-.80)/.16)**2.2))   # the vapor drop comes down from the sky, rests, and goes back up
     if S=='7':
-        t=min(1,t*1.09); HOOK['air'].default_value=seg(t,.28,.62); lev=-6200*(1-seg(t,.20,.60)); setlev(lev); HOOK['wet'].default_value=HOOK['wet2'].default_value=seg(t,.38,.62); HOOK['cloud'].default_value=.6*seg(t,.42,.70); HOOK['far'].default_value=seg(t,.30,.44)
-        k=seg(t,.03,.74); orbit(26,-80,800,.06); pe=co.location.copy(); G_=P['lakes']; close(G_,116,15,.070,60); d0=(co.location-G_).normalized(); d1=(pe-G_).normalized()
-        n=G_.normalized(); head=(d0-n*d0.dot(n)).normalized()*-1; w=d0.angle(d1); dr=(d0*math.sin((1-k)*w)+d1*math.sin(k*w))/math.sin(w); dist=math.exp(mix(math.log(.07),math.log((pe-G_).length),k)); co.location=G_+dr*dist
+        t=min(1,t*1.09); HOOK['air'].default_value=seg(t,.28,.62); lev=-6200*(1-seg(t,.24,.60)); setlev(lev); wt=seg(t,.38,.62); fa=seg(t,.26,.42); HOOK['wet'].default_value=wt; HOOK['cloud'].default_value=.6*seg(t,.42,.70)
+        for a_,b_ in FAR: a_.default_value=fa; b_.default_value=wt
+        TI[1].scale=TI[2].scale=[1-.00004*seg(t,.12,.24)]*3; TI[2].hide_render=fa>=1; HOOK['town'].default_value=[mix(x_,y_,fa) for x_,y_ in zip((.60,.56,.50),(.16,.19,.10))]+[1]
+        k=seg(t,.03,.74); orbit(26,-80,800,.06); pe=co.location.copy(); G_=nycam(1); d0=(co.location-G_).normalized(); s0=(co.location-G_).length; d1=(pe-G_).normalized(); sy0=cam.shift_y
+        n=G_.normalized(); head=(d0-n*d0.dot(n)).normalized()*-1; w=d0.angle(d1); dr=(d0*math.sin((1-k)*w)+d1*math.sin(k*w))/math.sin(w); co.location=G_+dr*math.exp(mix(math.log(s0),math.log((pe-G_).length),k))
         def look(f,up): from mathutils import Matrix; r_=f.cross(up).normalized(); return Matrix((r_,r_.cross(f),-f)).transposed().to_quaternion()
         qa=look(-dr,n+head); qb=look(-dr,Vector((0,0,1))); qd=qa.slerp(qb,seg(t,.12,.66)); co.rotation_euler=qd.slerp(look(-co.location.normalized(),Vector((0,0,1))),seg(t,.40,.74)).to_euler()
-        cam.lens=mix(60,85,k); cam.shift_x=mix(.08,0,k); cam.shift_y=mix(.10,.06,k)
-        v_=ll(mix(5,28,k),mix(-60,-28,k)); so.rotation_euler=v_.to_track_quat('Z','Y').to_euler(); atm.sun.inputs[1].default_value=v_; L.energy=mix(4.2,4.6,k); b[0].inputs[1].default_value=mix(.16,.10,k)
+        cam.lens=85; cam.shift_x=0; cam.shift_y=mix(sy0,.06,k)
+        v_=ll(mix(2,28,k),mix(-42,-28,k)); so.rotation_euler=v_.to_track_quat('Z','Y').to_euler(); atm.sun.inputs[1].default_value=v_; L.energy=mix(4.2,4.6,k); b[0].inputs[1].default_value=mix(.16,.10,k)
     return x
 if ANIM:
     HY=np.load(D+'tex/hyps.npy')
-    sc.render.use_persistent_data=True; import os,time; os.makedirs(D+f'anim/{S}',exist_ok=True)
+    sc.render.use_persistent_data=True; import os,time; OUTD=D+f'anim/{S}'+('L' if LINES else ''); os.makedirs(OUTD,exist_ok=True)
     for f in (ONLY or range(NF)):
-        fn=D+f'anim/{S}/{f:04d}'
+        fn=OUTD+f'/{f:04d}'
         if not ONLY and os.path.exists(fn+'.json'): continue
         t0=time.time(); js=upd(f/(NF-1)); js['pos']=proj(); cy.seed=f; sc.render.filepath=fn+'.png'; bpy.ops.render.render(write_still=True); json.dump(js,open(fn+'.json','w')); print('FRAME',f,round(time.time()-t0,1),flush=True)
     sys.exit()
 bpy.context.view_layer.update(); js={}
 for k,p in P.items():
     c=w2c(sc,co,p); u=co.matrix_world.to_quaternion()@Vector((0,1,0)); c2=w2c(sc,co,p+u*R[k]); js[k]=[c.x*1080,(1-c.y)*1920,(c2.y-c.y)*1920]
-json.dump(js,open(D+f'out/r{S}.json','w')); print('POS',S,js); bpy.ops.render.render(write_still=True)
+
+if LINES: c=w2c(sc,co,HI); js[LINES]=[c.x*1080,(1-c.y)*1920]
+json.dump(js,open(D+f'out/r{S}'+('L' if LINES else '')+'.json','w')); print('POS',S,js); bpy.ops.render.render(write_still=True)
