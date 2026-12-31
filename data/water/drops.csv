@@ -1,0 +1,19 @@
+drop,volume_km3,diameter_miles,depth_mm_over_whole_earth,one_part_in,in_film
+All water,1386000000,859.6,2717263,1.0,yes
+Liquid fresh water,10633450,169.5,20847,130,yes
+Fresh lakes and rivers,93113,34.9,183,14885,yes
+Atmosphere,12900,18.1,25.3,107442,yes
+All lakes (fresh and saline) and rivers,178520,43.4,350,7764,no
+"Oceans, seas and bays",1338000000,849.5,2623159,1.0,no
+"Ice caps, glaciers and permanent snow",24064000,222.6,47178,57.6,no
+Groundwater,23400000,220.5,45876,59.2,no
+Groundwater (fresh),10530000,169.0,20644,132,no
+Groundwater (saline),12870000,180.7,25232,108,no
+Soil moisture,16500,19.6,32.3,84000,no
+Ground ice and permafrost,300000,51.6,588,4620,no
+Lakes,176400,43.2,346,7857,no
+Lakes (fresh),91000,34.7,178,15231,no
+Lakes (saline),85400,33.9,167,16230,no
+Swamp water,11470,17.4,22.5,120837,no
+Rivers,2120,9.9,4.2,653774,no
+Biological water,1120,8.0,2.2,1237500,no

@@ -11,6 +11,8 @@ Dashboards built from **public data**. Every headline is computed from the sourc
 | 05 | [Two hundred years of American railroads](dashboards/railroads/) | A full-screen glowing map of every US railroad since 1827. Swipe sideways to move through time, scroll to zoom, tap a line to see when it was built and whether it is still in service |
 | 06 | [The age of exploration, mapped](dashboards/ships/) | British, Dutch, Spanish and French ships from 1750 to 1855, drawn day by day from their logbooks. Tap a country to see its routes alone, tap a line to meet the ship and its captain |
 
+**Films:** [The World's Water](films/worlds-water/), a 54-second short that rolls all of Earth's water into drops. The research and tables behind it are in [`data/water/`](data/water/). Neither is part of the site build.
+
 Design follows the [Foundry Solutions](https://foundrysolutions.ai) brand. Charts use [Apache ECharts](https://echarts.apache.org).
 
 ---

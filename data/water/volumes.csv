@@ -1,0 +1,15 @@
+reservoir,part_of,volume_km3,volume_mi3,pct_of_freshwater,pct_of_all_water
+"Oceans, seas and bays",all,1338000000,321000000,,96.54
+"Ice caps, glaciers and permanent snow",all,24064000,5773000,68.7,1.74
+Groundwater,all,23400000,5614000,,1.69
+Groundwater (fresh),Groundwater,10530000,2526000,30.1,0.76
+Groundwater (saline),Groundwater,12870000,3088000,,0.93
+Soil moisture,all,16500,3959,0.05,0.001
+Ground ice and permafrost,all,300000,71970,0.86,0.022
+Lakes,all,176400,42320,,0.013
+Lakes (fresh),Lakes,91000,21830,0.26,0.007
+Lakes (saline),Lakes,85400,20490,,0.006
+Atmosphere,all,12900,3095,0.04,0.001
+Swamp water,all,11470,2752,0.03,0.0008
+Rivers,all,2120,509,0.006,0.0002
+Biological water,all,1120,269,0.003,0.0001
