@@ -41,17 +41,17 @@ def go(s):
         shade(im,1190,1760,.55); text(im,1310,[('Liquid fresh water',med(46),BLUE,66),('170 miles wide',big(112),WHITE,140),('99% of it is underground',med(38),SOFT,0)])
         a,b=P('4')['all'],P('4')['fresh']; label(im,(a[0]+a[2]*.60,a[1]-a[2]*.45),(735,190),'All water','860 miles'); p=P('4L')['Missouri']; place(im,p[0]+75,p[1]+62,'Missouri',32)
     if s=='5':
-        shade(im,1330,2300,.52); text(im,1420,[('Every lake and river',med(46),BLUE,66),('35 miles wide',big(112),WHITE,140),('New York City is 36 miles end to end',med(36),SOFT,0)]); note(im,'Drops and city to scale. Land and building heights exaggerated 8x.',1790)
+        shade(im,1330,2300,.52); text(im,1420,[('Every freshwater lake and river',med(46),BLUE,66),('35 miles wide',big(112),WHITE,140),('New York City is 36 miles end to end',med(36),SOFT,0)]); note(im,'Drops and city to scale. Land and building heights exaggerated 8x.',1790)
         place(im,300,1262,'New York City',34)
     if s=='6':
         shade(im,1330,2300,.52); text(im,1420,[('All the water in the sky',med(46),BLUE,66),('18 miles wide',big(112),WHITE,140),('About an inch of rain, if it all fell at once',med(36),SOFT,0)]); note(im,'Drops and city to scale. Land and building heights exaggerated 8x.',1790)
-        place(im,225,1215,'New York City',30); b=P('6')['lakes']; place(im,b[0],b[1]-b[2]-62,'Lakes and rivers',32); place(im,b[0],b[1]-b[2]-24,'35 miles',27)
+        place(im,225,1215,'New York City',30); b=P('6')['lakes']; place(im,b[0],b[1]-b[2]-62,'Fresh lakes and rivers',32); place(im,b[0],b[1]-b[2]-24,'35 miles',27)
     if s=='7':
-        text(im,250,[('About 1 drop',big(92),WHITE,108),('in every 15,000',big(92),WHITE,140),('is in a lake or river',med(46),BLUE,0)])
+        text(im,250,[('About 1 drop',big(92),WHITE,108),('in every 15,000',big(92),WHITE,140),('is in a freshwater lake or river',med(46),BLUE,0)])
         # dot at its true rendered size; the line stops short of it, so nothing else reads as the drop
         x,y,r=P('7')['lakes']; q=8; x0,y0=int(x)-20,int(y)-20; cx,cy=(x-x0)*q,(y-y0)*q; o=Image.new('L',(40*q,40*q),0); ImageDraw.Draw(o).ellipse([cx-r*q,cy-r*q,cx+r*q,cy+r*q],fill=255); im.paste(Image.new('RGBA',(40,40),(225,245,255,255)),(x0,y0),o.resize((40,40),Image.BOX))
         ex,ey=W/2,1452; n=math.hypot(ex-x,ey-y); o=Image.new('RGBA',(W*2,H*2),(0,0,0,0)); ImageDraw.Draw(o).line([2*(x+(ex-x)*12/n),2*(y+(ey-y)*12/n),2*ex,2*ey],fill=WHITE,width=3); im.alpha_composite(o.resize((W,H),Image.LANCZOS))
-        d=ImageDraw.Draw(im); d.text((W/2,1460),'That dot is every lake and river.',font=f('Inter-SemiBold',35),fill=WHITE,anchor='ma'); d.text((W/2,1506),'35 miles wide, to scale',font=f('Inter-SemiBold',30),fill=SOFT,anchor='ma'); note(im,'Data: USGS, NOAA, NASA, NYC Open Data, Natural Earth',1690)
+        d=ImageDraw.Draw(im); d.text((W/2,1460),'That dot is every freshwater lake and river.',font=f('Inter-SemiBold',35),fill=WHITE,anchor='ma'); d.text((W/2,1506),'35 miles wide, to scale',font=f('Inter-SemiBold',30),fill=SOFT,anchor='ma'); note(im,'Data: USGS, NOAA, NASA, NYC Open Data, Natural Earth',1690)
     ImageDraw.Draw(im).text((W/2,66),'Earth’s water as drops, to scale',font=f('Inter-SemiBold',36),fill=(255,255,255,235),anchor='mm',stroke_width=2,stroke_fill=(5,12,22,120))
     im.convert('RGB').save(f'out/s{s}.png'); return im.convert('RGB')
 if __name__=='__main__':
