@@ -72,6 +72,78 @@
     "MSPUS": {
       "start": "1999-01-01",
       "name": "Median sales price of new houses sold (Census/HUD)"
+    },
+    "AHETPI": {
+      "start": "1997-12-01",
+      "name": "Average hourly earnings, production & nonsupervisory workers"
+    },
+    "CPIAUCNS": {
+      "start": "1997-12-01",
+      "name": "Consumer Price Index (all items, not seasonally adjusted)"
+    },
+    "CUUR0000SEMD": {
+      "start": "1997-12-01",
+      "name": "CPI: hospital and related services"
+    },
+    "CUUR0000SEEB": {
+      "start": "1997-12-01",
+      "name": "CPI: tuition, other school fees and childcare"
+    },
+    "CUUR0000SETD": {
+      "start": "1997-12-01",
+      "name": "CPI: motor vehicle maintenance and repair"
+    },
+    "CUUR0000SEHG": {
+      "start": "1997-12-01",
+      "name": "CPI: water, sewer and trash collection"
+    },
+    "CUUR0000SETB01": {
+      "start": "1997-12-01",
+      "name": "CPI: gasoline (all types)"
+    },
+    "CUUR0000SEHA": {
+      "start": "1997-12-01",
+      "name": "CPI: rent of primary residence"
+    },
+    "CUUR0000SEFV": {
+      "start": "1997-12-01",
+      "name": "CPI: food away from home"
+    },
+    "CUUR0000SEHF01": {
+      "start": "1997-12-01",
+      "name": "CPI: electricity"
+    },
+    "CUUR0000SAF11": {
+      "start": "1997-12-01",
+      "name": "CPI: food at home"
+    },
+    "CUUR0000SETG01": {
+      "start": "1997-12-01",
+      "name": "CPI: airline fares"
+    },
+    "CUUR0000SETA01": {
+      "start": "1997-12-01",
+      "name": "CPI: new vehicles"
+    },
+    "CUUR0000SETA02": {
+      "start": "1997-12-01",
+      "name": "CPI: used cars and trucks"
+    },
+    "CPIAPPNS": {
+      "start": "1997-12-01",
+      "name": "CPI: apparel"
+    },
+    "CUUR0000SEED": {
+      "start": "1997-12-01",
+      "name": "CPI: telephone services"
+    },
+    "CUUR0000SERE01": {
+      "start": "1997-12-01",
+      "name": "CPI: toys"
+    },
+    "CUUR0000SEEE01": {
+      "start": "1997-12-01",
+      "name": "CPI: computers, peripherals and smart home assistants"
     }
   },
   "bls_ce": {
@@ -113,5 +185,9 @@
   "zillow": {
     "_doc": "Zillow Research public data (free with attribution). Only the United States row is kept.",
     "url": "https://files.zillowstatic.com/research/public_csvs/median_sale_price/Metro_median_sale_price_uc_sfrcondo_month.csv"
+  },
+  "dfa": {
+    "_doc": "Federal Reserve Distributional Financial Accounts: household wealth by wealth group, $ millions, quarterly since 1989.",
+    "url": "https://www.federalreserve.gov/releases/z1/dataviz/download/dfa-networth-levels.csv"
   }
 }

@@ -180,6 +180,8 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 .mark { flex: none; }
 .nav { display: flex; gap: 18px; margin-left: auto; font-size: .82rem; color: var(--ink-soft); overflow-x: auto; scrollbar-width: none; }
 .nav::-webkit-scrollbar { display: none; }
+.nav.nav-many { gap: 14px; min-width: 0; }  /* pages with a lot of sections */
+@media (min-width: 861px) { .brand { flex: none; white-space: nowrap; } }  /* the section links give way, not the name */
 .nav a { text-decoration: none; white-space: nowrap; padding: 4px 0; border-bottom: 1px solid transparent; }
 .nav a:hover { border-bottom-color: var(--accent); }
 .theme-btn {
@@ -346,6 +348,19 @@ button.b-row[aria-expanded="true"] .chev { transform: rotate(90deg); }
 .b-kids .b-bar { background: var(--chart-muted); height: 6px; }
 .b-row .pill { font-size: .7rem; padding: 2px 6px; }
 @media (max-width: 639px) { .hide-sm { display: none !important; } }
+
+/* benchmark rows in a ranked list, and 100%-wide share bars (who owns what) */
+.b-bench { background: var(--panel-2); border-color: var(--line); }
+.shares { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+.shares li { display: grid; grid-template-columns: 230px minmax(0, 1fr); align-items: center; gap: 4px 14px; }
+.sh-name { font-size: .92rem; }
+.sh-bench .sh-name { font-weight: 600; }
+.sh-bar { display: flex; gap: 2px; height: 24px; }
+.sh-bar span { flex: 0 1 0; min-width: 2px; display: grid; place-items: center; font: 500 .74rem/1 var(--mono); color: var(--bg); }
+.sh-bar span:first-child { border-radius: 4px 0 0 4px; }
+.sh-bar span:last-child { border-radius: 0 4px 4px 0; }
+.shares li:nth-child(2) { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+@media (max-width: 700px) { .shares li { grid-template-columns: 1fr; } }
 
 /* ---------- grids */
 .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }

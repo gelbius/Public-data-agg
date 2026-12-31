@@ -38,9 +38,9 @@
       <svg class="mark" width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 11 V5 H11"/><path d="M21 5 H27 V11"/><path d="M27 21 V27 H21"/><path d="M11 27 H5 V21"/><path d="M18 7.5 L11.5 16.5 H15 L14 24 L21.5 14.5 H17.5 Z" fill="#E8A24A" stroke="none"/></svg>
       Public Data <small>/ Macro</small>
     </a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#sec-hero">Overview</a><a href="#sec-kpis">Key numbers</a><a href="#sec-wages">Wages</a>
-      <a href="#sec-prices">Prices</a><a href="#sec-squeeze">The squeeze</a><a href="#sec-housing">Housing</a><a href="#sec-delinq">Delinquency</a><a href="#sec-sentiment">Sentiment</a>
+    <nav class="nav nav-many" aria-label="Sections">
+      <a href="#sec-hero">Overview</a><a href="#sec-kpis">Numbers</a><a href="#sec-wages">Wages</a><a href="#sec-items">Since 1997</a>
+      <a href="#sec-prices">Prices</a><a href="#sec-squeeze">Credit</a><a href="#sec-housing">Housing</a><a href="#sec-delinq">Late debt</a><a href="#sec-wealth">Wealth</a><a href="#sec-sentiment">Mood</a>
       <a href="#sec-sankey">Spending</a><a href="#sec-method">Method</a>
     </nav>
     <button class="theme-btn" id="theme-btn" type="button" aria-label="Toggle dark mode">☾</button>
@@ -55,7 +55,7 @@
     <div class="meta-row">
       <span class="chip"><span class="dot"></span> Refreshed automatically</span>
       <span>Data fetched <b id="m-fetched"></b></span>
-      <span>Sources <b>FRED · BLS · BEA · EIA · Census · Freddie Mac · Univ. of Michigan · Zillow Research</b></span>
+      <span>Sources <b>FRED · BLS · BEA · EIA · Census · Freddie Mac · Univ. of Michigan · Zillow Research · Federal Reserve</b></span>
     </div>
   </section>
 
@@ -109,6 +109,26 @@
       <p class="footnote" data-k="wages.footnote"></p>
       <details class="data" id="t-wages"><summary>Show the data</summary></details>
       <div class="card-foot" data-src="wages"></div>
+    </article>
+  </section>
+
+  <!-- PRICES BY ITEM SINCE 1997 -->
+  <section class="section wrap" id="sec-items">
+    <article class="card">
+      <div class="card-head">
+        <span class="eyebrow"><span class="tick">+</span> The long view · what got expensive, what got cheap</span>
+        <h2 data-k="items.headline"></h2>
+        <p class="sub" data-k="items.sub"></p>
+      </div>
+      <span id="key-items"></span>
+      <ul class="budget" id="items" aria-label="What cost $100 in December 1997 costs now, by item, most expensive first"></ul>
+      <h3 style="margin-top:26px">How they got here</h3>
+      <ul class="legend" id="lg-items" style="margin-top:8px"></ul>
+      <p class="legend-hint">Cost of what was $100 in December 1997. Tap a series to show or hide it.</p>
+      <div class="chart" id="c-items" role="img" aria-label="Line chart of the cost of selected items and average hourly pay since December 1997, starting at $100"></div>
+      <ul class="caveats" id="items-notes"></ul>
+      <details class="data" id="t-items"><summary>Show the data</summary></details>
+      <div class="card-foot" data-src="items"></div>
     </article>
   </section>
 
@@ -205,6 +225,33 @@
       </div>
       <details class="data" id="t-delinq"><summary>Show the data</summary></details>
       <div class="card-foot" data-src="delinq"></div>
+    </article>
+  </section>
+
+  <!-- WEALTH -->
+  <section class="section wrap" id="sec-wealth">
+    <article class="card">
+      <div class="card-head">
+        <span class="eyebrow"><span class="tick">+</span> Who owns the wealth</span>
+        <h2 data-k="wealth.headline"></h2>
+        <p class="sub" data-k="wealth.sub"></p>
+      </div>
+      <div class="split">
+        <div>
+          <ul class="legend" id="lg-wealth">
+            <li><i class="key swatch" style="background:var(--band-2)"></i>Recession</li>
+          </ul>
+          <p class="legend-hint">Share of all household wealth. Tap a group to show or hide it.</p>
+          <div class="chart" id="c-wealth" role="img" aria-label="Share of US household wealth held by the top 1%, next 9%, next 40% and bottom half since 1989"></div>
+        </div>
+        <div class="stats" id="wealth-stats"></div>
+      </div>
+      <h3 data-k="wealth.barsTitle" style="margin-top:26px"></h3>
+      <ul class="legend" id="lg-wealth-bars" style="margin-top:8px"></ul>
+      <ul class="shares" id="wealth-bars"></ul>
+      <ul class="caveats" id="wealth-notes"></ul>
+      <details class="data" id="t-wealth"><summary>Show the data</summary></details>
+      <div class="card-foot" data-src="wealth"></div>
     </article>
   </section>
 

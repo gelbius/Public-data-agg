@@ -8,10 +8,30 @@
   "fetched": "2026-12-31",
   "latest_wave": "202625"
  },
+ "dfa": {
+  "count": 149,
+  "fetched": "2026-12-31",
+  "latest": "2026:Q3"
+ },
  "fetched": "2026-12-31",
  "fred": {
+  "AHETPI": {
+   "count": 348,
+   "fetched": "2026-12-31",
+   "latest": "2026-11-01"
+  },
   "CES0500000003": {
    "count": 167,
+   "fetched": "2026-12-31",
+   "latest": "2026-11-01"
+  },
+  "CPIAPPNS": {
+   "count": 347,
+   "fetched": "2026-12-31",
+   "latest": "2026-11-01"
+  },
+  "CPIAUCNS": {
+   "count": 347,
    "fetched": "2026-12-31",
    "latest": "2026-11-01"
   },
@@ -29,6 +49,81 @@
    "count": 334,
    "fetched": "2026-12-31",
    "latest": "2026-10-01"
+  },
+  "CUUR0000SAF11": {
+   "count": 347,
+   "fetched": "2026-12-31",
+   "latest": "2026-11-01"
+  },
+  "CUUR0000SEEB": {
+   "count": 347,
+   "fetched": "2026-12-31",
+   "latest": "2026-11-01"
+  },
+  "CUUR0000SEED": {
+   "count": 347,
+   "fetched": "2026-12-31",
+   "latest": "2026-11-01"
+  },
+  "CUUR0000SEEE01": {
+   "count": 347,
+   "fetched": "2026-12-31",
+   "latest": "2026-11-01"
+  },
+  "CUUR0000SEFV": {
+   "count": 347,
+   "fetched": "2026-12-31",
+   "latest": "2026-11-01"
+  },
+  "CUUR0000SEHA": {
+   "count": 347,
+   "fetched": "2026-12-31",
+   "latest": "2026-11-01"
+  },
+  "CUUR0000SEHF01": {
+   "count": 347,
+   "fetched": "2026-12-31",
+   "latest": "2026-11-01"
+  },
+  "CUUR0000SEHG": {
+   "count": 347,
+   "fetched": "2026-12-31",
+   "latest": "2026-11-01"
+  },
+  "CUUR0000SEMD": {
+   "count": 347,
+   "fetched": "2026-12-31",
+   "latest": "2026-11-01"
+  },
+  "CUUR0000SERE01": {
+   "count": 347,
+   "fetched": "2026-12-31",
+   "latest": "2026-11-01"
+  },
+  "CUUR0000SETA01": {
+   "count": 348,
+   "fetched": "2026-12-31",
+   "latest": "2026-11-01"
+  },
+  "CUUR0000SETA02": {
+   "count": 348,
+   "fetched": "2026-12-31",
+   "latest": "2026-11-01"
+  },
+  "CUUR0000SETB01": {
+   "count": 348,
+   "fetched": "2026-12-31",
+   "latest": "2026-11-01"
+  },
+  "CUUR0000SETD": {
+   "count": 347,
+   "fetched": "2026-12-31",
+   "latest": "2026-11-01"
+  },
+  "CUUR0000SETG01": {
+   "count": 347,
+   "fetched": "2026-12-31",
+   "latest": "2026-11-01"
   },
   "DRCCLACBS": {
    "count": 143,
