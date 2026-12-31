@@ -253,6 +253,96 @@
    "rid": "97",
    "release": "New Residential Sales",
    "dates": []
+  },
+  "AHETPI": {
+   "rid": "50",
+   "release": "Employment Situation",
+   "dates": []
+  },
+  "CPIAUCNS": {
+   "rid": "10",
+   "release": "Consumer Price Index",
+   "dates": []
+  },
+  "CUUR0000SEMD": {
+   "rid": "10",
+   "release": "Consumer Price Index",
+   "dates": []
+  },
+  "CUUR0000SEEB": {
+   "rid": "10",
+   "release": "Consumer Price Index",
+   "dates": []
+  },
+  "CUUR0000SETD": {
+   "rid": "10",
+   "release": "Consumer Price Index",
+   "dates": []
+  },
+  "CUUR0000SEHG": {
+   "rid": "10",
+   "release": "Consumer Price Index",
+   "dates": []
+  },
+  "CUUR0000SETB01": {
+   "rid": "10",
+   "release": "Consumer Price Index",
+   "dates": []
+  },
+  "CUUR0000SEHA": {
+   "rid": "10",
+   "release": "Consumer Price Index",
+   "dates": []
+  },
+  "CUUR0000SEFV": {
+   "rid": "10",
+   "release": "Consumer Price Index",
+   "dates": []
+  },
+  "CUUR0000SEHF01": {
+   "rid": "10",
+   "release": "Consumer Price Index",
+   "dates": []
+  },
+  "CUUR0000SAF11": {
+   "rid": "10",
+   "release": "Consumer Price Index",
+   "dates": []
+  },
+  "CUUR0000SETG01": {
+   "rid": "10",
+   "release": "Consumer Price Index",
+   "dates": []
+  },
+  "CUUR0000SETA01": {
+   "rid": "10",
+   "release": "Consumer Price Index",
+   "dates": []
+  },
+  "CUUR0000SETA02": {
+   "rid": "10",
+   "release": "Consumer Price Index",
+   "dates": []
+  },
+  "CPIAPPNS": {
+   "rid": "10",
+   "release": "Consumer Price Index",
+   "dates": []
+  },
+  "CUUR0000SEED": {
+   "rid": "10",
+   "release": "Consumer Price Index",
+   "dates": []
+  },
+  "CUUR0000SERE01": {
+   "rid": "10",
+   "release": "Consumer Price Index",
+   "dates": []
+  },
+  "CUUR0000SEEE01": {
+   "rid": "10",
+   "release": "Consumer Price Index",
+   "dates": []
   }
  }
 }
