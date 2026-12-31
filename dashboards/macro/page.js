@@ -29,7 +29,7 @@
     a.innerHTML = "<b>SOURCE</b> ";
     a.append(`${ids}${via}`);
     const b = document.createElement("span");
-    b.textContent = `Latest observation ${latest.includes("annual") ? latest : latest.endsWith("-01") && !src.ids.includes("BTOS") ? monthLabel(latest) : dayLabel(latest)}${nextText(src.next)} · fetched ${dayLabel(src.fetched)}`;
+    b.textContent = `Latest observation ${/annual|^Q\d/.test(latest) ? latest : latest.endsWith("-01") && !src.ids.includes("BTOS") ? monthLabel(latest) : dayLabel(latest)}${nextText(src.next)} · fetched ${dayLabel(src.fetched)}`;
     el.append(a, b);
   });
 
@@ -119,6 +119,87 @@
     });
     viz.table($("#t-wages"), ["Month", "Hourly pay y/y", "CPI y/y", "Gap (pt)"],
       rows.map(([d, w]) => [monthLabel(d), FMT.pct2(w), FMT.pct2(cmap[d]), (w - cmap[d]).toFixed(2)]));
+  }
+
+  // ---- PRICES BY ITEM: ranked bars (cost of what was $100), then the paths over time
+  const statBox = (host, s) => {
+    const el = document.createElement("div"); el.className = "stat";
+    [["v", s.value], ["l", s.label], ["w", s.when]].forEach(([c, txt]) => {
+      const d = document.createElement("div"); d.className = c; d.textContent = txt; el.append(d);
+    });
+    host.append(el);
+  };
+  if (S.items) {
+    const I = S.items, max = Math.max(...I.rows.map((r) => r.cost)), at = (v) => `${(v / max) * 100}%`;
+    viz.deltaKey($("#key-items"), "Hours of work to buy it, vs 1997:", ["Fewer", "More"]);
+    // explain the tick before the first bar, and name it where it starts
+    const key = document.createElement("li"); key.className = "b-refkey";
+    key.textContent = "The tick marks hourly pay. A bar past it rose faster than pay; a bar short of it rose slower.";
+    const head = document.createElement("li"); head.className = "b-refhead";
+    const track0 = document.createElement("span"), tag = document.createElement("span");
+    tag.textContent = `Pay ${FMT.usd0(I.pay)}`; tag.style.left = at(I.pay);
+    track0.append(tag); head.append(track0);
+    $("#items").append(key, head);
+    I.rows.forEach((r) => {
+      const row = document.createElement("li"); row.className = "b-row" + (r.ref ? " b-bench" : "");
+      const name = document.createElement("span"); name.className = "b-name"; name.textContent = r.name;
+      const amt = document.createElement("span"); amt.className = "b-amt"; amt.textContent = FMT.usd0(r.cost);
+      const badge = r.work == null ? document.createElement("span") : viz.deltaBadge(r.work, {
+        goodUp: false, full: I.work_full, text: `${Math.abs(r.work).toFixed(0)}%`,
+        title: `Takes ${Math.abs(r.work).toFixed(0)}% ${r.work > 0 ? "more" : "fewer"} hours of work than in 1997` });
+      const track = document.createElement("span"); track.className = "b-track b-track-ref";
+      const bar = document.createElement("span"); bar.className = "b-bar"; bar.style.width = at(r.cost);
+      // same scale as the badges: gray at the pace of pay, deeper green or red further from it
+      bar.style.background = r.ref ? `var(${r.ref === "pay" ? "--ink" : "--chart-muted"})`
+        : `color-mix(in srgb, var(--${r.work > 0 ? "bad" : "good"}) ${Math.round(25 + 75 * Math.min(1, Math.abs(r.work) / I.work_full))}%, var(--chart-muted))`;
+      const ref = document.createElement("span"); ref.className = "b-ref"; ref.style.left = at(I.pay);
+      track.append(bar, ref);
+      row.append(name, amt, badge, track);
+      $("#items").append(row);
+    });
+    viz.lineChart($("#c-items"), {
+      fmt: "usd0", yMin: 0, legendEl: $("#lg-items"),
+      series: I.lines.map((s, i) => ({ key: s.key, name: s.name, color: `c${i + 1}`, rows: s.rows }))
+        .concat({ key: "pay", name: "Average hourly pay", short: "Hourly pay", color: "all", dashed: true, rows: I.pay_line }),
+    });
+    I.notes.forEach((n) => { const li = document.createElement("li"); li.textContent = n; $("#items-notes").append(li); });
+    viz.table($("#t-items"), ["Item", `$100 in ${monthLabel(I.base)} is now`, "Hours of work to buy it"],
+      I.rows.slice().reverse().map((r) => [r.name, FMT.usd(r.cost), r.work == null ? "" : `${r.work > 0 ? "+" : "−"}${Math.abs(r.work).toFixed(1)}%`]));
+  }
+
+  // ---- WEALTH: shares over time, then who owns each kind of asset
+  if (S.wealth) {
+    const We = S.wealth, colorOf = {};
+    We.groups.forEach((g, i) => { colorOf[g.key] = `c${i + 1}`; });
+    viz.lineChart($("#c-wealth"), {
+      fmt: "pct1", yMin: 0, dateLabel: quarterLabel, legendEl: $("#lg-wealth"),
+      bands: We.recessions.map(([start, end]) => ({ start, end })),
+      series: We.groups.map((g) => ({ key: g.key, name: g.name, color: colorOf[g.key], rows: g.rows })),
+    });
+    We.stats.forEach((s) => statBox($("#wealth-stats"), s));
+    We.groups.forEach((g) => {
+      const li = document.createElement("li"), k = document.createElement("i");
+      k.className = "key swatch"; k.style.background = `var(--s-${colorOf[g.key]})`;
+      li.append(k, g.name); $("#lg-wealth-bars").append(li);
+    });
+    We.bars.forEach((b) => {
+      const li = document.createElement("li"); if (b.ref) li.className = "sh-bench";
+      const name = document.createElement("span"); name.className = "sh-name"; name.textContent = b.name;
+      const bar = document.createElement("span"); bar.className = "sh-bar";
+      We.groups.forEach((g) => {
+        const v = b.shares[g.key], seg = document.createElement("span");
+        seg.style.flexGrow = v; seg.style.background = `var(--s-${colorOf[g.key]})`;
+        seg.title = `${b.name}: ${g.name} hold ${v}%`;
+        if (v >= 9) seg.textContent = `${Math.round(v)}%`;
+        bar.append(seg);
+      });
+      li.append(name, bar); $("#wealth-bars").append(li);
+    });
+    We.notes.forEach((n) => { const li = document.createElement("li"); li.textContent = n; $("#wealth-notes").append(li); });
+    const cols = We.groups.map((g) => g.name);
+    viz.table($("#t-wealth"), ["Share held by", ...cols],
+      We.groups[0].rows.map(([d], i) => [quarterLabel(d), ...We.groups.map((g) => FMT.pct1(g.rows[i][1]))])
+        .concat(We.bars.slice().reverse().map((b) => [b.name, ...We.groups.map((g) => FMT.pct1(b.shares[g.key]))])));
   }
 
   // ---- PRICE PIPELINE (Census BTOS)

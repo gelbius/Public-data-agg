@@ -4,7 +4,7 @@ Dashboards built from **public data**. Every headline is computed from the sourc
 
 | # | Dashboard | What it shows |
 |---|---|---|
-| 01 | [The Consumer: an economic state of the union](dashboards/macro/) | Inflation, rates, jobs, wages, business price pressure, housing affordability, credit, sentiment and household spending in the US |
+| 01 | [The Consumer: an economic state of the union](dashboards/macro/) | Inflation, rates, jobs, wages, business price pressure, housing affordability, credit, who owns the wealth, sentiment and household spending in the US, plus what everyday items cost against pay since 1997 |
 | 02 | [AI at work](dashboards/ai/) | How many US businesses use AI, which industries lead, and its effect on jobs so far (Census BTOS) |
 | 03 | [Tech valuations & deals](dashboards/tech/) | Valuation multiples (TTM) by tech category, how they moved over 6 and 12 months, notable deals of the last six months, and the biggest private AI valuations |
 | 04 | [AI 2027 vs reality](dashboards/ai2027/) | The AI 2027 scenario's 36 dated predictions scored against what happened, a scroll-driven seismograph of whether AI progress runs behind or ahead of the script, and a split-flap board of every prediction |
@@ -47,7 +47,7 @@ A GitHub Action (`.github/workflows/refresh-data.yml`) runs steps 1–3 four tim
 
 **Ground rules**
 - Only public data. FRED is read through its official API with a free key (`FRED_API_KEY`, a GitHub Actions secret; get one at fredaccount.stlouisfed.org/apikeys). Without a key the pipeline falls back to FRED's public CSV files, which FRED stopped serving to cloud machines in Dec 2026, so locally they may still work. An optional free `BLS_API_KEY` raises the BLS rate limit.
-- Sources so far: FRED (Federal Reserve Bank of St. Louis), BLS, BEA, EIA, Freddie Mac, University of Michigan, the Census Bureau's Business Trends and Outlook Survey, and Zillow Research (free with attribution). We avoid data whose terms restrict reprinting (e.g. NAR's tables).
+- Sources so far: FRED (Federal Reserve Bank of St. Louis), BLS, BEA, EIA, Freddie Mac, University of Michigan, the Census Bureau's Business Trends and Outlook Survey, Zillow Research (free with attribution), and the Federal Reserve's Distributional Financial Accounts. We avoid data whose terms restrict reprinting (e.g. NAR's tables).
 - Every number on a page comes from `compute.py`. Templates never contain hand-typed statistics.
 - Every chart cites its exact source series and latest observation date, and has a "Show the data" table.
 - Chart colors are tested for color-blind safety in both light and dark mode.
@@ -59,7 +59,7 @@ A GitHub Action (`.github/workflows/refresh-data.yml`) runs steps 1–3 four tim
 
 ```
 pipeline/            shared tools
-  fetch.py           download a dashboard's data (FRED, BLS, Census BTOS, Zillow, SEC)
+  fetch.py           download a dashboard's data (FRED, BLS, Census BTOS, Zillow, Fed wealth data, SEC)
   sec.py             SEC EDGAR company financials (needs SEC_USER_AGENT, see below)
   tech_snapshot.py   validate and write dashboard 03's price snapshot
   btos.py            extract Census BTOS questions by wording

@@ -212,6 +212,29 @@ def fetch_zillow(dash_dir, spec, meta):
     return []
 
 
+DFA_GROUPS = {"TopPt1", "RemainingTop1", "Next9", "Next40", "Bottom50"}
+
+
+def fetch_dfa(dash_dir, spec, meta):
+    """Fed Distributional Financial Accounts -> data/<dash>/dfa_levels.csv ($ millions by wealth group, as published)."""
+    print("  Federal Reserve Distributional Financial Accounts")
+    try:
+        text = http_get(spec["url"])
+        rows = list(csv.DictReader(io.StringIO(text)))
+        quarters = {}
+        for r in rows:
+            float(r["Net worth"])  # a layout change should fail here, not on the page
+            quarters.setdefault(r["Date"], set()).add(r["Category"])
+        if len(quarters) < 100 or any(g != DFA_GROUPS for g in quarters.values()):
+            raise ValueError(f"unexpected layout: {len(quarters)} quarters, first row {rows[:1]}")
+    except Exception as exc:
+        print(f"    FAILED: {exc}")
+        return ["dfa"]
+    (dash_dir / "dfa_levels.csv").write_text(text.replace("\r\n", "\n"))
+    meta["dfa"] = {"fetched": today(), "latest": max(quarters), "count": len(quarters)}
+    return []
+
+
 def fetch_sec(dash_dir, spec, meta):
     """SEC EDGAR financials for the dashboard's tickers -> data/<dash>/sec/<TICKER>.json."""
     import sec
@@ -251,6 +274,8 @@ def main():
         failed += fetch_sec(dash_dir, sources["sec"], meta)
     if "zillow" in sources:
         failed += fetch_zillow(dash_dir, sources["zillow"], meta)
+    if "dfa" in sources:
+        failed += fetch_dfa(dash_dir, sources["dfa"], meta)
     if sources.get("fred") and fred_down:
         print("  FRED release calendar: skipped (FRED unreachable); keeping last known dates")
     elif sources.get("fred"):
@@ -262,7 +287,7 @@ def main():
     meta["fetched"] = today()
     meta_path.write_text(json.dumps(meta, indent=1, sort_keys=True) + "\n")
 
-    files = {"btos": "btos.json", "zillow": "zillow_us.csv"}
+    files = {"btos": "btos.json", "zillow": "zillow_us.csv", "dfa": "dfa_levels.csv"}
     missing = [s for s in failed if not (dash_dir / files.get(s, f"fred/{s}.csv")).exists()]
     if failed:
         print(f"Some downloads failed (kept previous data): {', '.join(failed)}")

@@ -12,7 +12,7 @@ from series import _shift_month, Series, spans, month_label, quarter_label, day_
 TITLE = "The Consumer: An Economic State of the Union"
 SLUG = "macro"
 ORDER = 1
-DESCRIPTION = ("Inflation, rates, jobs, wages, credit and sentiment for the US household, "
+DESCRIPTION = ("Inflation, rates, jobs, wages, credit, wealth and sentiment for the US household, "
                "from public Federal Reserve, BLS, BEA and EIA data.")
 
 # Hero chart phase bands. These labels are an INTERPRETATION of the data (dated from
@@ -220,6 +220,14 @@ def compute(data_dir):
     if btos_path.exists():
         sec["prices"] = _prices(json.loads(btos_path.read_text()), meta_raw)
 
+    # ------------------------------------------------------------------ prices by item since 1997
+    if all((data_dir / "fred" / f"{sid}.csv").exists() for sid in ITEM_IDS):
+        sec["items"] = _items(data_dir, meta_raw)
+
+    # ------------------------------------------------------------------ who owns the wealth (Fed DFA)
+    if (data_dir / "dfa_levels.csv").exists():
+        sec["wealth"] = _wealth(data_dir, S["USREC"], meta_raw)
+
     # ------------------------------------------------------------------ housing affordability
     if (data_dir / "zillow_us.csv").exists():
         sec["housing"] = _housing(data_dir, S["MORTGAGE30US"], meta_raw)
@@ -237,6 +245,7 @@ def compute(data_dir):
         {"id": "BTOS", "name": "Census Business Trends and Outlook Survey"},
         {"id": "ZILLOW", "name": "Zillow Research U.S. median sale price"},
         {"id": "CXU…LB0101M", "name": "BLS Consumer Expenditure Survey"},
+        {"id": "DFA", "name": "Federal Reserve Distributional Financial Accounts"},
     ]
     out["hub_headline"] = hero_head + " " + wage_head
     # ---- "next update" for every chart, from FRED's release calendar and the Census survey schedule
@@ -636,6 +645,131 @@ def _prices(B, meta):
         "source": {"ids": ["BTOS"], "latest": {"BTOS": last_end}, "fetched": meta.get("btos", {}).get("fetched"),
                    "label": "Census Bureau, Business Trends and Outlook Survey (National.xlsx, Sector.xlsx)"
                             + (f" · published {day_label(published)}" if published else "")},
+    }
+
+
+# ---------------------------------------------------------------------- prices by item since 1997
+ITEMS_BASE = "1997-12-01"  # the first month every series below exists (the computer index starts here)
+ITEMS = [  # (series, name on the page); our selection of everyday things, not the whole CPI basket
+    ("CUUR0000SEMD", "Hospital care"), ("CUUR0000SEEB", "School & child care"), ("CUUR0000SETD", "Car repair"),
+    ("CUUR0000SEHG", "Water, sewer & trash"), ("CUUR0000SETB01", "Gasoline"), ("CUUR0000SEHA", "Rent"),
+    ("CUUR0000SEFV", "Eating out"), ("CUUR0000SEHF01", "Electricity"), ("CUUR0000SAF11", "Groceries"),
+    ("CUUR0000SETG01", "Airfare"), ("CUUR0000SETA01", "New vehicles"), ("CUUR0000SETA02", "Used vehicles"),
+    ("CPIAPPNS", "Clothing"), ("CUUR0000SEED", "Phone service"), ("CUUR0000SERE01", "Toys"),
+    ("CUUR0000SEEE01", "Computers"),
+]
+PAY_ID, ALL_ID = "AHETPI", "CPIAUCNS"
+ITEM_IDS = [sid for sid, _ in ITEMS] + [PAY_ID, ALL_ID]
+ITEM_LINES = ["CUUR0000SEMD", "CUUR0000SEEB", "CUUR0000SEHA", "CUUR0000SETA01", "CUUR0000SEEE01"]
+WORK_FULL = 60  # % change in hours of work that earns the strongest color
+
+
+def _items(data_dir, meta):
+    raw = {sid: Series.load(data_dir, sid) for sid in ITEM_IDS}
+    # pay and CPI come out on different days: compare everything in the latest month they all share
+    end = max(set.intersection(*(set(s.map) for s in raw.values())))
+    cost = {sid: [(d, v / s.map[ITEMS_BASE] * 100) for d, v in s.obs if ITEMS_BASE <= d <= end] for sid, s in raw.items()}
+    now = {sid: c[-1][1] for sid, c in cost.items()}
+    pay, everything = now[PAY_ID], now[ALL_ID]
+    rows = [{"id": sid, "name": name, "cost": round(now[sid], 2), "work": round((now[sid] / pay - 1) * 100, 1)}
+            for sid, name in ITEMS]
+    rows += [{"id": PAY_ID, "name": "Average hourly pay", "cost": round(pay, 2), "work": None, "ref": "pay"},
+             {"id": ALL_ID, "name": "All prices (CPI)", "cost": round(everything, 2),
+              "work": round((everything / pay - 1) * 100, 1), "ref": "all"}]
+    rows.sort(key=lambda r: -r["cost"])
+    goods = [r for r in rows if not r.get("ref")]
+    top, low = goods[0], goods[-1]
+    beat = sum(1 for r in goods if r["work"] > 0)
+    be = "are" if top["name"].endswith("s") else "is"
+    names = dict(ITEMS)
+    return {
+        "headline": f"{top['name']} {be} {top['cost'] / 100:.1f}× the 1997 price. Hourly pay is {pay / 100:.1f}×.",
+        "sub": (f"What cost $100 in {month_label(ITEMS_BASE)}, priced in {month_label(end)}. "
+                f"{beat} of {len(goods)} everyday items rose faster than pay. "
+                f"All prices together: ${everything:,.0f}. Pay: ${pay:,.0f}."),
+        "base": ITEMS_BASE, "end": end, "pay": round(pay, 2), "rows": rows, "work_full": WORK_FULL,
+        "lines": [{"key": sid, "name": names[sid], "rows": [[d, round(v, 2)] for d, v in cost[sid]]} for sid in ITEM_LINES],
+        "pay_line": [[d, round(v, 2)] for d, v in cost[PAY_ID]],
+        "notes": [
+            "The badge is hours of work: how many more (or fewer) hours at the average wage it takes to buy the same thing. "
+            "Green means it takes less work than in 1997.",
+            f"BLS adjusts for quality. {low['name']} at ${low['cost']:,.0f} does not mean a $1,000 machine now sells for "
+            f"${low['cost'] * 10:,.0f}. Much of the drop is that the same money buys a far more powerful one.",
+            "Hospital care tracks what hospitals are paid by patients and insurers together, not only what a family pays.",
+            "Pay is for production and nonsupervisory workers (most private-sector jobs, excluding managers), because that "
+            "series reaches back to 1997. The paychecks chart above uses all private workers.",
+            "These are categories we picked, not the full CPI basket. BLS did not publish October 2025 prices; lines bridge that gap.",
+        ],
+        "source": {"ids": ITEM_IDS, "latest": {sid: end for sid in ITEM_IDS}, "fetched": meta.get("fetched"),
+                   "label": f"BLS Consumer Price Index ({len(ITEMS)} item series, not seasonally adjusted) · {PAY_ID} · {ALL_ID}"},
+    }
+
+
+# ---------------------------------------------------------------------- who owns the wealth
+WEALTH_GROUPS = [  # (key, name, the Fed's own category codes)
+    ("top1", "Top 1%", ("TopPt1", "RemainingTop1")), ("next9", "Next 9%", ("Next9",)),
+    ("next40", "Next 40%", ("Next40",)), ("bottom50", "Bottom half", ("Bottom50",)),
+]
+WEALTH_ASSETS = [  # (name on the page, the Fed's columns)
+    ("Stocks & mutual funds", ("Corporate equities and mutual fund shares",)),
+    ("Private businesses", ("Unincorporated businesses",)),
+    ("Pensions & 401(k)s", ("DB pension entitlements", "DC pension entitlements")),
+    ("Real estate", ("Real estate",)),
+    ("Credit cards, car & student loans", ("Consumer credit",)),
+]
+
+
+def _wealth(data_dir, usrec, meta):
+    import csv as _csv
+    by_q = {}  # "2026:Q3" -> {category: {column: $ millions}}
+    with (data_dir / "dfa_levels.csv").open() as f:
+        for r in _csv.DictReader(f):
+            by_q.setdefault(r["Date"], {})[r["Category"]] = {k: float(v) for k, v in r.items() if k not in ("Date", "Category")}
+    day = lambda q: f"{q[:4]}-{int(q[-1]) * 3 - 2:02d}-01"  # quarter -> its first day, like FRED
+
+    def held(q, cats, cols):
+        return sum(by_q[q][c][col] for c in cats for col in cols)
+
+    def shares(q, cols):
+        total = held(q, by_q[q], cols)
+        return {k: held(q, cats, cols) / total * 100 for k, _, cats in WEALTH_GROUPS}
+
+    qs = sorted(by_q)
+    hist = [(day(q), shares(q, ("Net worth",))) for q in qs]
+    q0, q1 = qs[0], qs[-1]
+    first, last = hist[0][1], hist[-1][1]
+    when, start = quarter_label(day(q1)), quarter_label(day(q0))
+    record = round(last["top1"], 1) >= max(round(s["top1"], 1) for _, s in hist)
+    pt1, half = held(q1, ("TopPt1",), ("Net worth",)), held(q1, ("Bottom50",), ("Net worth",))
+    stocks = shares(q1, WEALTH_ASSETS[0][1])
+    bars = [{"name": "All wealth", "shares": {k: round(v, 1) for k, v in last.items()}, "ref": True}]
+    bars += [{"name": n, "shares": {k: round(v, 1) for k, v in shares(q1, cols).items()}} for n, cols in WEALTH_ASSETS]
+    return {
+        "headline": (f"The top 1% hold {pct(last['top1'])} of US household wealth"
+                     + (", the most on record." if record else f". The bottom half hold {pct(last['bottom50'])}.")),
+        "sub": ((f"The bottom half hold {pct(last['bottom50'])}. " if record else "")
+                + f"In {start}: {pct(first['top1'])} and {pct(first['bottom50'])}."),
+        "groups": [{"key": k, "name": n, "rows": [[d, round(s[k], 2)] for d, s in hist]} for k, n, _ in WEALTH_GROUPS],
+        "recessions": spans(usrec.since(day(q0))),
+        "barsTitle": f"Who owns what, {when}", "bars": bars,
+        "stats": [
+            {"label": "Wealth of the top 0.1% vs the entire bottom half", "value": f"{pt1 / half:.1f}×",
+             "when": f"${pt1 / 1e6:,.1f}T vs ${half / 1e6:,.1f}T"},
+            {"label": "Stocks & mutual funds held by the top 10%", "value": pct(stocks["top1"] + stocks["next9"], 0),
+             "when": f"bottom half: {pct(stocks['bottom50'])}"},
+            {"label": "Total household wealth", "value": f"${held(q1, by_q[q1], ('Net worth',)) / 1e6:,.0f}T",
+             "when": f"{when} · {start}: ${held(q0, by_q[q0], ('Net worth',)) / 1e6:,.0f}T, not adjusted for inflation"},
+        ],
+        "notes": [
+            "Groups rank households by net worth (what they own minus what they owe). They are not the same families from "
+            "one year to the next.",
+            "These are Federal Reserve estimates that combine national totals with a household survey taken every three years, "
+            "so recent quarters get revised.",
+            "Real estate is the full value of homes, before subtracting the mortgage. Stocks inside 401(k)s count under "
+            "pensions. Social Security is not included.",
+        ],
+        "source": {"ids": ["DFA"], "latest": {"DFA": when}, "fetched": meta.get("dfa", {}).get("fetched"),
+                   "label": "Federal Reserve, Distributional Financial Accounts"},
     }
 
 

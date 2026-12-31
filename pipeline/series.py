@@ -195,6 +195,7 @@ UNSCHEDULED = {
     "BLS_CE": "annual, usually in September",
     "TDSP": "quarterly; next date not yet announced",
     "DRCCLACBS": "quarterly; next date not yet announced",
+    "DFA": "quarterly; next date not yet announced",
     "MEHOINUSA646N": "annual, usually in September",
     "USREC": "only when a recession starts or ends",
 }
