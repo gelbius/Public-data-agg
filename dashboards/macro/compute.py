@@ -706,9 +706,9 @@ def _items(data_dir, meta):
 
 
 # ---------------------------------------------------------------------- who owns the wealth
-WEALTH_GROUPS = [  # (key, name, share of households in %, the Fed's own category codes)
-    ("top1", "Top 1%", 1, ("TopPt1", "RemainingTop1")), ("next9", "Next 9%", 9, ("Next9",)),
-    ("next40", "Next 40%", 40, ("Next40",)), ("bottom50", "Bottom half", 50, ("Bottom50",)),
+WEALTH_GROUPS = [  # (key, name, the Fed's own category codes)
+    ("top1", "Top 1%", ("TopPt1", "RemainingTop1")), ("next9", "Next 9%", ("Next9",)),
+    ("next40", "Next 40%", ("Next40",)), ("bottom50", "Bottom half", ("Bottom50",)),
 ]
 WEALTH_ASSETS = [  # (name on the page, the Fed's columns)
     ("Stocks & mutual funds", ("Corporate equities and mutual fund shares",)),
@@ -732,7 +732,7 @@ def _wealth(data_dir, usrec, meta):
 
     def shares(q, cols):
         total = held(q, by_q[q], cols)
-        return {k: held(q, cats, cols) / total * 100 for k, _, _, cats in WEALTH_GROUPS}
+        return {k: held(q, cats, cols) / total * 100 for k, _, cats in WEALTH_GROUPS}
 
     qs = sorted(by_q)
     hist = [(day(q), shares(q, ("Net worth",))) for q in qs]
@@ -742,15 +742,14 @@ def _wealth(data_dir, usrec, meta):
     record = round(last["top1"], 1) >= max(round(s["top1"], 1) for _, s in hist)
     pt1, half = held(q1, ("TopPt1",), ("Net worth",)), held(q1, ("Bottom50",), ("Net worth",))
     stocks = shares(q1, WEALTH_ASSETS[0][1])
-    bars = [{"name": "Households", "shares": {k: n for k, _, n, _ in WEALTH_GROUPS}, "ref": True},
-            {"name": "All wealth", "shares": {k: round(v, 1) for k, v in last.items()}, "ref": True}]
+    bars = [{"name": "All wealth", "shares": {k: round(v, 1) for k, v in last.items()}, "ref": True}]
     bars += [{"name": n, "shares": {k: round(v, 1) for k, v in shares(q1, cols).items()}} for n, cols in WEALTH_ASSETS]
     return {
         "headline": (f"The top 1% hold {pct(last['top1'])} of US household wealth"
                      + (", the most on record." if record else f". The bottom half hold {pct(last['bottom50'])}.")),
         "sub": ((f"The bottom half hold {pct(last['bottom50'])}. " if record else "")
                 + f"In {start}: {pct(first['top1'])} and {pct(first['bottom50'])}."),
-        "groups": [{"key": k, "name": n, "rows": [[d, round(s[k], 2)] for d, s in hist]} for k, n, _, _ in WEALTH_GROUPS],
+        "groups": [{"key": k, "name": n, "rows": [[d, round(s[k], 2)] for d, s in hist]} for k, n, _ in WEALTH_GROUPS],
         "recessions": spans(usrec.since(day(q0))),
         "barsTitle": f"Who owns what, {when}", "bars": bars,
         "stats": [

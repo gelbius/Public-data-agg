@@ -350,6 +350,10 @@ button.b-row[aria-expanded="true"] .chev { transform: rotate(90deg); }
 @media (max-width: 639px) { .hide-sm { display: none !important; } }
 
 /* benchmark rows in a ranked list, and 100%-wide share bars (who owns what) */
+.b-refhead { padding: 4px 11px 0; }
+.b-refhead > span { display: block; position: relative; height: 14px; }
+.b-refhead > span > span { position: absolute; transform: translateX(-50%); white-space: nowrap; font: 500 .74rem/1 var(--mono); color: var(--ink); }
+.b-refhead + .b-row .b-ref { top: -36px; height: 47px; }  /* first row: the tick reaches up to its label */
 .b-bench { background: var(--panel-2); border-color: var(--line); }
 .shares { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
 .shares li { display: grid; grid-template-columns: 230px minmax(0, 1fr); align-items: center; gap: 4px 14px; }
@@ -359,7 +363,7 @@ button.b-row[aria-expanded="true"] .chev { transform: rotate(90deg); }
 .sh-bar span { flex: 0 1 0; min-width: 2px; display: grid; place-items: center; font: 500 .74rem/1 var(--mono); color: var(--bg); }
 .sh-bar span:first-child { border-radius: 4px 0 0 4px; }
 .sh-bar span:last-child { border-radius: 0 4px 4px 0; }
-.shares li:nth-child(2) { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.shares .sh-bench { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 @media (max-width: 700px) { .shares li { grid-template-columns: 1fr; } }
 
 /* ---------- grids */

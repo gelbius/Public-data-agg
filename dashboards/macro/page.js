@@ -132,6 +132,14 @@
   if (S.items) {
     const I = S.items, max = Math.max(...I.rows.map((r) => r.cost)), at = (v) => `${(v / max) * 100}%`;
     viz.deltaKey($("#key-items"), "Hours of work to buy it, vs 1997:", ["Fewer", "More"]);
+    // explain the tick before the first bar, and name it where it starts
+    const key = document.createElement("li"); key.className = "b-refkey";
+    key.textContent = "The tick marks hourly pay. A bar past it rose faster than pay; a bar short of it rose slower.";
+    const head = document.createElement("li"); head.className = "b-refhead";
+    const track0 = document.createElement("span"), tag = document.createElement("span");
+    tag.textContent = `Pay ${FMT.usd0(I.pay)}`; tag.style.left = at(I.pay);
+    track0.append(tag); head.append(track0);
+    $("#items").append(key, head);
     I.rows.forEach((r) => {
       const row = document.createElement("li"); row.className = "b-row" + (r.ref ? " b-bench" : "");
       const name = document.createElement("span"); name.className = "b-name"; name.textContent = r.name;
@@ -149,9 +157,6 @@
       row.append(name, amt, badge, track);
       $("#items").append(row);
     });
-    const key = document.createElement("li"); key.className = "b-refkey";
-    key.textContent = `▏ marks average hourly pay (${FMT.usd0(I.pay)})`;
-    $("#items").append(key);
     viz.lineChart($("#c-items"), {
       fmt: "usd0", yMin: 0, legendEl: $("#lg-items"),
       series: I.lines.map((s, i) => ({ key: s.key, name: s.name, color: `c${i + 1}`, rows: s.rows }))
@@ -184,7 +189,7 @@
       We.groups.forEach((g) => {
         const v = b.shares[g.key], seg = document.createElement("span");
         seg.style.flexGrow = v; seg.style.background = `var(--s-${colorOf[g.key]})`;
-        seg.title = `${b.name}: ${g.name} ${b.name === "Households" ? "are" : "hold"} ${v}%`;
+        seg.title = `${b.name}: ${g.name} hold ${v}%`;
         if (v >= 9) seg.textContent = `${Math.round(v)}%`;
         bar.append(seg);
       });
