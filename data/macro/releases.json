@@ -1,5 +1,5 @@
 {
- "fetched": "2027-01-01",
+ "fetched": "2027-01-02",
  "series": {
   "UNRATE": {
    "rid": "50",
@@ -402,7 +402,6 @@
    "rid": "242",
    "release": "Recession Indicators Series",
    "dates": [
-    "2027-01-01",
     "2027-01-04",
     "2027-01-05",
     "2027-01-06",

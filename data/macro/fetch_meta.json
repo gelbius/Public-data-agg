@@ -1,204 +1,204 @@
 {
  "bls_ce": {
-  "fetched": "2027-01-01",
+  "fetched": "2027-01-02",
   "latest_year": "2025",
   "source": "bls"
  },
  "btos": {
-  "fetched": "2027-01-01",
+  "fetched": "2027-01-02",
   "latest_wave": "202625"
  },
  "dfa": {
   "count": 149,
-  "fetched": "2027-01-01",
+  "fetched": "2027-01-02",
   "latest": "2026:Q3"
  },
- "fetched": "2027-01-01",
+ "fetched": "2027-01-02",
  "fred": {
   "AHETPI": {
    "count": 348,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-11-01"
   },
   "CES0500000003": {
    "count": 167,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-11-01"
   },
   "CPIAPPNS": {
    "count": 347,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-11-01"
   },
   "CPIAUCNS": {
    "count": 347,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-11-01"
   },
   "CPIAUCSL": {
    "count": 166,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-11-01"
   },
   "CPILFESL": {
    "count": 166,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-11-01"
   },
   "CSUSHPISA": {
    "count": 334,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-10-01"
   },
   "CUUR0000SAF11": {
    "count": 347,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-11-01"
   },
   "CUUR0000SEEB": {
    "count": 347,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-11-01"
   },
   "CUUR0000SEED": {
    "count": 347,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-11-01"
   },
   "CUUR0000SEEE01": {
    "count": 347,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-11-01"
   },
   "CUUR0000SEFV": {
    "count": 347,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-11-01"
   },
   "CUUR0000SEHA": {
    "count": 347,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-11-01"
   },
   "CUUR0000SEHF01": {
    "count": 347,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-11-01"
   },
   "CUUR0000SEHG": {
    "count": 347,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-11-01"
   },
   "CUUR0000SEMD": {
    "count": 347,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-11-01"
   },
   "CUUR0000SERE01": {
    "count": 347,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-11-01"
   },
   "CUUR0000SETA01": {
    "count": 348,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-11-01"
   },
   "CUUR0000SETA02": {
    "count": 348,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-11-01"
   },
   "CUUR0000SETB01": {
    "count": 348,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-11-01"
   },
   "CUUR0000SETD": {
    "count": 347,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-11-01"
   },
   "CUUR0000SETG01": {
    "count": 347,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-11-01"
   },
   "DRCCLACBS": {
    "count": 143,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-07-01"
   },
   "DSPIC96": {
    "count": 155,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-11-01"
   },
   "FEDFUNDS": {
    "count": 155,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-11-01"
   },
   "GASREGW": {
    "count": 1892,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-12-28"
   },
   "MEHOINUSA646N": {
    "count": 27,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2025-01-01"
   },
   "MORTGAGE30US": {
    "count": 2910,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-12-31"
   },
   "MSPUS": {
    "count": 111,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-07-01"
   },
   "PSAVERT": {
    "count": 815,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-11-01"
   },
   "REVOLSL": {
    "count": 154,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-10-01"
   },
   "TDSP": {
    "count": 87,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-07-01"
   },
   "TERMCBCCALLNS": {
    "count": 128,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-08-01"
   },
   "UMCSENT": {
    "count": 679,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-11-01"
   },
   "UNRATE": {
    "count": 154,
-   "fetched": "2027-01-01",
+   "fetched": "2027-01-02",
    "latest": "2026-11-01"
   },
   "USREC": {
-   "count": 899,
-   "fetched": "2027-01-01",
-   "latest": "2026-11-01"
+   "count": 900,
+   "fetched": "2027-01-02",
+   "latest": "2026-12-01"
   }
  },
  "zillow": {
   "count": 225,
-  "fetched": "2027-01-01",
+  "fetched": "2027-01-02",
   "latest": "2026-10-31"
  }
 }
